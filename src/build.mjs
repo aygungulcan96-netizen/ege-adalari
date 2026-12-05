@@ -57,7 +57,7 @@ for (const L of LANGS) {
   const vars = { ...T, P: LP.prefix, pFerries: LP.ferries, pIdeas: LP.ideas, pIslands: LP.islands, pAbout: LP.about, pContact: LP.contact, pPrivacy: LP.privacy };
   html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => {
     if (!(k in vars)) throw new Error('Eksik anahtar: ' + k);
-    return k === 'dataNote' ? esc(vars[k]).replace('{link}', '<a href="https://www.greekferries.gr/" target="_blank" rel="noopener">greekferries.gr</a>') : esc(vars[k]);
+    return k === 'dataNote' ? esc(vars[k]).replace('\n', '<br>').replace('{link}', '<a href="https://www.greekferries.gr/" target="_blank" rel="noopener">greekferries.gr</a>') : esc(vars[k]);
   });
   const dir = out + (LP.prefix ? LP.prefix.slice(1) + '/' : '');
   fs.mkdirSync(dir, { recursive: true });
