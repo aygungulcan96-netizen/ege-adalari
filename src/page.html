@@ -238,7 +238,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .leg.land i{background:#8a7b62}
 .leg b{display:block;font-size:15px}
 .leg span{display:block;font-size:14px;color:var(--soft)}
-.leg a{color:var(--sea);font-size:14px;font-weight:600}
+.leg a{color:var(--sea);font-size:14px;font-weight:600}.leg .opl2{display:block;font-size:13px;margin-top:2px}
 :root[data-theme=dark] .leg a{color:#8fc0ff}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .leg a{color:#8fc0ff}}
 .rt path{fill:none;stroke:#ffe05c;stroke-width:3.5;stroke-linecap:round}
@@ -446,7 +446,7 @@ function plan(){syncCB();const a=fromS.value,b=toS.value;
  const legs=path.slice(1).map((n,k)=>edgeInfo(path[k],n));
  const ferries=legs.filter(l=>l.kind!=='kara').length;
  const head=legs.length===1&&(legs[0].r||legs[0].t)?T.directFerry:T.legsN.replace('{n}',legs.length)+(ferries<legs.length?T.inclRoad:'');
- res.innerHTML=`<div class="head">${esc(nm(a))} → ${esc(nm(b))}: ${head}</div>`+legs.map(l=>l.t?`<div class="leg trk"><i>${ICB}</i><div><b>${esc(nm(l.a))} → ${esc(nm(l.b))}</b>${l.t[2]||l.t[3]?`<span>${esc([l.t[2],l.t[3]].filter(Boolean).join(' · '))}</span>`:''}${l.t[4]?`<span>${esc(l.t[4])}</span>`:''}<a href="${l.t[5]}" target="_blank" rel="noopener">${esc(T.sailInfo)}</a>${rLink(l.a,l.b)}</div></div>`:`<div class="leg${l.kind==='kara'?' land':''}"><i>${l.kind==='kara'?ICR:ICB}</i><div><b>${esc(nm(l.a))} → ${esc(nm(l.b))}</b>${l.r?`<span>${esc(l.r[2])} · ${esc(l.r[3])}</span><span>${esc(l.r[4])}</span><a href="https://www.gtp.gr/ferries/${l.r[5]}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a>${rLink(l.a,l.b)}`:`<span>${esc(l.note)}</span>${l.s?`<a href="https://www.gtp.gr/ferries/${l.s}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a>`:''}`}</div></div>`).join('')+
+ res.innerHTML=`<div class="head">${esc(nm(a))} → ${esc(nm(b))}: ${head}</div>`+legs.map(l=>l.t?`<div class="leg trk"><i>${ICB}</i><div><b>${esc(nm(l.a))} → ${esc(nm(l.b))}</b>${l.t[2]||l.t[3]?`<span>${esc([l.t[2],l.t[3]].filter(Boolean).join(' · '))}</span>`:''}${l.t[4]?`<span>${esc(l.t[4])}</span>`:''}<a href="${l.t[5]}" target="_blank" rel="noopener">${esc(T.sailInfo)}</a>${rLink(l.a,l.b)}${opsLinks(l.t[3]).length?`<span class="opl2">${esc(T.opSites)}: ${opsLinks(l.t[3]).map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(k)}</a>`).join(', ')}</span>`:''}</div></div>`:`<div class="leg${l.kind==='kara'?' land':''}"><i>${l.kind==='kara'?ICR:ICB}</i><div><b>${esc(nm(l.a))} → ${esc(nm(l.b))}</b>${l.r?`<span>${esc(l.r[2])} · ${esc(l.r[3])}</span><span>${esc(l.r[4])}</span><a href="https://www.gtp.gr/ferries/${l.r[5]}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a>${rLink(l.a,l.b)}`:`<span>${esc(l.note)}</span>${l.s?`<a href="https://www.gtp.gr/ferries/${l.s}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a>`:''}`}</div></div>`).join('')+
  (legs.length>2?`<p class="tiny">${esc(T.flyTip)}</p>`:'');
  lastPlan=legs.map(l=>[P(l.a),P(l.b),l.kind==='kara'?'l':l.kind==='tr'?'t':'f']);drawLines(lastPlan);
 }
