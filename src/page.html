@@ -91,7 +91,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <main class="band" style="padding-top:28px">
   <div class="main">
-    <div class="mapbox"><svg id="map" viewBox="0 0 1000 860" role="img" aria-label="Ege Denizi ve 50 Yunan adasının haritası"></svg><div class="legend">Adaya dokunun · sürükleyin, tekerlekle yakınlaştırın</div>
+    <div class="mapbox"><svg id="map" viewBox="0 0 1000 860" role="img" aria-label="Ege Denizi ve 50 Yunan adasının haritası"></svg><div class="legend">Adaya dokunun · sürükleyin, tekerlekle yakınlaştırın · <span class="key">◆</span> Türkiye limanı</div>
       <div class="zc" role="group" aria-label="Harita ölçeği"><button id="zout" aria-label="Uzaklaştır">−</button><input type="range" id="zr" min="1" max="8" step="0.1" value="1" aria-label="Yakınlaştırma düzeyi"><button id="zin" aria-label="Yakınlaştır">+</button><button id="zreset" aria-label="Tüm haritayı göster">⟲</button></div>
       <div class="sbar" aria-hidden="true"><span id="sbl">100 km</span><i id="sbi"></i><b id="zk">1×</b></div></div>
     <div class="list" id="list" aria-label="Ada listesi"></div>
@@ -152,6 +152,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .leg a{color:#8fc0ff}}
 .rt path{fill:none;stroke:#ffe05c;stroke-width:3.5;stroke-linecap:round}
 .rt path.land{stroke:#ffffffcc;stroke-dasharray:2 8}
+.rt path.trl{stroke:#ff3b30;stroke-dasharray:7 5}
+.tp{cursor:pointer}.tp path{fill:#e30a17;stroke:#fff;stroke-width:calc(1.5px / var(--k,1))}
+#map .tp text{font:700 calc(12px / var(--k,1)) Manrope,sans-serif;fill:#b0000c;paint-order:stroke;stroke:#f3ead9;stroke-width:calc(3px / var(--k,1))}
+.leg.trk i{background:#e30a17}
+.trsec li{border-left-color:#e30a17}
+.key{color:#ff8a80;font-weight:700}
 .rt circle{fill:#ffe05c}
 .hub{font:600 12px Manrope,sans-serif;fill:#0b3c75}
 .ferr li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
@@ -162,7 +168,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section class="band" id="rota"><div class="plan">
   <h2>Adadan adaya nasıl gidilir</h2>
-  <p>İki ada seçin: arada doğrudan feribot varsa şirketi, süresi ve sezonu görünür; yoksa en az aktarmalı yol (Pire, Kyllini gibi anakara limanları üzerinden) önerilir. Rota haritada sarı çizgiyle işaretlenir.</p>
+  <p>İki ada seçin: arada doğrudan feribot varsa şirketi, süresi ve sezonu görünür; yoksa en az aktarmalı yol (Pire, Kyllini gibi anakara limanları üzerinden) önerilir. Nereden kutusunda Türkiye limanları da var; Türkiye'den gelen hatlar kırmızı kesik çizgiyle gösterilir. Rota haritada sarı çizgiyle işaretlenir.</p>
   <div class="pick">
     <label>Nereden<select id="from"></select></label>
     <button id="swap" aria-label="Yönleri değiştir">⇄</button>
@@ -532,11 +538,36 @@ for(const [a,b,s] of ADJ){const ha=!!HB[a],hb=!!HB[b];
 function extra(id){return XR.filter(r=>r[0]===id||r[1]===id).map(r=>[r[0]===id?r[1]:r[0],r[2]])}
 let lastPlan=[];
 const ICB='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 15h18l-3 4H6z"/><path d="M7 15V9h10v6M10 9V6h4v3"/></svg>',ICR='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="4" y="6" width="16" height="10" rx="2"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/><path d="M4 11h16"/></svg>';
-const nm=id=>byId[id]?byId[id].ad:HB[id][0];
-const P=id=>byId[id]?G.pts[id]:HB[id][1];
+// Türkiye limanları ve adalara doğrudan hatlar
+const TP={akcay:['Akçay',[714,262],'r'],ayvalik:['Ayvalık',[700,294],'r'],dikili:['Dikili',[719,324],'r'],aliaga:['Aliağa',[726,356],'r'],cesme:['Çeşme',[664,414],'b'],kusadasi:['Kuşadası',[753,468],'r'],didim:['Didim',[753,527],'r'],turgutreis:['Turgutreis',[753,570],'b'],bodrum:['Bodrum',[769,566],'r'],datca:['Datça',[793,602],'r'],marmaris:['Marmaris',[848,587],'r'],fethiye:['Fethiye',[926,614],'r'],kas:['Kaş',[976,663],'t']};
+const BFA='https://www.feribotseferleri.com.tr/duyurular/bodrum-ferryboat-genisletilmis-ege-hat-agi-2026';
+const TRR=[
+['ayvalik','midilli','yaklaşık 40 dk','Ertürk Lines','2026 yaz sezonunda sefer var','https://www.gtp.gr/ferries/ayvalikport/mytiliniport'],
+['dikili','midilli','30–40 dk','İDO','Mevsimlik, genelde Mayıs–Eylül; haftada 7\'ye kadar','https://www.ferryhopper.com/tr/ferry-routes/direct/dikili-mytilene'],
+['aliaga','midilli','1 sa 50 dk','Turyol Jalem','2026 yazında her gün, 31 Ekim\'e kadar; kış tarifesi açıklanmadı','https://www.feribotseferleri.com.tr/seferler/aliaga-midilli'],
+['akcay','midilli','yaklaşık 2 sa (tahmini)','BADO','17 Temmuz 2026\'da başlayan yeni hat','https://www.feribotseferleri.com.tr/seferler/midilli-akcay'],
+['cesme','sakiz','25–40 dk','Ertürk Lines ve diğer firmalar','2026 yaz sezonunda sefer var','https://www.gtp.gr/ferries/cesmeport/chiosport'],
+['kusadasi','sisam','','','Vathi ve Pisagorio limanlarına','https://www.gtp.gr/ferries/kusadasiport/vathysamosport'],
+['didim','leros','','Exas Shipping','Mevsimlik','https://www.ferryhopper.com/tr/ferry-routes/direct/didim-leros'],
+['didim','kos','','','Mevsimlik','https://www.turna.com/feribot-bileti/didim'],
+['bodrum','kos','yaklaşık 35 dk','','','https://www.gtp.gr/ferries/bodrumport/kosport'],
+['bodrum','leros','','','','https://www.gtp.gr/ferries/bodrumport/agiamarinalerosport'],
+['turgutreis','kos','yaklaşık 30 dk','Bodrum Ferryboat','Yaz sezonu',BFA],
+['turgutreis','kalimnos','yaklaşık 1 sa','Bodrum Ferryboat','Yaz sezonu','https://www.feribotseferleri.com.tr/seferler/turgutreis-kalimnos'],
+['turgutreis','leros','','Bodrum Ferryboat','2026 yazında açılan yeni hat',BFA],
+['turgutreis','patmos','','Bodrum Ferryboat','2026 yazında açılan yeni hat',BFA],
+['datca','simi','45 dk','Mavi Transfer','2026\'da 1 Haziran–31 Ekim arası, haftada birkaç gün','https://www.feribotseferleri.com.tr/seferler/datca-simi'],
+['marmaris','rodos','','','','https://www.gtp.gr/ferries/marmarisport/rhodesport'],
+['fethiye','rodos','','','','https://www.gtp.gr/ferries/fethiyeport/rhodesport'],
+['kas','meis','15–30 dk','Meis Express, İDO','Yıl boyu; kışın seferler azalabilir','https://www.ferryhopper.com/tr/ferry-routes/direct/kas-kastellorizo']
+];
+function trOf(id){return TRR.filter(t=>t[1]===id)}
+const nm=id=>byId[id]?byId[id].ad:TP[id]?TP[id][0]:HB[id][0];
+const P=id=>byId[id]?G.pts[id]:TP[id]?TP[id][1]:HB[id][1];
 function direct(id){return R.filter(r=>r[0]===id||r[1]===id).map(r=>[r[0]===id?r[1]:r[0],r])}
 function hubOf(id){const h=HE.find(e=>e[0]===id&&e[2]==='feribot');return h?HB[h[1]][0]:'anakara'}
 function nbrs(id){const o=[];for(const r of R){if(r[0]===id)o.push([r[1],1]);if(r[1]===id)o.push([r[0],1])}
+ for(const t of TRR){if(t[0]===id)o.push([t[1],1]);if(t[1]===id)o.push([t[0],1])}
  for(const r of XR){if(r[0]===id)o.push([r[1],1.05]);if(r[1]===id)o.push([r[0],1.05])}
  for(const e of HE){const w=e[2]==='kara'?1.6:1.1;if(e[0]===id)o.push([e[1],w]);if(e[1]===id)o.push([e[0],w])}return o}
 function route(a,b){const dist={[a]:0},prev={},q=new Set([a]);
@@ -544,10 +575,11 @@ function route(a,b){const dist={[a]:0},prev={},q=new Set([a]);
   for(const [v,w] of nbrs(u)){const d=dist[u]+w;if(dist[v]===undefined||d<dist[v]){dist[v]=d;prev[v]=u;q.add(v)}}}
  if(dist[b]===undefined)return null;const p=[b];while(p[0]!==a)p.unshift(prev[p[0]]);return p}
 function edgeInfo(a,b){const r=R.find(r=>(r[0]===a&&r[1]===b)||(r[0]===b&&r[1]===a));if(r)return{a,b,r,kind:'feribot'};
+ const t=TRR.find(t=>(t[0]===a&&t[1]===b)||(t[0]===b&&t[1]===a));if(t)return{a,b,t,kind:'tr'};
  const x=XR.find(r=>(r[0]===a&&r[1]===b)||(r[0]===b&&r[1]===a));if(x)return{a,b,kind:'feribot',note:'Doğrudan feribot hattı var; süre ve günler için tarifeye bakın',s:x[2]};
  const e=HE.find(e=>(e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a));return{a,b,kind:e[2],note:e[3],s:e[4]}}
 function drawLines(ls){const g=document.getElementById('rt');if(!g)return;
- g.innerHTML=ls.map(([[x1,y1],[x2,y2],k])=>{const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,c=.18;return `<path class="${k==='l'?'land':''}" d="M${x1} ${y1}Q${mx-dy*c} ${my+dx*c} ${x2} ${y2}"/>`}).join('')}
+ g.innerHTML=ls.map(([[x1,y1],[x2,y2],k])=>{const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,c=.18;return `<path class="${k==='l'?'land':k==='t'?'trl':''}" d="M${x1} ${y1}Q${mx-dy*c} ${my+dx*c} ${x2} ${y2}"/>`}).join('')}
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
 
 // Kartpostal çizimi
@@ -582,9 +614,10 @@ const map=document.getElementById('map');
 const L=G.out;
 map.innerHTML=`<defs><pattern id="wv" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 10q10-6 20 0t20 0" stroke="#ffffff14" fill="none"/></pattern></defs><rect width="1000" height="860" fill="var(--sea)"/><rect class="wvr" width="1000" height="860" fill="url(#wv)"/>`+
  Object.entries(L).map(([k,p])=>`<path class="land${k==='Greece'?'':' tr'}" d="${p}"/>`).join('')+
- Object.entries(G.cp).filter(([k])=>k!=='Atina').map(([k,[x,y]])=>`<circle class="cd" cx="${x}" cy="${y}" r="3.5" fill="#6d5f48"/><text class="city" x="${x+7}" y="${y+4}">${k}</text>`).join('')+
+ Object.entries(G.cp).filter(([k])=>k!=='Atina'&&k!=='Bodrum').map(([k,[x,y]])=>`<circle class="cd" cx="${x}" cy="${y}" r="3.5" fill="#6d5f48"/><text class="city" x="${x+7}" y="${y+4}">${k}</text>`).join('')+
  `<text x="720" y="300" font-family="DM Serif Display,serif" font-size="30" fill="#8a7b62" opacity=".6">TÜRKİYE</text><text x="250" y="260" font-family="DM Serif Display,serif" font-size="30" fill="#8a8170" opacity=".6">YUNANİSTAN</text><text x="400" y="700" font-family="DM Serif Display,serif" font-style="italic" font-size="26" fill="#ffffff55">Ege Denizi</text>`+
  `<g class="rt" id="rt"></g>`+Object.values(HB).map(([n,[x,y]])=>`<g class="hb" data-x="${x}" data-y="${y}"><rect fill="#0b3c75"/><text class="hub">${n}</text></g>`).join('')+
+ Object.entries(TP).map(([id,[n,[x,y],d]])=>`<g class="tp" data-id="${id}" data-x="${x}" data-y="${y}" data-d="${d}"><title>${esc(n)} (Türkiye)</title><path/><text>${esc(n)}</text></g>`).join('')+
  isl.map(i=>{const [x,y]=G.pts[i.id];const d=i.lab,o=16;const [tx,ty,ta]=d==='r'?[x+o,y+6,'start']:d==='l'?[x-o,y+6,'end']:d==='t'?[x,y-o+2,'middle']:[x,y+o+14,'middle'];return `<g class="isl${MAJOR.has(i.id)?' major':''}" data-id="${i.id}" tabindex="0" role="button" aria-label="${esc(i.ad)}"><circle class="ring" cx="${x}" cy="${y}" r="20"/><circle class="dot" cx="${x}" cy="${y}" r="9"/><text x="${tx}" y="${ty}" text-anchor="${ta}" data-x="${x}" data-y="${y}" data-d="${d}">${esc(i.ad)}</text></g>`}).join('');
 
 // Liste ve filtre
@@ -604,6 +637,9 @@ function setVB(vb,g){let [x,y,w]=vb;w=Math.min(1000,Math.max(125,w));const h=w*.
  for(const c of map.querySelectorAll('.isl .ring'))c.setAttribute('r',20/k);
  for(const g2 of map.querySelectorAll('.hb')){const x=+g2.dataset.x,y=+g2.dataset.y,r=g2.firstChild,t=g2.lastChild,s=8/k;r.setAttribute('x',x-s/2);r.setAttribute('y',y-s/2);r.setAttribute('width',s);r.setAttribute('height',s);t.setAttribute('x',x+8/k);t.setAttribute('y',y+16/k)}
  for(const c of map.querySelectorAll('circle.cd'))c.setAttribute('r',3.5/k);
+ for(const g3 of map.querySelectorAll('.tp')){const x=+g3.dataset.x,y=+g3.dataset.y,d=g3.dataset.d,s=6/k,t=g3.lastChild,o=10/k;
+  g3.querySelector('path').setAttribute('d',`M${x} ${y-s}L${x+s} ${y}L${x} ${y+s}L${x-s} ${y}Z`);
+  if(d==='r'){t.setAttribute('x',x+o);t.setAttribute('y',y+4/k);t.setAttribute('text-anchor','start')}else if(d==='t'){t.setAttribute('x',x);t.setAttribute('y',y-o);t.setAttribute('text-anchor','middle')}else{t.setAttribute('x',x);t.setAttribute('y',y+o+9/k);t.setAttribute('text-anchor','middle')}}
  zr.value=k.toFixed(1);document.getElementById('zk').textContent=(k<10?k.toFixed(1).replace('.0',''):Math.round(k))+'×';scaleBar();}
 function scaleBar(){const px=map.clientWidth/VB[2];if(!px)return;const kmPx=KMU/px;const want=kmPx*110;
  const nice=[2,5,10,20,25,50,100,150,200,300].find(n=>n>=want*.6)||300;
@@ -656,11 +692,12 @@ function open(id,push=true){const i=byId[id];if(!i)return;cur=id;
  <section class="sec"><h3>Nerede yenir</h3><ul>${i.ye.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ul></section>
  <section class="sec"><h3>Mutlaka tadın</h3><div class="taste">${i.lez.map(x=>`<span>${esc(x)}</span>`).join('')}</div></section>
  <section class="sec"><h3>Plajlar</h3><div class="taste">${i.plaj.map(x=>`<span>${esc(x)}</span>`).join('')}</div></section>
+ ${trOf(i.id).length?`<section class="sec ferr trsec"><h3>Türkiye'den</h3><ul>${trOf(i.id).map(t=>`<li><b>${esc(TP[t[0]][0])}</b><em class="t">${esc(t[2]||'')}</em>${t[3]||t[4]?`<span>${esc([t[3],t[4]].filter(Boolean).join(' · '))}</span>`:''}<a href="${t[5]}" target="_blank" rel="noopener">Sefer bilgisi</a></li>`).join('')}</ul><p class="tiny">Türk vatandaşları için kapıda vize uygulaması dönemsel; gitmeden pasaport ve vize koşullarını kontrol edin.</p></section>`:''}
  <section class="sec ferr"><h3>Diğer adalara feribot</h3>${direct(i.id).length?`<ul>${direct(i.id).map(([o,r])=>`<li><b>${esc(byId[o].ad)}</b><em class="t">${esc(r[2])}</em><span>${esc(r[3])} · ${esc(r[4])}</span><a href="https://www.gtp.gr/ferries/${r[5]}" target="_blank" rel="noopener">Tarifeyi gör</a></li>`).join('')}</ul>`:extra(i.id).length?'':`<p>Listedeki adalara doğrudan feribot yok; ${esc(hubOf(i.id))} üzerinden aktarmalı gidilir.</p>`}${extra(i.id).length?`<p class="also"><b>Ayrıca doğrudan hat:</b> ${extra(i.id).map(([o,s])=>`<a href="https://www.gtp.gr/ferries/${s}" target="_blank" rel="noopener">${esc(byId[o].ad)}</a>`).join(', ')}</p>`:''}<button class="planbtn" data-plan="${i.id}">Buradan rota planla</button></section>
  <section class="sec"><h3>Fotoğraflar</h3><div class="links"><a href="https://commons.wikimedia.org/w/index.php?search=${q}&title=Special:MediaSearch&type=image" target="_blank" rel="noopener">Wikimedia fotoğrafları</a><a class="alt" href="https://www.google.com/search?tbm=isch&q=${q}" target="_blank" rel="noopener">Google Görseller</a></div><p class="tiny">Fotoğraflar yeni sekmede açılır. Mekânlar sezona göre değişebilir.</p></section></div>`;
  sheet.querySelector('.x').onclick=close;
  sheet.querySelector('.planbtn').onclick=()=>{fromS.value=i.id;if(toS.value===i.id)toS.value='';close();plan();document.getElementById('rota').scrollIntoView({behavior:'smooth'})};
- drawLines([...direct(i.id),...extra(i.id)].map(([o])=>[P(i.id),P(o),'f']));
+ drawLines([...[...direct(i.id),...extra(i.id)].map(([o])=>[P(i.id),P(o),'f']),...trOf(i.id).map(t=>[P(t[0]),P(i.id),'t'])]);
  sheet.querySelector('.p').onclick=()=>open(isl[(idx+isl.length-1)%isl.length].id);
  sheet.querySelector('.n').onclick=()=>open(isl[(idx+1)%isl.length].id);
  sheet.classList.add('open');scrim.classList.add('open');sheet.scrollTop=0;sheet.focus();
@@ -680,17 +717,20 @@ document.addEventListener('keydown',e=>{if(!cur)return;const idx=isl.indexOf(byI
 // Rota planlayıcı
 const fromS=document.getElementById('from'),toS=document.getElementById('to'),res=document.getElementById('res');
 const opts=`<option value="">Ada seçin</option>`+[...isl].sort((a,b)=>a.ad.localeCompare(b.ad,'tr')).map(i=>`<option value="${i.id}">${esc(i.ad)}</option>`).join('');
-fromS.innerHTML=opts;toS.innerHTML=opts;
+const trOpts=`<optgroup label="Türkiye limanları">${Object.entries(TP).sort((a,b)=>a[1][0].localeCompare(b[1][0],'tr')).map(([id,[n]])=>`<option value="${id}">${esc(n)}</option>`).join('')}</optgroup>`;
+fromS.innerHTML=opts+trOpts;toS.innerHTML=opts+trOpts;
+map.addEventListener('click',e=>{const g=e.target.closest('.tp');if(!g)return;fromS.value=g.dataset.id;if(toS.value===g.dataset.id)toS.value='';plan();document.getElementById('rota').scrollIntoView({behavior:'smooth'})});
 function plan(){const a=fromS.value,b=toS.value;
- if(!a||!b){res.innerHTML=a?`<p>${esc(byId[a].ad)} adasından doğrudan ${direct(a).length+extra(a).length} adaya feribot var; haritada sarıyla görünüyor. Şimdi varış adasını seçin.</p>`:'';lastPlan=a?[...direct(a),...extra(a)].map(([o])=>[P(a),P(o),'f']):[];drawLines(lastPlan);return}
+ if(!a||!b){if(a&&TP[a]){const ts=TRR.filter(t=>t[0]===a);res.innerHTML=`<p>${esc(TP[a][0])} limanından ${ts.map(t=>esc(byId[t[1]].ad)).join(', ')} adasına doğrudan sefer var; haritada kırmızı kesik çizgiyle görünüyor. Şimdi varış adasını seçin.</p>`;lastPlan=ts.map(t=>[P(a),P(t[1]),'t']);drawLines(lastPlan);return}
+  res.innerHTML=a?`<p>${esc(byId[a].ad)} adasından doğrudan ${direct(a).length+extra(a).length} adaya feribot var; haritada sarıyla görünüyor. Şimdi varış adasını seçin.</p>`:'';lastPlan=a?[...direct(a),...extra(a)].map(([o])=>[P(a),P(o),'f']):[];drawLines(lastPlan);return}
  if(a===b){res.innerHTML='<p>Aynı adayı seçtiniz.</p>';lastPlan=[];drawLines([]);return}
  const path=route(a,b);if(!path){res.innerHTML='<p>Rota bulunamadı.</p>';return}
  const legs=path.slice(1).map((n,k)=>edgeInfo(path[k],n));
  const ferries=legs.filter(l=>l.kind!=='kara').length;
- const head=legs.length===1&&legs[0].r?'Doğrudan feribot var':`${legs.length} ayaklı yolculuk${ferries<legs.length?' (karayolu dahil)':''}`;
- res.innerHTML=`<div class="head">${esc(nm(a))} → ${esc(nm(b))}: ${head}</div>`+legs.map(l=>`<div class="leg${l.kind==='kara'?' land':''}"><i>${l.kind==='kara'?ICR:ICB}</i><div><b>${esc(nm(l.a))} → ${esc(nm(l.b))}</b>${l.r?`<span>${esc(l.r[2])} · ${esc(l.r[3])}</span><span>${esc(l.r[4])}</span><a href="https://www.gtp.gr/ferries/${l.r[5]}" target="_blank" rel="noopener">Tarifeyi gör</a>`:`<span>${esc(l.note)}</span>${l.s?`<a href="https://www.gtp.gr/ferries/${l.s}" target="_blank" rel="noopener">Tarifeyi gör</a>`:''}`}</div></div>`).join('')+
+ const head=legs.length===1&&(legs[0].r||legs[0].t)?'Doğrudan feribot var':`${legs.length} ayaklı yolculuk${ferries<legs.length?' (karayolu dahil)':''}`;
+ res.innerHTML=`<div class="head">${esc(nm(a))} → ${esc(nm(b))}: ${head}</div>`+legs.map(l=>l.t?`<div class="leg trk"><i>${ICB}</i><div><b>${esc(nm(l.a))} → ${esc(nm(l.b))}</b>${l.t[2]||l.t[3]?`<span>${esc([l.t[2],l.t[3]].filter(Boolean).join(' · '))}</span>`:''}${l.t[4]?`<span>${esc(l.t[4])}</span>`:''}<a href="${l.t[5]}" target="_blank" rel="noopener">Sefer bilgisi</a></div></div>`:`<div class="leg${l.kind==='kara'?' land':''}"><i>${l.kind==='kara'?ICR:ICB}</i><div><b>${esc(nm(l.a))} → ${esc(nm(l.b))}</b>${l.r?`<span>${esc(l.r[2])} · ${esc(l.r[3])}</span><span>${esc(l.r[4])}</span><a href="https://www.gtp.gr/ferries/${l.r[5]}" target="_blank" rel="noopener">Tarifeyi gör</a>`:`<span>${esc(l.note)}</span>${l.s?`<a href="https://www.gtp.gr/ferries/${l.s}" target="_blank" rel="noopener">Tarifeyi gör</a>`:''}`}</div></div>`).join('')+
  (legs.length>2?`<p class="tiny">Uzun aktarmalarda Atina üzerinden uçak çoğu zaman daha hızlıdır.</p>`:'');
- lastPlan=legs.map(l=>[P(l.a),P(l.b),l.kind==='kara'?'l':'f']);drawLines(lastPlan);
+ lastPlan=legs.map(l=>[P(l.a),P(l.b),l.kind==='kara'?'l':l.kind==='tr'?'t':'f']);drawLines(lastPlan);
 }
 fromS.onchange=plan;toS.onchange=plan;
 document.getElementById('swap').onclick=()=>{const t=fromS.value;fromS.value=toS.value;toS.value=t;plan()};
