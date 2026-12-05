@@ -33,7 +33,7 @@
   "listLabel": "Ada listesi",
   "note": "Liste, turist yoğunluğuna göre yaklaşık bir seçkidir. Restoran ve feribot bilgileri sezona göre değişebilir; gitmeden kontrol edin.",
   "planH2": "Adadan adaya nasıl gidilir",
-  "planIntro": "İki ada seçin: arada doğrudan feribot varsa şirketi, süresi ve sezonu görünür; yoksa en az aktarmalı yol (Pire, Kyllini gibi anakara limanları üzerinden) önerilir. Nereden kutusunda Türkiye limanları da var; Türkiye'den gelen hatlar kırmızı kesik çizgiyle, rota ise sarı çizgiyle gösterilir.",
+  "planIntro": "İki nokta seçin: doğrudan feribot varsa şirketi, süresi ve sezonu görünür; yoksa en az aktarmalı yol önerilir. Türkiye limanları da listede; rota haritada sarı, Türkiye'den gelen hatlar kırmızı kesik çizgiyle çizilir.",
   "from": "Nereden",
   "to": "Nereye",
   "swap": "Yönleri değiştir",
@@ -103,7 +103,13 @@
   "nfMap": "Haritaya dönün",
   "nfAll": "bütün adalara",
   "heroAlt": "Santorini, Oia: kalderaya bakan mavi kubbeli kiliseler",
-  "photoBy": "Fotoğraf:"
+  "photoBy": "Fotoğraf:",
+  "popular": "Popüler rotalar:",
+  "exploreH2": "Adaları keşfet",
+  "backToPlanner": "Rota planlayıcı",
+  "goFrom": "Buradan git",
+  "goTo": "Buraya git",
+  "showOnMap": "Haritada göster"
  },
  "en": {
   "htmlLang": "en",
@@ -139,7 +145,7 @@
   "listLabel": "Island list",
   "note": "The selection roughly follows visitor numbers. Restaurants and ferry details change with the season; check before you travel.",
   "planH2": "How to get from island to island",
-  "planIntro": "Pick two islands: if there is a direct ferry you will see the operator, the crossing time and the season; if not, the route with the fewest changes is suggested (via mainland ports such as Piraeus or Kyllini). The From box also lists Turkish ports; crossings from Turkey are drawn as red dashed lines and your route in yellow.",
+  "planIntro": "Pick two places: if there is a direct ferry you'll see the operator, crossing time and season; if not, the route with the fewest changes. Turkish ports are listed too; your route is drawn in yellow, crossings from Turkey as red dashed lines.",
   "from": "From",
   "to": "To",
   "swap": "Swap direction",
@@ -209,7 +215,13 @@
   "nfMap": "Back to the map",
   "nfAll": "all the islands",
   "heroAlt": "Oia, Santorini: blue-domed churches above the caldera",
-  "photoBy": "Photo:"
+  "photoBy": "Photo:",
+  "popular": "Popular routes:",
+  "exploreH2": "Explore the islands",
+  "backToPlanner": "Route planner",
+  "goFrom": "Start here",
+  "goTo": "Go here",
+  "showOnMap": "Show on map"
  },
  "el": {
   "htmlLang": "el",
@@ -245,7 +257,7 @@
   "listLabel": "Λίστα νησιών",
   "note": "Η επιλογή ακολουθεί κατά προσέγγιση την επισκεψιμότητα. Εστιατόρια και δρομολόγια αλλάζουν ανά εποχή· ελέγξτε πριν ταξιδέψετε.",
   "planH2": "Πώς θα πάτε από νησί σε νησί",
-  "planIntro": "Επιλέξτε δύο νησιά: αν υπάρχει απευθείας πλοίο, βλέπετε την εταιρεία, τη διάρκεια και την περίοδο· αλλιώς προτείνεται η διαδρομή με τις λιγότερες αλλαγές (μέσω λιμανιών της ηπειρωτικής χώρας, όπως ο Πειραιάς ή η Κυλλήνη). Στο πεδίο «Από» υπάρχουν και λιμάνια της Τουρκίας· τα δρομολόγια από την Τουρκία φαίνονται με κόκκινη διακεκομμένη γραμμή και η διαδρομή σας με κίτρινη.",
+  "planIntro": "Επιλέξτε δύο σημεία: αν υπάρχει απευθείας πλοίο, βλέπετε εταιρεία, διάρκεια και περίοδο· αλλιώς τη διαδρομή με τις λιγότερες αλλαγές. Περιλαμβάνονται και λιμάνια της Τουρκίας· η διαδρομή φαίνεται με κίτρινο, τα δρομολόγια από την Τουρκία με κόκκινη διακεκομμένη γραμμή.",
   "from": "Από",
   "to": "Προς",
   "swap": "Αντιστροφή",
@@ -315,6 +327,12 @@
   "nfMap": "Επιστροφή στον χάρτη",
   "nfAll": "όλα τα νησιά",
   "heroAlt": "Οία, Σαντορίνη: εκκλησίες με μπλε τρούλους πάνω από την καλντέρα",
-  "photoBy": "Φωτογραφία:"
+  "photoBy": "Φωτογραφία:",
+  "popular": "Δημοφιλείς διαδρομές:",
+  "exploreH2": "Εξερευνήστε τα νησιά",
+  "backToPlanner": "Σχεδιασμός διαδρομής",
+  "goFrom": "Αφετηρία",
+  "goTo": "Προορισμός",
+  "showOnMap": "Στον χάρτη"
  }
 }
