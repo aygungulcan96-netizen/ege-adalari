@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aygungulcan96-netizen.github.io/ege-adalari/sitemap.xml
+Sitemap: https://egeninadalari.com/sitemap.xml

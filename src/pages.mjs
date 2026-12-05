@@ -2,7 +2,7 @@
 import fs from 'fs';
 
 // Yayın adresi. Alan adı alınınca SITE = 'https://alanadi.com' yap; BASE kendiliğinden '' olur.
-export const SITE = 'https://aygungulcan96-netizen.github.io/ege-adalari';
+export const SITE = 'https://egeninadalari.com';
 export const BASE = new URL(SITE).pathname.replace(/\/$/, '');
 export const LANGS = ['tr', 'en', 'el'];
 const LABEL = { tr: 'TR', en: 'EN', el: 'ΕΛ' };

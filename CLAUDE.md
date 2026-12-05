@@ -10,7 +10,7 @@ Site üç dilde yayınlanır: Türkçe (ana dil, `/`), İngilizce (`/en/`), Yuna
    - Arayüz metinleri: `src/i18n/ui.json` (tr, en, el anahtarları aynı olmalı).
 3. `node src/build.mjs` çalıştır. "ÇEVİRİ UYARILARI" listesi boş olmalı.
    - Çevirileri güncelledikten sonra damgaları yenilemek için: `node src/build.mjs --stamp`, ardından tekrar `node src/build.mjs`.
-4. `site/` klasörünü de commit et; GitHub Pages `site/` klasörünü yayınlar (`.github/workflows/pages.yml`, main'e her push'ta; build komutu yok). Adres: https://aygungulcan96-netizen.github.io/ege-adalari/
+4. `site/` klasörünü de commit et; GitHub Pages `site/` klasörünü yayınlar (`.github/workflows/pages.yml`, main'e her push'ta; build komutu yok). Adres: https://egeninadalari.com (Cloudflare'de alınan alan adı; DNS kayıtları Cloudflare'de, proxy kapalı/"DNS only")
 
 Uyarı listesi boş değilken yayınlama: çevirisi eski kalan sayfalar İngilizce ve Yunanca sürümde eski bilgiyi gösterir.
 
@@ -19,7 +19,7 @@ Uyarı listesi boş değilken yayınlama: çevirisi eski kalan sayfalar İngiliz
 - Feribot hattı sayfaları (`/feribot/<kalkış>-<varış>/`, en: `/en/ferries/`, el: `/el/ploia/`) `R`, `PR` ve `TRR` listelerinden otomatik üretilir; yeni hat eklemek için yalnızca veriye satır ekle.
 - Türk feribot firmalarının resmî siteleri `src/data.js` içindeki `OPU` listesinde.
 - Paylaşım görselleri `src/static/og/<ada>.jpg`; yeni ada eklenirse görseli de üret.
-- Alan adı değişince `src/pages.mjs` içindeki `SITE` değerini güncelle. Site şu an alt klasörde (`/ege-adalari`) yayında; build kökten başlayan yolların başına bu öneki kendisi ekler (`BASE`). Alan adına geçince önek kendiliğinden kalkar; GitHub Pages ayarlarına özel alan adını da gir.
+- Alan adı değişince `src/pages.mjs` içindeki `SITE` değerini güncelle. `SITE` bir alt klasör içerirse build kökten başlayan yolların başına bu öneki (`BASE`) kendisi ekler; şu an kökte yayında, önek yok.
 - Netlify'dan çıkıldı (ücretsiz plan kredisi bitince yayın durmuştu).
 - Türkçe ek çekimi (Santorini'de, Naksos'a) `loc`/`dat` fonksiyonlarıyla yapılır.
 - Gerçek kişisel bilgiler (iletişim e-postası, veri sorumlusu) kullanıcıdan gelmeden doldurulmaz; sarı boşluk olarak kalır.
