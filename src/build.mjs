@@ -2,14 +2,14 @@
 // Çeviri damgalarını güncellemek için (çeviriler Türkçeye göre yenilendikten sonra): node src/build.mjs --stamp
 import fs from 'fs';
 import vm from 'vm';
-import { pages, SITE, LANGS, esc, hash, langSwitch, hreflang, writeSitemap } from './pages.mjs';
+import { pages, SITE, LANGS, esc, hash, langSwitch, hreflang, writeSitemap, ogImg, basemap } from './pages.mjs';
 
 const d = new URL('.', import.meta.url).pathname, out = d + '../site/';
 const rd = f => fs.readFileSync(d + f, 'utf8');
 const data = rd('data.js'), tpl = rd('page.html'), geo = rd('map.json'), adjRaw = rd('adj.json');
 const UI = JSON.parse(rd('i18n/ui.json')), NAMES = JSON.parse(rd('i18n/names.json'));
 const CONTENT = { en: JSON.parse(rd('i18n/en.json')), el: JSON.parse(rd('i18n/el.json')) };
-const adj = JSON.parse(adjRaw);
+const adj = JSON.parse(adjRaw), GEO = JSON.parse(geo);
 const js = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const stamp = process.argv.includes('--stamp');
 
@@ -40,19 +40,20 @@ let total = 0;
 for (const L of LANGS) {
   const T = UI[L], N = L === 'tr' ? null : NAMES[L], C = L === 'tr' ? null : CONTENT[L];
   const LP = NAMES.paths[L];
-  const S = vm.runInNewContext(data + `\n;applyLang(${js(N)},${js(C)});({GR,D,R,HB,HE,MAJOR,TP,TRR,PR,postcard,esc})`);
+  const S = vm.runInNewContext(data + `\n;applyLang(${js(N)},${js(C)});({GR,D,R,HB,HE,MAJOR,TP,TRR,PR,postcard,esc,opsLinks})`);
   const GRF = L === 'tr' ? Object.fromEntries(Object.entries(S.GR).map(([k, v]) => [k, v + ' adaları'])) : N.groups;
-  const ctx = { L, T, LP, GRF, NAMES, UI };
+  const ctx = { L, T, LP, GRF, NAMES, UI, geo: GEO };
   let html = tpl
     .replace('__DATA__', () => data)
     .replace('__T__', () => js(T)).replace('__LP__', () => js(LP)).replace('__GRF__', () => js(GRF))
     .replace('__NAMES__', () => js(N)).replace('__CONTENT__', () => js(C))
     .replace('__GEO__', () => geo).replace('__ADJ__', () => adjRaw)
-    .replace('__HREFLANG__', () => hreflang(ctx, 'home'))
+    .replace('__HREFLANG__', () => hreflang(ctx, 'home') + ogImg('/assets/hero-santorini-1600.jpg', [1600, 1067], T.heroAlt))
+    .replace('__CARDS__', () => Object.entries(S.GR).map(([k]) => { const g = S.D.filter(a => a[3] === k); return `<div class="grp" data-g="${k}"><h3>${esc(GRF[k])} <small>${g.length}</small></h3>${g.map(a => { const i = { id: a[0], ad: a[1], gr: a[2], g: a[3], sig: a[4], c: a[6], sum: a[7] }; return `<article class="card">${S.postcard(i, true)}<a class="cl" href="${LP.prefix}/${i.id}/"><b>${esc(i.ad)}</b><small>${esc(i.gr)}</small><p>${esc(i.sum)}</p></a><button class="row" data-id="${i.id}" type="button">${esc(T.showOnMap)}</button></article>`; }).join('')}</div>`; }).join(''))
     .replace('__LANGSW__', () => langSwitch(ctx, 'home'))
     .replace('__ALLISL__', () => Object.entries(GRF).map(([g, n]) => `<b>${esc(n)}:</b> ` + S.D.filter(a => a[3] === g).map(a => `<a href="${LP.prefix}/${a[0]}/">${esc(a[1])}</a>`).join(' ')).join('<br>'))
     .replaceAll('__SITE__', SITE);
-  const vars = { ...T, P: LP.prefix, pIslands: LP.islands, pAbout: LP.about, pContact: LP.contact, pPrivacy: LP.privacy };
+  const vars = { ...T, P: LP.prefix, pFerries: LP.ferries, pIslands: LP.islands, pAbout: LP.about, pContact: LP.contact, pPrivacy: LP.privacy };
   html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => {
     if (!(k in vars)) throw new Error('Eksik anahtar: ' + k);
     return k === 'dataNote' ? esc(vars[k]).replace('{link}', '<a href="https://www.greekferries.gr/" target="_blank" rel="noopener">greekferries.gr</a>') : esc(vars[k]);
@@ -63,6 +64,7 @@ for (const L of LANGS) {
   total += 1 + pages(S, adj, dir, ctx);
 }
 writeSitemap(out);
+fs.writeFileSync(out + 'assets/basemap.svg', basemap(GEO));
 fs.writeFileSync(out + 'robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`site üretildi: ${total} sayfa (${LANGS.join(', ')})`);
 if (warn.length) { console.log(`\nÇEVİRİ UYARILARI (${warn.length}):\n` + warn.map(w => ' - ' + w).join('\n')); process.exitCode = stamp ? 0 : 0; }

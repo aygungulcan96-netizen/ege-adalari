@@ -393,6 +393,9 @@ R.push(
 // Türkiye limanları ve adalara doğrudan hatlar
 const TP={akcay:['Akçay',[714,262],'r'],ayvalik:['Ayvalık',[700,294],'r'],dikili:['Dikili',[719,324],'r'],aliaga:['Aliağa',[726,356],'r'],cesme:['Çeşme',[664,414],'b'],kusadasi:['Kuşadası',[753,468],'r'],didim:['Didim',[753,527],'r'],turgutreis:['Turgutreis',[753,570],'b'],bodrum:['Bodrum',[769,566],'r'],datca:['Datça',[793,602],'r'],marmaris:['Marmaris',[848,587],'r'],fethiye:['Fethiye',[926,614],'r'],kas:['Kaş',[976,663],'t']};
 const BFA='https://www.feribotseferleri.com.tr/duyurular/bodrum-ferryboat-genisletilmis-ege-hat-agi-2026';
+// Türk feribot firmalarının resmî siteleri (feribotseferleri.com.tr şirket sayfalarından, 5 Aralık 2026)
+const OPU={'Ertürk Lines':'https://www.erturk.com.tr','Turyol':'https://turyol.com','Bodrum Ferryboat':'https://bodrumferibot.com','İDO':'https://egeadalari.ido.com.tr','BADO':'https://bado.balikesirulasim.com.tr','Mavi Transfer':'https://www.mavitransfer.com'};
+function opsLinks(ops){return Object.keys(OPU).filter(k=>String(ops||'').includes(k)).map(k=>[k,OPU[k]])}
 const TRR=[
 ['ayvalik','midilli','yaklaşık 40 dk','Ertürk Lines','2026 yaz sezonunda sefer var','https://www.gtp.gr/ferries/ayvalikport/mytiliniport'],
 ['dikili','midilli','30–40 dk','İDO','Mevsimlik, genelde Mayıs–Eylül; haftada 7\'ye kadar','https://www.ferryhopper.com/tr/ferry-routes/direct/dikili-mytilene'],

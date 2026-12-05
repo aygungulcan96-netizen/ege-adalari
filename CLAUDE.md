@@ -15,6 +15,9 @@ Site üç dilde yayınlanır: Türkçe (ana dil, `/`), İngilizce (`/en/`), Yuna
 Uyarı listesi boş değilken yayınlama: çevirisi eski kalan sayfalar İngilizce ve Yunanca sürümde eski bilgiyi gösterir.
 
 ## Notlar
+- Feribot hattı sayfaları (`/feribot/<kalkış>-<varış>/`, en: `/en/ferries/`, el: `/el/ploia/`) `R`, `PR` ve `TRR` listelerinden otomatik üretilir; yeni hat eklemek için yalnızca veriye satır ekle.
+- Türk feribot firmalarının resmî siteleri `src/data.js` içindeki `OPU` listesinde.
+- Paylaşım görselleri `src/static/og/<ada>.jpg`; yeni ada eklenirse görseli de üret.
 - Alan adı değişince `src/pages.mjs` içindeki `SITE` değerini güncelle.
 - Türkçe ek çekimi (Santorini'de, Naksos'a) `loc`/`dat` fonksiyonlarıyla yapılır.
 - Gerçek kişisel bilgiler (iletişim e-postası, veri sorumlusu) kullanıcıdan gelmeden doldurulmaz; sarı boşluk olarak kalır.

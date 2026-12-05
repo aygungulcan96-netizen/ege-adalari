@@ -18,19 +18,22 @@ const endsV = s => /[aıoueiöü]$/.test(s.toLocaleLowerCase('tr'));
 const hard = s => /[fstkçşhp]$/.test(s.toLocaleLowerCase('tr'));
 export const loc = s => s + "'" + (hard(s) ? 't' : 'd') + (front(s) ? 'e' : 'a');
 export const dat = s => s + "'" + (endsV(s) ? 'y' : '') + (front(s) ? 'e' : 'a');
+export const abl = s => loc(s) + 'n';
+export const short = s => String(s).replace(/\s*\(.*\)\s*$/, '');
 
 // Bir sayfanın her dildeki adresi
 export function urlFor(L, key) {
   const p = PATHS[L];
   if (key === 'home') return `${p.prefix}/`;
   if (key.startsWith('island:')) return `${p.prefix}/${key.slice(7)}/`;
+  if (key.startsWith('route:')) return `${p.prefix}/${p.ferries}/${key.slice(6)}/`;
   return `${p.prefix}/${p[key]}/`;
 }
 export const hreflang = (ctx, key) => LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${urlFor(l, key)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${SITE}${urlFor('tr', key)}">`;
 export const langSwitch = (ctx, key, cls) => `<span class="langs ${cls || ''}" aria-label="${esc(ctx.T.langMenu)}">${LANGS.map(l => l === ctx.L ? `<b aria-current="true">${LABEL[l]}</b>` : `<a href="${urlFor(l, key)}" hreflang="${l}" lang="${l}">${LABEL[l]}</a>`).join('')}</span>`;
 
 export function pages(S, adj, out, ctx) {
-  const { GR, D, R, HB, HE, MAJOR, TP, TRR, PR, postcard } = S;
+  const { GR, D, R, HB, HE, MAJOR, TP, TRR, PR, postcard, opsLinks } = S;
   const { L, T, LP, GRF } = ctx;
   const P = LP.prefix;
   const isl = D.map(a => ({ id: a[0], ad: a[1], gr: a[2], g: a[3], sig: a[4], c: a[6], sum: a[7], yap: a[8], ye: a[9], lez: a[10], plaj: a[11], zaman: a[12], ul: a[13] }));
@@ -46,6 +49,12 @@ export function pages(S, adj, out, ctx) {
     return o;
   };
   const trOf = id => TRR.filter(t => t[1] === id);
+  const { geo } = ctx;
+  const nm = id => byId[id] ? byId[id].ad : TP[id] ? TP[id][0] : HB[id][0];
+  const pt = id => byId[id] ? geo.pts[id] : TP[id] ? TP[id][1] : HB[id][1];
+  const ROUTES = routesOf(S);
+  const rUrl = r => `${P}/${LP.ferries}/${r.slug}/`;
+  const findR = (a, b) => ROUTES.find(r => (r.a === a && r.b === b) || (r.a === b && r.b === a));
   const write = (p, html) => { fs.mkdirSync(out + p, { recursive: true }); fs.writeFileSync(out + p + 'index.html', html); };
   let n = 0;
   if (L === 'tr') { SITEMAP.length = 0; SITEMAP.push(['home', '1.0']); fs.mkdirSync(out + 'assets', { recursive: true }); fs.writeFileSync(out + 'assets/site.css', CSS); }
@@ -77,11 +86,12 @@ export function pages(S, adj, out, ctx) {
   <section><h2>${esc(T.whereEat)}</h2><ul class="cards">${i.ye.map(([t, d]) => `<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ul><p class="tiny">${esc(T.venuesNote)}</p></section>
   <section><h2>${esc(T.mustTry)}</h2><p class="chips">${i.lez.map(x => `<span>${esc(x)}</span>`).join('')}</p></section>
   <section><h2>${esc(T.beaches)}</h2><p class="chips">${i.plaj.map(x => `<span>${esc(x)}</span>`).join('')}</p></section>
-  ${tr.length ? `<section><h2>${esc(h2tr)}</h2><ul class="cards tr">${tr.map(t => `<li><b>${esc(TP[t[0]][0])} → ${esc(i.ad)}</b>${[t[2], t[3], t[4]].filter(Boolean).map(esc).join(' · ')}<br><a href="${t[5]}" rel="noopener" target="_blank">${esc(T.sailInfo)}</a></li>`).join('')}</ul><p class="tiny">${esc(T.visaNote)}</p></section>` : ''}
+  ${tr.length ? `<section><h2>${esc(h2tr)}</h2><ul class="cards tr">${tr.map(t => `<li><b><a href="${rUrl(findR(t[0], i.id))}">${esc(TP[t[0]][0])} → ${esc(i.ad)}</a></b>${[t[2], t[3], t[4]].filter(Boolean).map(esc).join(' · ')}<br><a href="${t[5]}" rel="noopener" target="_blank">${esc(T.sailInfo)}</a>${opsLinks(t[3]).map(([k, u]) => ` · <a href="${u}" rel="noopener" target="_blank">${esc(k)} ↗</a>`).join('')}</li>`).join('')}</ul><p class="tiny">${esc(T.visaNote)}</p></section>` : ''}
   <section><h2>${esc(T.ferriesOther)}</h2>
-    ${dr.length ? `<ul class="cards">${dr.map(([o, r]) => `<li><b>${esc(i.ad)} → <a href="${P}/${o}/">${esc(byId[o].ad)}</a></b>${esc(r[2])} · ${esc(r[3])} · ${esc(r[4])}<br><a href="https://www.gtp.gr/ferries/${r[5]}" rel="noopener" target="_blank">${esc(T.seeTimetable)}</a></li>`).join('')}</ul>` : ''}
+    ${dr.length ? `<ul class="cards">${dr.map(([o, r]) => `<li><b><a href="${rUrl(findR(i.id, o))}">${esc(i.ad)} → ${esc(byId[o].ad)}</a></b>${esc(r[2])} · ${esc(r[3])} · ${esc(r[4])}<br><a href="https://www.gtp.gr/ferries/${r[5]}" rel="noopener" target="_blank">${esc(T.seeTimetable)}</a></li>`).join('')}</ul>` : ''}
     ${ex.length ? `<p><b>${esc(T.alsoIslands)}</b> ${ex.map(([o]) => `<a href="${P}/${o}/">${esc(byId[o].ad)}</a>`).join(', ')}.</p>` : ''}
-    ${hb.length ? `<p><b>${esc(T.fromMainland)}</b> ${hb.map(esc).join('; ')}.</p>` : ''}
+    ${PR.some(r => r[0] === i.id) ? `<h3>${esc(T.mainlandFerries)}</h3><ul class="cards">${PR.filter(r => r[0] === i.id).map(r => `<li><b><a href="${rUrl(findR(r[1], i.id))}">${esc(HB[r[1]][0])} → ${esc(i.ad)}</a></b>${esc(r[2])} · ${esc(r[3])} · ${esc(r[4])}</li>`).join('')}</ul>` : ''}
+    ${hb.length > PR.filter(r => r[0] === i.id).length ? `<p><b>${esc(T.fromMainland)}</b> ${hb.slice(PR.filter(r => r[0] === i.id).length).map(esc).join('; ')}.</p>` : ''}
     <p class="tiny">${esc(T.directExplain)}</p>
   </section>
 </article>
@@ -91,10 +101,69 @@ export function pages(S, adj, out, ctx) {
   <p><a href="${P}/${LP.islands}/">${esc(T.allIslandsArrow)}</a></p>
 </aside>
 </div></div>`;
-    write(`${i.id}/`, shell(ctx, { title, desc, key: 'island:' + i.id, body, ld }));
+    write(`${i.id}/`, shell(ctx, { title, desc, key: 'island:' + i.id, body, ld: [ld, crumbLd([[T.home, `${P}/`], [GRF[i.g], `${P}/${LP.islands}/`], [i.ad, `${P}/${i.id}/`]])], img: `/og/${i.id}.jpg` }));
     if (L === 'tr') SITEMAP.push(['island:' + i.id, MAJOR.has(i.id) ? '0.9' : '0.8']);
     n++;
   }
+
+  // --- Feribot hattı sayfaları ---
+  const K = { tr: T.secTurkey, gr: T.secMainland, isl: T.secIslands };
+  const line = r => `<li><a href="${rUrl(r)}"><b>${esc(nm(r.a))} → ${esc(nm(r.b))}</b><span>${esc([r.dur, r.ops].filter(Boolean).join(' · '))}</span></a></li>`;
+  for (const r of ROUTES) {
+    const A = nm(r.a), B = nm(r.b), sa = short(A), sb = short(B);
+    const fill = s => s.replaceAll('{a}', sa).replaceAll('{b}', sb).replaceAll('{abl}', abl(sa)).replaceAll('{dat}', dat(sb)).replaceAll('{dur}', r.dur || '');
+    const h1 = fill(T.routeH1), title = fill(T.routeTitle);
+    let lead = fill(r.dur ? T.routeLead : T.routeLeadNoDur) + (r.ops ? ' ' + T.operators + ': ' + r.ops + '.' : '') + (r.season ? ' ' + r.season + (/[.!]$/.test(r.season) ? '' : '.') : '');
+    lead = lead.replace(/\.\.(?!\.)/g, '.');
+    const desc = lead.length > 158 ? lead.slice(0, 155).replace(/\s\S*$/, '') + '…' : lead;
+    const isl2 = [r.a, r.b].filter(x => byId[x]).map(x => byId[x]);
+    const fromA = ROUTES.filter(x => x !== r && (x.a === r.a || x.b === r.a));
+    const toB = ROUTES.filter(x => x !== r && (x.a === r.b || x.b === r.b));
+    const ext = r.url && !r.url.includes('gtp.gr') ? T.sailInfo : T.timetableCta;
+    const body = `
+<nav class="crumb band" aria-label="${esc(T.crumb)}"><a href="${P}/">${esc(T.home)}</a> › <a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a> › <span>${esc(A)} – ${esc(B)}</span></nav>
+<section class="hero band"><div class="wrap hero-in">
+  <div class="hero-t">
+    <p class="kick">${esc(K[r.k])}</p>
+    <h1>${esc(h1)}</h1>
+    <p class="lead">${esc(lead)}</p>
+    <div class="facts">${r.dur ? `<div><b>${esc(T.duration)}</b>${esc(r.dur)}</div>` : ''}${r.ops ? `<div><b>${esc(T.operators)}</b>${esc(r.ops)}</div>` : ''}${r.season ? `<div><b>${esc(T.seasonFreq)}</b>${esc(r.season)}</div>` : ''}</div>
+    ${opsLinks(r.ops).length ? `<p class="opl"><b>${esc(T.opSites)}:</b> ${opsLinks(r.ops).map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(k)} ↗</a>`).join(' · ')}</p>` : ''}
+    <p class="btns">${r.url ? `<a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(ext)} ↗</a>` : ''}<a class="btn ghost" href="${P}/#r=${r.a},${r.b}">${esc(T.planOnMap)}</a></p>
+  </div>
+  <div class="hero-p">${miniMap(pt(r.a), pt(r.b), sa, sb, r.k, fill(T.mapAlt))}</div>
+</div></section>
+<div class="band"><div class="wrap cols">
+<article class="main">
+  ${r.k === 'tr' ? `<p class="note-box">${esc(T.visaNote)}</p>` : ''}
+  ${isl2.map(x => `<section class="guide"><h2>${esc(T.guideH.replace('{n}', x.ad))}</h2><div class="g-in"><a href="${P}/${x.id}/" class="g-pc" tabindex="-1" aria-hidden="true">${postcard(x, true)}</a><div><p>${esc(x.sum)}</p><p class="tiny"><b>${esc(T.bestTime)}:</b> ${esc(x.zaman)}</p><p><a href="${P}/${x.id}/">${esc(T.guideMore)}</a></p></div></div></section>`).join('')}
+  ${fromA.length ? `<section><h2>${esc(fill(T.moreFrom))}</h2><ul class="dir rl">${fromA.slice(0, 12).map(line).join('')}</ul></section>` : ''}
+  ${toB.length ? `<section><h2>${esc(fill(T.moreTo))}</h2><ul class="dir rl">${toB.slice(0, 12).map(line).join('')}</ul></section>` : ''}
+  <p class="tiny">${esc(T.directExplain)}</p>
+</article>
+<aside class="side">
+  <h2>${esc(T.navFerries)}</h2>
+  <ul class="isle-list one">${ROUTES.filter(x => x.k === r.k && x !== r).slice(0, 14).map(x => `<li><a href="${rUrl(x)}">${esc(short(nm(x.a)))} – ${esc(short(nm(x.b)))}</a></li>`).join('')}</ul>
+  <p><a href="${P}/${LP.ferries}/">${esc(T.allRoutes)}</a></p>
+</aside>
+</div></div>`;
+    const ld = crumbLd([[T.home, `${P}/`], [T.navFerries, `${P}/${LP.ferries}/`], [`${A} – ${B}`, rUrl(r)]]);
+    write(`${LP.ferries}/${r.slug}/`, shell(ctx, { title, desc, key: 'route:' + r.slug, body, ld: [ld], img: `/og/${byId[r.b] ? r.b : r.a}.jpg` }));
+    if (L === 'tr') SITEMAP.push(['route:' + r.slug, r.k === 'isl' ? '0.6' : '0.7']);
+    n++;
+  }
+  const byHub = Object.keys(HB).map(h => [h, ROUTES.filter(r => r.k === 'gr' && r.a === h)]).filter(([, l]) => l.length);
+  const ferBody = `
+<section class="hero band"><div class="wrap"><h1>${esc(T.ferriesH1)}</h1><p class="lead">${esc(T.ferriesIntro.replace('{n}', ROUTES.length))}</p></div></section>
+<div class="band"><div class="wrap">
+<section id="turkiye"><h2>${esc(T.secTurkey)} <small>${ROUTES.filter(r => r.k === 'tr').length}</small></h2><ul class="dir rl">${ROUTES.filter(r => r.k === 'tr').map(line).join('')}</ul><p class="tiny">${esc(T.visaNote)}</p></section>
+<section id="anakara"><h2>${esc(T.secMainland)} <small>${ROUTES.filter(r => r.k === 'gr').length}</small></h2>${byHub.map(([h, l]) => `<h3>${esc(HB[h][0])}</h3><ul class="dir rl">${l.map(line).join('')}</ul>`).join('')}</section>
+<section id="adalar-arasi"><h2>${esc(T.secIslands)} <small>${ROUTES.filter(r => r.k === 'isl').length}</small></h2>${Object.keys(GR).map(g => [g, ROUTES.filter(r => r.k === 'isl' && byId[r.a].g === g)]).filter(([, l]) => l.length).map(([g, l]) => `<h3>${esc(GRF[g])}</h3><ul class="dir rl">${l.map(line).join('')}</ul>`).join('')}</section>
+<p class="tiny">${esc(T.directExplain)}</p>
+</div></div>`;
+  write(`${LP.ferries}/`, shell(ctx, { title: T.ferriesTitle, desc: T.ferriesDesc, key: 'ferries', body: ferBody, ld: [crumbLd([[T.home, `${P}/`], [T.navFerries, `${P}/${LP.ferries}/`]])] }));
+  if (L === 'tr') SITEMAP.push(['ferries', '0.9']);
+  n++;
 
   const dirBody = `
 <section class="hero band"><div class="wrap"><h1>${esc(T.dirH1)}</h1><p class="lead">${esc(T.dirIntro)}</p></div></section>
@@ -118,10 +187,10 @@ export function writeSitemap(root) {
   fs.writeFileSync(root + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows.join('\n')}\n</urlset>\n`);
 }
 
-function shell(ctx, { title, desc, key, body, ld, noindex }) {
+function shell(ctx, { title, desc, key, body, ld, noindex, img }) {
   const { L, T, LP } = ctx, P = LP.prefix;
-  const nav = `<header class="nav"><div class="wrap nav-in"><a class="logo" href="${P}/">${esc(T.site)}</a><nav aria-label="${esc(T.mainMenu)}"><a href="${P}/">${esc(T.navMap)}</a><a href="${P}/${LP.islands}/">${esc(T.navIslands)}</a><a href="${P}/#rota">${esc(T.navPlanner)}</a><a href="${P}/${LP.about}/">${esc(T.navAbout)}</a>${key !== '404' ? langSwitch(ctx, key) : ''}</nav></div></header>`;
-  const foot = `<footer class="foot band"><div class="wrap foot-in"><div><b>${esc(T.site)}</b><br>${esc(T.footTag)}.</div><nav aria-label="${esc(T.footMenu)}"><a href="${P}/${LP.islands}/">${esc(T.navAll)}</a><a href="${P}/${LP.about}/">${esc(T.navAbout)}</a><a href="${P}/${LP.contact}/">${esc(T.navContact)}</a><a href="${P}/${LP.privacy}/">${esc(T.navPrivacy)}</a></nav><div class="tiny">${esc(T.mapCredit)}</div></div></footer>`;
+  const nav = `<header class="nav"><div class="wrap nav-in"><a class="logo" href="${P}/">${esc(T.site)}</a><nav aria-label="${esc(T.mainMenu)}"><a href="${P}/">${esc(T.navMap)}</a><a href="${P}/${LP.islands}/">${esc(T.navIslands)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/#rota">${esc(T.navPlanner)}</a><a href="${P}/${LP.about}/">${esc(T.navAbout)}</a>${key !== '404' ? langSwitch(ctx, key) : ''}</nav></div></header>`;
+  const foot = `<footer class="foot band"><div class="wrap foot-in"><div><b>${esc(T.site)}</b><br>${esc(T.footTag)}.</div><nav aria-label="${esc(T.footMenu)}"><a href="${P}/${LP.islands}/">${esc(T.navAll)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/${LP.about}/">${esc(T.navAbout)}</a><a href="${P}/${LP.contact}/">${esc(T.navContact)}</a><a href="${P}/${LP.privacy}/">${esc(T.navPrivacy)}</a></nav><div class="tiny">${esc(T.mapCredit)}</div></div></footer>`;
   return `<!DOCTYPE html>
 <html lang="${T.htmlLang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -130,10 +199,11 @@ ${desc ? `<meta name="description" content="${esc(desc)}">` : ''}
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${urlFor(L, key)}">${hreflang(ctx, key)}`}
 <meta property="og:title" content="${esc(title)}"><meta property="og:type" content="website">${noindex ? '' : `<meta property="og:url" content="${SITE}${urlFor(L, key)}">`}${desc ? `<meta property="og:description" content="${esc(desc)}">` : ''}
 <meta property="og:locale" content="${T.locale}"><meta property="og:site_name" content="${esc(T.siteTitle)}">
+${ogImg(img || '/assets/hero-santorini-1600.jpg', img ? [1200, 630] : [1600, 1067], title)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
+${ld ? [].concat(ld).map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('') : ''}
 </head><body>
 ${nav}
 <main>${body}</main>
@@ -293,9 +363,49 @@ a{color:var(--link)}
 .dir a:hover{border-color:var(--pink)}.dir b{display:block;font-size:18px;margin-bottom:4px}.dir span{font-size:14px;color:var(--soft)}
 section h2 small{font:600 14px Manrope,sans-serif;color:var(--soft)}
 .prose{max-width:760px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.mm{width:100%;height:auto;border-radius:18px;display:block;box-shadow:0 18px 40px -24px #0a2a5a;background:#1e62b5}
+.mml text{font-family:Manrope,sans-serif;font-weight:700;fill:#fff;paint-order:stroke;stroke:#0b3c75;stroke-width:.3em;stroke-linejoin:round}
+.note-box{background:var(--card);border-left:3px solid #17a34a;border-radius:0 12px 12px 0;padding:12px 14px;font-size:15px}
+.guide .g-in{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}.guide .g-in p{margin:0 0 8px}
+.g-pc svg{width:100%;height:auto;border-radius:12px;display:block}
+@media(max-width:600px){.guide .g-in{grid-template-columns:minmax(0,1fr)}}
+.rl a span{display:block}.dir.rl{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+h3{font-size:19px;margin:22px 0 10px}
+.isle-list.one{columns:1}
+.wrap>section:first-child>h2{margin-top:0}.hero .wrap>.lead:last-child{margin-bottom:0}
+.opl{font-size:15px}.opl a{font-weight:600}
 .blank{background:#fff3b0;color:#5a4a00;padding:1px 6px;border-radius:4px}
 .foot{background:var(--sea);color:#dbe8f8;font-size:15px;margin-top:32px}
 .foot-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .foot a{color:#fff;margin-right:16px;display:inline-block;padding:4px 0}.foot .tiny{color:#b9cde6}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 `;
+
+// --- SEO yardımcıları ---
+export const ogImg = (src, [w, h], alt) => `<meta property="og:image" content="${SITE}${src}"><meta property="og:image:width" content="${w}"><meta property="og:image:height" content="${h}"><meta property="og:image:alt" content="${esc(alt)}"><meta name="twitter:card" content="summary_large_image">`;
+export const crumbLd = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], k) => ({ '@type': 'ListItem', position: k + 1, name, item: SITE + url })) });
+// Bütün hatlar: Türkiye limanı → ada, anakara limanı → ada, ada ↔ ada. Adres: kalkış-varış kimlikleri.
+export function routesOf(S) {
+  return [
+    ...S.TRR.map(t => ({ k: 'tr', a: t[0], b: t[1], dur: t[2], ops: t[3], season: t[4], url: t[5] })),
+    ...S.PR.map(r => ({ k: 'gr', a: r[1], b: r[0], dur: r[2], ops: r[3], season: r[4], url: 'https://www.gtp.gr/ferries/' + r[5] })),
+    ...S.R.map(r => ({ k: 'isl', a: r[0], b: r[1], dur: r[2], ops: r[3], season: r[4], url: 'https://www.gtp.gr/ferries/' + r[5] }))
+  ].map(r => ({ ...r, slug: `${r.a}-${r.b}` }));
+}
+// Hattın küçük haritası: ortak taban harita (assets/basemap.svg) üzerine çizgi
+function miniMap(pa, pb, la, lb, k, alt) {
+  let x0 = Math.min(pa[0], pb[0]), x1 = Math.max(pa[0], pb[0]), y0 = Math.min(pa[1], pb[1]), y1 = Math.max(pa[1], pb[1]);
+  let w = x1 - x0, h = y1 - y0; const pad = Math.max(40, Math.max(w, h) * .35);
+  x0 -= pad; y0 -= pad; w += 2 * pad; h += 2 * pad;
+  const ar = 600 / 420; if (w / h < ar) { const nw = h * ar; x0 -= (nw - w) / 2; w = nw; } else { const nh = w / ar; y0 -= (nh - h) / 2; h = nh; }
+  const f = w / 600, [ax, ay] = pa, [bx, by] = pb, mx = (ax + bx) / 2, my = (ay + by) / 2, c = .18;
+  const lab = (x, y, t, other) => `<text x="${x}" y="${y + (y < other ? -14 : 26) * f}" text-anchor="middle" font-size="${17 * f}">${esc(t)}</text>`;
+  return `<svg class="mm" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="${esc(alt)}"><image href="/assets/basemap.svg" width="1000" height="860"/>
+<path d="M${ax} ${ay}Q${mx - (by - ay) * c} ${my + (bx - ax) * c} ${bx} ${by}" fill="none" stroke="${k === 'tr' ? '#5ee08f' : '#ffe05c'}" stroke-width="${4 * f}" stroke-linecap="round"${k === 'tr' ? ` stroke-dasharray="${9 * f} ${6 * f}"` : ''}/>
+<circle cx="${ax}" cy="${ay}" r="${7 * f}" fill="${k === 'tr' ? '#17a34a' : k === 'gr' ? '#0b3c75' : '#e0357f'}" stroke="#fff" stroke-width="${2.5 * f}"/><circle cx="${bx}" cy="${by}" r="${7 * f}" fill="#e0357f" stroke="#fff" stroke-width="${2.5 * f}"/>
+<g class="mml">${lab(ax, ay, la, by)}${lab(bx, by, lb, ay)}</g></svg>`;
+}
+export function basemap(geo) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 860"><rect width="1000" height="860" fill="#1e62b5"/>${Object.entries(geo.out).map(([k, d]) => `<path d="${d}" fill="${k === 'Greece' ? '#fbf7ef' : '#e9dfcd'}" stroke="#0b3c75" stroke-width=".6"/>`).join('')}</svg>`;
+}

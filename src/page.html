@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <header class="band top">
   <picture class="hbg"><source type="image/webp" srcset="/assets/hero-santorini-900.webp 900w, /assets/hero-santorini-1600.webp 1600w, /assets/hero-santorini-2400.webp 2400w" sizes="100vw"><img src="/assets/hero-santorini-1600.jpg" alt="{{heroAlt}}" width="1600" height="1077" fetchpriority="high" decoding="async"></picture>
-  <nav class="topnav" aria-label="{{mainMenu}}"><a href="{{P}}/{{pIslands}}/">{{navAll}}</a><a href="#rota">{{navPlanner}}</a><a href="{{P}}/{{pAbout}}/">{{navAbout}}</a><a href="{{P}}/{{pContact}}/">{{navContact}}</a>__LANGSW__</nav>
+  <nav class="topnav" aria-label="{{mainMenu}}"><a href="{{P}}/{{pIslands}}/">{{navAll}}</a><a href="{{P}}/{{pFerries}}/">{{navFerries}}</a><a href="#rota">{{navPlanner}}</a><a href="{{P}}/{{pAbout}}/">{{navAbout}}</a><a href="{{P}}/{{pContact}}/">{{navContact}}</a>__LANGSW__</nav>
   <div class="in">
     <div>
       <h1>{{h1}}</h1>
@@ -174,7 +174,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="exin">
     <h2>{{exploreH2}}</h2>
     <div class="chips" id="chips2" role="group" aria-label="{{chipsLabel}}"></div>
-    <div id="list" aria-label="{{listLabel}}"></div>
+    <div id="list" aria-label="{{listLabel}}">__CARDS__</div>
     <p class="note">{{note}}</p>
   </div>
 </section>
@@ -252,7 +252,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .foot a{color:#fff}.foot .allisl{margin:14px auto;font-size:13px;line-height:1.9;display:block}.foot .allisl a{color:#dbe8f8;margin-right:12px;white-space:nowrap}
 .foot .in{max-width:1320px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 </style>
-<footer class="band foot"><div class="in"><span><b>{{site}}</b> · {{footTag}}</span><span><a href="{{P}}/{{pIslands}}/">{{navAll}}</a> · <a href="{{P}}/{{pAbout}}/">{{navAbout}}</a> · <a href="{{P}}/{{pContact}}/">{{navContact}}</a> · <a href="{{P}}/{{pPrivacy}}/">{{navPrivacy}}</a></span></div>
+<footer class="band foot"><div class="in"><span><b>{{site}}</b> · {{footTag}}</span><span><a href="{{P}}/{{pIslands}}/">{{navAll}}</a> · <a href="{{P}}/{{pFerries}}/">{{navFerries}}</a> · <a href="{{P}}/{{pAbout}}/">{{navAbout}}</a> · <a href="{{P}}/{{pContact}}/">{{navContact}}</a> · <a href="{{P}}/{{pPrivacy}}/">{{navPrivacy}}</a></span></div>
 <div class="in allisl">__ALLISL__</div>
 <div class="in"><span>{{mapCredit}}</span></div></footer>
 
@@ -274,6 +274,8 @@ for(const [a,b,s] of ADJ){const ha=!!HB[a],hb=!!HB[b];
  if(!R.some(r=>(r[0]===a&&r[1]===b)||(r[0]===b&&r[1]===a)))XR.push([a,b,s]);}
 function extra(id){return XR.filter(r=>r[0]===id||r[1]===id).map(r=>[r[0]===id?r[1]:r[0],r[2]])}
 let lastPlan=[];
+const RSL=(a,b)=>{const r=R.find(r=>(r[0]===a&&r[1]===b)||(r[0]===b&&r[1]===a));if(r)return r[0]+'-'+r[1];const p=PR.find(r=>(r[0]===a&&r[1]===b)||(r[0]===b&&r[1]===a));if(p)return p[1]+'-'+p[0];const t=TRR.find(t=>(t[0]===a&&t[1]===b)||(t[0]===b&&t[1]===a));return t?t[0]+'-'+t[1]:null};
+const rLink=(a,b)=>{const s=RSL(a,b);return s?` · <a href="${LP.prefix}/${LP.ferries}/${s}/">${esc(T.routePage)} →</a>`:''};
 const ICB='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 15h18l-3 4H6z"/><path d="M7 15V9h10v6M10 9V6h4v3"/></svg>',ICR='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="4" y="6" width="16" height="10" rx="2"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/><path d="M4 11h16"/></svg>';
 function trOf(id){return TRR.filter(t=>t[1]===id)}
 function grOf(id){return PR.filter(r=>r[0]===id)}
@@ -314,7 +316,7 @@ map.innerHTML=`<defs><pattern id="wv" width="40" height="20" patternUnits="userS
 // Liste ve filtre
 const list=document.getElementById('list'),chips=document.getElementById('chips'),chips2=document.getElementById('chips2');
 let grp='';
-list.innerHTML=Object.entries(GR).map(([k,v])=>{const g=isl.filter(i=>i.g===k);return `<div class="grp" data-g="${k}"><h3>${esc(GRF[k])} <small>${g.length}</small></h3>${g.map(i=>`<article class="card">${postcard(i,true)}<a class="cl" href="${LP.prefix}/${i.id}/"><b>${esc(i.ad)}</b><small>${esc(i.gr)}</small><p>${esc(i.sum)}</p></a><button class="row" data-id="${i.id}" type="button">${esc(T.showOnMap)}</button></article>`).join('')}</div>`}).join('');
+if(!list.children.length)list.innerHTML=Object.entries(GR).map(([k,v])=>{const g=isl.filter(i=>i.g===k);return `<div class="grp" data-g="${k}"><h3>${esc(GRF[k])} <small>${g.length}</small></h3>${g.map(i=>`<article class="card">${postcard(i,true)}<a class="cl" href="${LP.prefix}/${i.id}/"><b>${esc(i.ad)}</b><small>${esc(i.gr)}</small><p>${esc(i.sum)}</p></a><button class="row" data-id="${i.id}" type="button">${esc(T.showOnMap)}</button></article>`).join('')}</div>`}).join('');
 chips.innerHTML=`<button class="chip" data-g="" aria-pressed="true">${esc(T.all)} (${isl.length})</button>`+Object.entries(GR).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="false">${v} (${isl.filter(i=>i.g===k).length})</button>`).join('');
 chips2.innerHTML=chips.innerHTML;
 const POP=[['cesme','sakiz'],['bodrum','kos'],['ayvalik','midilli'],['kas','meis'],['mikonos','santorini']];
@@ -391,7 +393,7 @@ function open(id,push=true){const i=byId[id];if(!i)return;cur=id;
  <section class="sec"><h3>${esc(T.mustTry)}</h3><div class="taste">${i.lez.map(x=>`<span>${esc(x)}</span>`).join('')}</div></section>
  <section class="sec"><h3>${esc(T.beaches)}</h3><div class="taste">${i.plaj.map(x=>`<span>${esc(x)}</span>`).join('')}</div></section>
  ${grOf(i.id).length?`<section class="sec ferr"><h3>${esc(T.mainlandFerries)}</h3><ul>${grOf(i.id).map(r=>`<li><b>${esc(HB[r[1]][0])}</b><em class="t">${esc(r[2])}</em><span>${esc(r[3])} · ${esc(r[4])}</span><a href="https://www.gtp.gr/ferries/${r[5]}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a></li>`).join('')}</ul></section>`:''}
- ${trOf(i.id).length?`<section class="sec ferr trsec"><h3>${esc(T.fromTurkey)}</h3><ul>${trOf(i.id).map(t=>`<li><b>${esc(TP[t[0]][0])}</b><em class="t">${esc(t[2]||'')}</em>${t[3]||t[4]?`<span>${esc([t[3],t[4]].filter(Boolean).join(' · '))}</span>`:''}<a href="${t[5]}" target="_blank" rel="noopener">${esc(T.sailInfo)}</a></li>`).join('')}</ul><p class="tiny">${esc(T.visaNote)}</p></section>`:''}
+ ${trOf(i.id).length?`<section class="sec ferr trsec"><h3>${esc(T.fromTurkey)}</h3><ul>${trOf(i.id).map(t=>`<li><b>${esc(TP[t[0]][0])}</b><em class="t">${esc(t[2]||'')}</em>${t[3]||t[4]?`<span>${esc([t[3],t[4]].filter(Boolean).join(' · '))}</span>`:''}<a href="${t[5]}" target="_blank" rel="noopener">${esc(T.sailInfo)}</a>${opsLinks(t[3]).map(([k,u])=>` <a href="${u}" target="_blank" rel="noopener">${esc(k)} ↗</a>`).join('')} <a href="${LP.prefix}/${LP.ferries}/${t[0]}-${t[1]}/">${esc(T.routePage)} →</a></li>`).join('')}</ul><p class="tiny">${esc(T.visaNote)}</p></section>`:''}
  <section class="sec ferr"><h3>${esc(T.ferriesOther)}</h3>${direct(i.id).length?`<ul>${direct(i.id).map(([o,r])=>`<li><b>${esc(byId[o].ad)}</b><em class="t">${esc(r[2])}</em><span>${esc(r[3])} · ${esc(r[4])}</span><a href="https://www.gtp.gr/ferries/${r[5]}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a></li>`).join('')}</ul>`:extra(i.id).length?'':`<p>${esc(T.noDirect.replace('{h}',hubOf(i.id)))}</p>`}${extra(i.id).length?`<p class="also"><b>${esc(T.alsoDirect)}</b> ${extra(i.id).map(([o,s])=>`<a href="https://www.gtp.gr/ferries/${s}" target="_blank" rel="noopener">${esc(byId[o].ad)}</a>`).join(', ')}</p>`:''}</section>
  <section class="sec"><h3>${esc(T.photos)}</h3><div class="links"><a href="https://commons.wikimedia.org/w/index.php?search=${q}&title=Special:MediaSearch&type=image" target="_blank" rel="noopener">${esc(T.wikiPhotos)}</a><a class="alt" href="https://www.google.com/search?tbm=isch&q=${q}" target="_blank" rel="noopener">${esc(T.googleImages)}</a></div><p class="tiny">${esc(T.photosNote)}</p></section></div>`;
  sheet.querySelector('.x').onclick=()=>close();sheet.querySelector('.ipnav .back').onclick=()=>close();
@@ -431,13 +433,14 @@ function plan(){const a=fromS.value,b=toS.value;
  const legs=path.slice(1).map((n,k)=>edgeInfo(path[k],n));
  const ferries=legs.filter(l=>l.kind!=='kara').length;
  const head=legs.length===1&&(legs[0].r||legs[0].t)?T.directFerry:T.legsN.replace('{n}',legs.length)+(ferries<legs.length?T.inclRoad:'');
- res.innerHTML=`<div class="head">${esc(nm(a))} → ${esc(nm(b))}: ${head}</div>`+legs.map(l=>l.t?`<div class="leg trk"><i>${ICB}</i><div><b>${esc(nm(l.a))} → ${esc(nm(l.b))}</b>${l.t[2]||l.t[3]?`<span>${esc([l.t[2],l.t[3]].filter(Boolean).join(' · '))}</span>`:''}${l.t[4]?`<span>${esc(l.t[4])}</span>`:''}<a href="${l.t[5]}" target="_blank" rel="noopener">${esc(T.sailInfo)}</a></div></div>`:`<div class="leg${l.kind==='kara'?' land':''}"><i>${l.kind==='kara'?ICR:ICB}</i><div><b>${esc(nm(l.a))} → ${esc(nm(l.b))}</b>${l.r?`<span>${esc(l.r[2])} · ${esc(l.r[3])}</span><span>${esc(l.r[4])}</span><a href="https://www.gtp.gr/ferries/${l.r[5]}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a>`:`<span>${esc(l.note)}</span>${l.s?`<a href="https://www.gtp.gr/ferries/${l.s}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a>`:''}`}</div></div>`).join('')+
+ res.innerHTML=`<div class="head">${esc(nm(a))} → ${esc(nm(b))}: ${head}</div>`+legs.map(l=>l.t?`<div class="leg trk"><i>${ICB}</i><div><b>${esc(nm(l.a))} → ${esc(nm(l.b))}</b>${l.t[2]||l.t[3]?`<span>${esc([l.t[2],l.t[3]].filter(Boolean).join(' · '))}</span>`:''}${l.t[4]?`<span>${esc(l.t[4])}</span>`:''}<a href="${l.t[5]}" target="_blank" rel="noopener">${esc(T.sailInfo)}</a>${rLink(l.a,l.b)}</div></div>`:`<div class="leg${l.kind==='kara'?' land':''}"><i>${l.kind==='kara'?ICR:ICB}</i><div><b>${esc(nm(l.a))} → ${esc(nm(l.b))}</b>${l.r?`<span>${esc(l.r[2])} · ${esc(l.r[3])}</span><span>${esc(l.r[4])}</span><a href="https://www.gtp.gr/ferries/${l.r[5]}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a>${rLink(l.a,l.b)}`:`<span>${esc(l.note)}</span>${l.s?`<a href="https://www.gtp.gr/ferries/${l.s}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a>`:''}`}</div></div>`).join('')+
  (legs.length>2?`<p class="tiny">${esc(T.flyTip)}</p>`:'');
  lastPlan=legs.map(l=>[P(l.a),P(l.b),l.kind==='kara'?'l':l.kind==='tr'?'t':'f']);drawLines(lastPlan);
 }
 fromS.onchange=plan;toS.onchange=plan;
 document.getElementById('swap').onclick=()=>{const t=fromS.value;fromS.value=toS.value;toS.value=t;plan()};
-const fromHash=()=>{const h=location.hash.slice(1);if(byId[h])open(h,false)};
+const fromHash=()=>{const h=location.hash.slice(1);if(byId[h])open(h,false);else if(h.startsWith('r=')){const [a,b]=h.slice(2).split(',');if(nm2(a)&&nm2(b)){fromS.value=a;toS.value=b;plan();document.querySelector('.main').scrollIntoView()}}};
+function nm2(id){return byId[id]||TP[id]||HB[id]}
 addEventListener('hashchange',fromHash);fromHash();
 }
 </script>
