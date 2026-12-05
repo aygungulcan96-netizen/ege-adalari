@@ -6,7 +6,7 @@ import { pages, SITE, LANGS, esc, hash, langSwitch, hreflang, writeSitemap, ogIm
 
 const d = new URL('.', import.meta.url).pathname, out = d + '../site/';
 const rd = f => fs.readFileSync(d + f, 'utf8');
-const data = rd('data.js'), tpl = rd('page.html'), geo = rd('map.json'), adjRaw = rd('adj.json');
+const data = rd('data.js') + '\n' + rd('art.js'), tpl = rd('page.html'), geo = rd('map.json'), adjRaw = rd('adj.json');
 const UI = JSON.parse(rd('i18n/ui.json')), NAMES = JSON.parse(rd('i18n/names.json')), IDEAS = JSON.parse(rd('i18n/ideas.json'));
 const CONTENT = { en: JSON.parse(rd('i18n/en.json')), el: JSON.parse(rd('i18n/el.json')) };
 const adj = JSON.parse(adjRaw), GEO = JSON.parse(geo);

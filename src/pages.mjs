@@ -446,7 +446,7 @@ section+section{margin-top:28px}.mmn{fill:#fff!important;stroke:none!important;f
 .foot{background:var(--sea);color:#dbe8f8;font-size:15px;margin-top:32px}
 .foot-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .foot a{color:#fff;margin-right:16px;display:inline-block;padding:4px 0}.foot .tiny{color:#b9cde6}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.spin{animation:sp 14s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes sp{to{transform:rotate(360deg)}}.bob{animation:bb 4s ease-in-out infinite}@keyframes bb{50%{transform:translateY(3px)}}.fly{animation:fl 9s ease-in-out infinite}@keyframes fl{50%{transform:translate(18px,-6px)}}.flow{stroke-dasharray:6 6;animation:fw 1s linear infinite}@keyframes fw{to{stroke-dashoffset:-12}}.smoke{animation:sm 6s ease-out infinite;transform-box:fill-box;transform-origin:center;opacity:0}@keyframes sm{0%{opacity:0;transform:translateY(0) scale(.6)}30%{opacity:.8}100%{opacity:0;transform:translateY(-40px) scale(1.6)}}.blink{animation:bl 3s ease-in-out infinite}@keyframes bl{50%{fill:#ffd34d}}.swim{animation:sw 12s ease-in-out infinite}@keyframes sw{50%{transform:translateX(40px)}}.shim{animation:shm 6s ease-in-out infinite}@keyframes shm{50%{transform:translateX(-14px)}}.glow{animation:gl 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes gl{50%{transform:scale(1.12)}}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 `;
 
 // --- SEO yardımcıları ---

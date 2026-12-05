@@ -448,31 +448,6 @@ const TRR=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
 // Kartpostal çizimi
-function house(x,y,w,h,c){return `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="#fff"/><rect x="${x}" y="${y-h}" width="${w}" height="4" fill="#00000010"/><rect x="${x+w*.35}" y="${y-h*.55}" width="${w*.3}" height="${h*.55}" fill="${c}"/>`}
-function sigArt(s,c){
- const B='#1f5fbf';
- if(s==='dome')return `<rect x="380" y="150" width="80" height="70" fill="#fff"/><path d="M380 150a40 40 0 0 1 80 0z" fill="${B}"/><rect x="417" y="96" width="6" height="18" fill="#fff"/><rect x="411" y="102" width="18" height="5" fill="#fff"/><rect x="408" y="180" width="24" height="40" fill="${B}"/>`;
- if(s==='mill')return `<rect x="395" y="130" width="50" height="90" rx="4" fill="#fff"/><path d="M395 130q25-30 50 0z" fill="#8a5a3c"/><g transform="translate(420 128)" stroke="#5b4636" stroke-width="3"><g class="spin"><line x1="-60" y1="-10" x2="60" y2="10"/><line x1="-10" y1="60" x2="10" y2="-60"/><path d="M0 0L55 0L52 -18z M0 0L0 55L18 52z M0 0L-55 0L-52 18z M0 0L0 -55L-18 -52z" fill="#fff" stroke-width="1"/></g></g>`;
- if(s==='castle')return `<path d="M340 220V140h14v-12h12v12h14v-12h12v12h14v-12h12v12h14v-12h12v12h14V220z" fill="#e5d3b3"/><path d="M340 220V140h14v-12h12v12" fill="#00000012"/><rect x="398" y="180" width="26" height="40" rx="13" fill="#6b5a44"/>`;
- if(s==='cliff')return `<path d="M600 230V90q-40 10-60 40t-30 100z" fill="#fff"/><path d="M600 230V120q-25 20-35 60l-10 50z" fill="#e7ecef"/><path d="M600 90q-40 10-60 40" stroke="#7da35a" stroke-width="10" fill="none"/>`;
- if(s==='wreck')return `<path d="M0 120q90-50 140 30l20 80H0z" fill="#e9ddc5"/><path d="M600 120q-90-50-140 30l-20 80h160z" fill="#e9ddc5"/><path d="M240 238l120-10 10 18-130 4z" fill="#7a5638"/><path d="M262 233l6-34 4 33" stroke="#7a5638" stroke-width="4"/>`;
- if(s==='temple')return `<path d="M330 150l80-28 80 28z" fill="#efe6d4"/><rect x="330" y="150" width="160" height="10" fill="#e2d6bf"/>${[0,1,2,3,4,5].map(i=>`<rect x="${338+i*28}" y="160" width="12" height="56" fill="#f3ecdd"/>`).join('')}<rect x="326" y="216" width="168" height="8" fill="#d9ccb2"/>`;
- if(s==='olive')return [60,140,470,540].map((x,i)=>`<rect x="${x-3}" y="180" width="6" height="40" fill="#6b5233"/><circle cx="${x}" cy="${170-i%2*10}" r="${26+i%2*6}" fill="#4f7a3a"/><circle cx="${x+10}" cy="${160-i%2*10}" r="14" fill="#6a9a4c"/>`).join('');
- if(s==='boat')return `<g class="bob"><path d="M330 246h110l-16 18h-82z" fill="#d9472b"/><path d="M330 246h110" stroke="#fff" stroke-width="4"/><path d="M385 246V196l34 44z" fill="#fff"/><line x1="385" y1="246" x2="385" y2="192" stroke="#5b4636" stroke-width="3"/></g>`;
- return '';
-}
-function postcard(i,small){
- const [sky,sea,land]=i.c, id='g'+i.id+(small?'s':'');
- const hs=[[110,26,30],[140,30,38],[176,24,28],[204,30,34],[238,26,30],[268,32,40]].map(([x,w,h])=>house(x,214,w,h,'#2d66b3')).join('');
- return `<svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb8ee"/><stop offset="1" stop-color="${sky}"/></linearGradient><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sea}"/><stop offset="1" stop-color="#0b3c75"/></linearGradient></defs>
- <rect width="600" height="340" fill="url(#${id}a)"/><circle cx="500" cy="80" r="34" fill="#fff4cf"/><circle cx="500" cy="80" r="52" fill="#fff4cf" opacity=".25"/>
- <path d="M0 200q120-70 240-40t200-30 160 20V240H0z" fill="#9fb7cc" opacity=".55"/>
- <rect y="230" width="600" height="110" fill="url(#${id}b)"/>
- <path d="M0 244q150-6 300 0t300 0" stroke="#ffffff55" stroke-width="2" fill="none"/><path d="M40 280q140-6 280 0t260 0" stroke="#ffffff33" stroke-width="2" fill="none"/>
- <path d="M0 236q60-80 150-70t160 10q60 4 90 60z" fill="${land}"/><path d="M0 236q60-40 150-34t160 10q60 4 90 24z" fill="#00000010"/>
- ${hs}${sigArt(i.sig,i.c)}
-</svg>`;
-}
 // Dil uygulama: Türkçe veriyi seçilen dile çevirir (N: names.json[dil], C: dil.json içerikleri)
 function applyLang(N,C){if(!N)return;
  const dur=s=>{let o=String(s);for(const [a,b] of N.dur)o=o.split(a).join(b);return o};
