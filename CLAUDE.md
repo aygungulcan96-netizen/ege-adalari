@@ -1,0 +1,20 @@
+# Ege'nin Adaları — çalışma kuralları
+
+Site üç dilde yayınlanır: Türkçe (ana dil, `/`), İngilizce (`/en/`), Yunanca (`/el/`).
+
+## Her içerik değişikliğinde
+1. Türkçe içeriği `src/data.js` içinde değiştir (ada metinleri, feribot hatları, Türkiye limanları).
+2. Aynı değişikliği çevirilere de işle:
+   - Ada metinleri: `src/i18n/en.json` ve `src/i18n/el.json` (ada kimliğine göre).
+   - Hat notları, sezonlar, liman/ada adları: `src/i18n/names.json` (`text`, `ports`, `islands`, `hubs`).
+   - Arayüz metinleri: `src/i18n/ui.json` (tr, en, el anahtarları aynı olmalı).
+3. `node src/build.mjs` çalıştır. "ÇEVİRİ UYARILARI" listesi boş olmalı.
+   - Çevirileri güncelledikten sonra damgaları yenilemek için: `node src/build.mjs --stamp`, ardından tekrar `node src/build.mjs`.
+4. `site/` klasörünü de commit et; Netlify `site/` klasörünü yayınlar (build komutu yok).
+
+Uyarı listesi boş değilken yayınlama: çevirisi eski kalan sayfalar İngilizce ve Yunanca sürümde eski bilgiyi gösterir.
+
+## Notlar
+- Alan adı değişince `src/pages.mjs` içindeki `SITE` değerini güncelle.
+- Türkçe ek çekimi (Santorini'de, Naksos'a) `loc`/`dat` fonksiyonlarıyla yapılır.
+- Gerçek kişisel bilgiler (iletişim e-postası, veri sorumlusu) kullanıcıdan gelmeden doldurulmaz; sarı boşluk olarak kalır.

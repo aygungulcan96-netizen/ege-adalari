@@ -1,0 +1,2329 @@
+{
+ "santorini": {
+  "sum": "White villages perched on the rim of a volcanic caldera, blue domes and the world's most famous sunset. It is crowded, but it earns it.",
+  "yap": [
+   [
+    "Fira–Oia walk",
+    "About 10 km along the caldera rim; start early in the morning."
+   ],
+   [
+    "Sunset in Oia",
+    "The castle ruin is the busiest spot; Skaros Rock in Imerovigli is calmer."
+   ],
+   [
+    "Ancient Akrotiri",
+    "A Bronze Age town buried under ash, the 'Pompeii of the Aegean'."
+   ],
+   [
+    "Caldera boat trip",
+    "Walk on the Nea Kameni volcano and swim in the hot springs."
+   ],
+   [
+    "Wine tasting",
+    "Assyrtiko grapes and basket-shaped vines; Santo Wines or Venetsanos."
+   ]
+  ],
+  "ye": [
+   [
+    "Ammoudi Bay",
+    "Fish tavernas below Oia; Sunset Ammoudi and Katina are the classics."
+   ],
+   [
+    "Metaxi Mas, Exo Gonia",
+    "Cretan-leaning meze in the village; book ahead."
+   ],
+   [
+    "Pyrgos village",
+    "Tavernas away from the crowds and views from the castle hill."
+   ]
+  ],
+  "lez": [
+   "Fava",
+   "Domatokeftedes (tomato fritters)",
+   "White aubergine",
+   "Vinsanto sweet wine"
+  ],
+  "plaj": [
+   "Red Beach",
+   "Perissa (black sand)",
+   "Vlychada"
+  ],
+  "zaman": "May–June, September–October",
+  "ul": "Fly from Athens or take a 5–8 hour ferry from Piraeus.",
+  "h": "vld918"
+ },
+ "mikonos": {
+  "sum": "Windmills, the balconies of Little Venice hanging over the sea and nightlife that runs until morning. Expensive, but its energy is unique.",
+  "yap": [
+   [
+    "Kato Mili windmills",
+    "Walk over from Little Venice at sunset."
+   ],
+   [
+    "Chora's lanes",
+    "Get lost in the maze of white streets; Paraportiani Church."
+   ],
+   [
+    "Delos",
+    "A 30-minute boat ride to the UNESCO-listed sacred island."
+   ],
+   [
+    "Beach clubs",
+    "Sunset parties at Psarou and Paradise."
+   ]
+  ],
+  "ye": [
+   [
+    "Kiki's Tavern, Agios Sostis",
+    "A grill taverna with no electricity and no sign; expect to queue."
+   ],
+   [
+    "Niko's Taverna, Chora",
+    "A long-standing fish taverna by the harbour."
+   ],
+   [
+    "Fokos Taverna",
+    "Home cooking in a quiet bay in the north of the island."
+   ]
+  ],
+  "lez": [
+   "Kopanisti cheese",
+   "Louza (cured pork fillet)",
+   "Amygdalota (almond biscuits)"
+  ],
+  "plaj": [
+   "Agios Sostis",
+   "Psarou",
+   "Fokos"
+  ],
+  "zaman": "June and September",
+  "ul": "Fly from Athens; ferries from Piraeus or Rafina (2.5–5 hours).",
+  "h": "i17mly"
+ },
+ "girit": {
+  "sum": "Greece's largest island is almost a country of its own: Minoan palaces, Venetian harbours, mountain villages and endless beaches along the coast.",
+  "yap": [
+   [
+    "Palace of Knossos",
+    "The heart of Minoan civilisation; then the Heraklion Archaeological Museum."
+   ],
+   [
+    "Chania old harbour",
+    "The Venetian lighthouse and the Ottoman Küçük Hasan Pasha Mosque."
+   ],
+   [
+    "Samaria Gorge",
+    "A 16 km hike, open May–October."
+   ],
+   [
+    "Balos and Gramvousa",
+    "By boat from Kissamos to the lagoon and the Venetian fortress."
+   ],
+   [
+    "Rethymno",
+    "The Fortezza and an old town with minarets."
+   ]
+  ],
+  "ye": [
+   [
+    "Chania old town",
+    "Tamam (in a former hammam) and the tavernas behind the harbour."
+   ],
+   [
+    "Peskesi, Heraklion",
+    "A kitchen keeping forgotten Cretan recipes alive."
+   ],
+   [
+    "Mountain villages",
+    "Lamb in Anogia and village tavernas in Archanes."
+   ]
+  ],
+  "lez": [
+   "Dakos",
+   "Kalitsounia (cheese pastries)",
+   "Antikristo lamb",
+   "Raki (tsikoudia)"
+  ],
+  "plaj": [
+   "Elafonisi (pink sand)",
+   "Balos Lagoon",
+   "Vai palm beach"
+  ],
+  "zaman": "April–June, September–October",
+  "ul": "Heraklion and Chania airports; overnight ferry from Piraeus.",
+  "h": "157r96b"
+ },
+ "rodos": {
+  "sum": "The Street of the Knights, a walled UNESCO old town and the white houses of Lindos. The big island closest to Turkey.",
+  "yap": [
+   [
+    "Rhodes old town",
+    "The Street of the Knights and the Palace of the Grand Master; the Süleymaniye Mosque."
+   ],
+   [
+    "Acropolis of Lindos",
+    "The temple of Athena with St Paul's Bay below."
+   ],
+   [
+    "Valley of the Butterflies",
+    "Thousands of butterflies in summer along a shady path."
+   ],
+   [
+    "Day trip to Symi",
+    "A boat trip to the neighbouring island and its colourful harbour."
+   ]
+  ],
+  "ye": [
+   [
+    "Old town back streets",
+    "The further from the main square, the lower the prices and the better the food."
+   ],
+   [
+    "Mavrikos, Lindos",
+    "A long-running family restaurant on the village square."
+   ],
+   [
+    "Koukos, Rhodes town",
+    "A multi-level meze house and café with courtyards."
+   ]
+  ],
+  "lez": [
+   "Pitaroudia (chickpea fritters)",
+   "Melekouni (sesame and honey bar)",
+   "Souma (local spirit)"
+  ],
+  "plaj": [
+   "Tsambika",
+   "Anthony Quinn Bay",
+   "Prasonisi (windsurfing)"
+  ],
+  "zaman": "May–June, September–October",
+  "ul": "One hour from Marmaris, ferries from Fethiye and Bodrum; flights from Athens.",
+  "h": "gsu9cc"
+ },
+ "korfu": {
+  "sum": "Green, graceful and full of Venetian and British traces, facing Italy. Its old town is a UNESCO site.",
+  "yap": [
+   [
+    "Corfu old town",
+    "The Liston arcades, two Venetian fortresses and a cricket pitch."
+   ],
+   [
+    "Achilleion Palace",
+    "Empress Sisi's summer palace."
+   ],
+   [
+    "Paleokastritsa",
+    "A monastery, caves and boat trips around the coves."
+   ],
+   [
+    "North-east coast",
+    "Walks between fishing villages such as Agni and Kalami."
+   ]
+  ],
+  "ye": [
+   [
+    "Agni Bay",
+    "Three long-standing tavernas side by side on the water."
+   ],
+   [
+    "Etrusco, Kato Korakiana",
+    "One of the island's best-known fine-dining addresses."
+   ],
+   [
+    "Old town",
+    "Sofrito and pastitsada in the streets behind the Liston."
+   ]
+  ],
+  "lez": [
+   "Sofrito",
+   "Pastitsada",
+   "Bourdeto (spicy fish stew)",
+   "Kumquat liqueur"
+  ],
+  "plaj": [
+   "Paleokastritsa",
+   "Glyfada",
+   "Porto Timoni"
+  ],
+  "zaman": "May–June, September",
+  "ul": "Direct flights; ferries from Italy and Igoumenitsa.",
+  "h": "1g94c8y"
+ },
+ "kos": {
+  "sum": "Flat roads made for cycling, the island of Hippocrates and right across from Bodrum. Long sandy beaches and quiet villages.",
+  "yap": [
+   [
+    "Asklepieion",
+    "Ruins of Hippocrates' medical school, with views to Bodrum."
+   ],
+   [
+    "Castle of the Knights",
+    "The Neratzia fortress at the harbour entrance."
+   ],
+   [
+    "Zia village",
+    "Sunset on the slopes of Mount Dikeos."
+   ],
+   [
+    "Cycling",
+    "Bike paths through town and along the coast."
+   ]
+  ],
+  "ye": [
+   [
+    "Zia tavernas",
+    "Terraces with sunset views."
+   ],
+   [
+    "Kefalos",
+    "Fish tavernas facing the islet of Kastri."
+   ],
+   [
+    "Kos old town",
+    "Meze houses around the Plane Tree of Hippocrates."
+   ]
+  ],
+  "lez": [
+   "Krasotyri (wine-aged cheese)",
+   "Pougia (sweet pastries)",
+   "Fresh fish"
+  ],
+  "plaj": [
+   "Paradise Beach",
+   "Agios Stefanos",
+   "Tigaki"
+  ],
+  "zaman": "May–October",
+  "ul": "30–60 minute ferries from Bodrum and Turgutreis.",
+  "h": "11refgz"
+ },
+ "zakintos": {
+  "sum": "Navagio's shipwreck cove, blue caves and loggerhead turtles. The most intensely turquoise water in Greece.",
+  "yap": [
+   [
+    "Navagio (Shipwreck Beach)",
+    "By boat from the sea; there is also a clifftop viewpoint."
+   ],
+   [
+    "Blue Caves",
+    "Small boats from Cape Skinari."
+   ],
+   [
+    "Turtle watching",
+    "In the protected zone of Laganas Bay, following the rules."
+   ],
+   [
+    "Keri lighthouse",
+    "Sunset on the western cliffs."
+   ]
+  ],
+  "ye": [
+   [
+    "Zakynthos town",
+    "Venetian-influenced cooking around Solomos Square."
+   ],
+   [
+    "Keri lighthouse cafés",
+    "Sunset views."
+   ],
+   [
+    "Kambi village",
+    "Clifftop tavernas."
+   ]
+  ],
+  "lez": [
+   "Sartsa (beef stew)",
+   "Ladotyri cheese",
+   "Mandolato (nougat)"
+  ],
+  "plaj": [
+   "Navagio",
+   "Porto Limnionas",
+   "Gerakas"
+  ],
+  "zaman": "May–June, September",
+  "ul": "Direct flights; one-hour ferry from Kyllini.",
+  "h": "1v8skxw"
+ },
+ "kefalonya": {
+  "sum": "The largest of the Ionian islands: dramatic coastline, underground lakes and quiet fishing villages. For those escaping the crowds.",
+  "yap": [
+   [
+    "Melissani Cave",
+    "A boat ride in a roofless cave, best in the midday light."
+   ],
+   [
+    "Myrtos viewpoint",
+    "The island's signature bay seen from above."
+   ],
+   [
+    "Fiskardo and Assos",
+    "Colourful villages that survived the earthquake."
+   ],
+   [
+    "Robola wine",
+    "Tasting at the cooperative in the Omala valley."
+   ]
+  ],
+  "ye": [
+   [
+    "Tassia, Fiskardo",
+    "The harbour's best-known fish restaurant."
+   ],
+   [
+    "Assos",
+    "Family tavernas in the small bay."
+   ],
+   [
+    "Argostoli harbour",
+    "Fresh fish next to the fishing boats."
+   ]
+  ],
+  "lez": [
+   "Kefalonian meat pie",
+   "Bakaliaros (salt cod)",
+   "Robola wine"
+  ],
+  "plaj": [
+   "Myrtos",
+   "Antisamos",
+   "Xi (red sand)"
+  ],
+  "zaman": "June and September",
+  "ul": "Direct flights; ferries from Kyllini.",
+  "h": "g1cey5"
+ },
+ "naxos": {
+  "sum": "The greenest and largest of the Cyclades: a giant marble gateway, mountain villages and long sandy beaches. Ideal for families and food lovers.",
+  "yap": [
+   [
+    "Portara",
+    "Sunset at the huge marble doorway of the Temple of Apollo."
+   ],
+   [
+    "Chora and Kastro",
+    "Lanes inside the Venetian castle."
+   ],
+   [
+    "Mountain villages",
+    "Kitron liqueur in Halki, marble lanes in Apiranthos."
+   ],
+   [
+    "Mount Zas",
+    "Hike to the highest summit in the Cyclades."
+   ]
+  ],
+  "ye": [
+   [
+    "Axiotissa, Kastraki",
+    "Farm-style taverna cooking with local produce."
+   ],
+   [
+    "Halki village",
+    "The Vallindras kitron distillery and village cafés."
+   ],
+   [
+    "Chora harbour",
+    "A row of fish tavernas."
+   ]
+  ],
+  "lez": [
+   "Graviera cheese",
+   "Naxos potatoes",
+   "Kitron liqueur"
+  ],
+  "plaj": [
+   "Plaka",
+   "Agios Prokopios",
+   "Mikri Vigla"
+  ],
+  "zaman": "May–October",
+  "ul": "4–6 hour ferry from Piraeus; small airport.",
+  "h": "n2wv2q"
+ },
+ "paros": {
+  "sum": "Mykonos's more relaxed sibling: Naoussa's pretty harbour, marble footpaths and a short boat ride to Antiparos.",
+  "yap": [
+   [
+    "Naoussa harbour",
+    "Dinner among the fishing boats."
+   ],
+   [
+    "Lefkes–Prodromos Byzantine path",
+    "An old marble-paved footpath."
+   ],
+   [
+    "Antiparos",
+    "A 10-minute ferry to a cave and a small village."
+   ],
+   [
+    "Panagia Ekatontapiliani",
+    "The island's church, founded in the 4th century."
+   ]
+  ],
+  "ye": [
+   [
+    "Naoussa harbour",
+    "Grilled octopus and ouzo bars."
+   ],
+   [
+    "Lefkes village",
+    "Coffee and tavernas on the mountain square."
+   ],
+   [
+    "Parikia seafront",
+    "Sunset bars."
+   ]
+  ],
+  "lez": [
+   "Gouna (dried mackerel)",
+   "Grilled octopus",
+   "Souma"
+  ],
+  "plaj": [
+   "Kolymbithres",
+   "Golden Beach",
+   "Santa Maria"
+  ],
+  "zaman": "June and September",
+  "ul": "3–5 hour ferry from Piraeus; small airport.",
+  "h": "11a9oq6"
+ },
+ "lefkada": {
+  "sum": "An island joined to the mainland by a bridge, with some of Greece's most turquoise beaches below brilliant white cliffs.",
+  "yap": [
+   [
+    "Porto Katsiki",
+    "A cove at the foot of the cliffs, reached by steps."
+   ],
+   [
+    "Boat trip",
+    "From Nidri to Skorpios, Meganisi and the sea caves."
+   ],
+   [
+    "Windsurfing",
+    "Vasiliki Bay is famous for its afternoon wind."
+   ],
+   [
+    "Dimosari waterfall",
+    "A short walk near Nidri."
+   ]
+  ],
+  "ye": [
+   [
+    "Agios Nikitas",
+    "Seafront tavernas in a small village."
+   ],
+   [
+    "Lefkada town",
+    "Meze houses along the canal."
+   ],
+   [
+    "Karya village",
+    "Lamb on the mountain square."
+   ]
+  ],
+  "lez": [
+   "Sofigadoura (meat stew)",
+   "Lefkada salami",
+   "Eglouvi lentils"
+  ],
+  "plaj": [
+   "Porto Katsiki",
+   "Egremni",
+   "Kathisma"
+  ],
+  "zaman": "June and September",
+  "ul": "Preveza (Aktion) airport, then over the bridge.",
+  "h": "1opih5"
+ },
+ "milos": {
+  "sum": "Moon-like white rocks, colourful boathouses and more than 70 beaches. The Venus de Milo was found here.",
+  "yap": [
+   [
+    "Sarakiniko",
+    "Brilliant white volcanic rock; go at sunrise."
+   ],
+   [
+    "Kleftiko boat trip",
+    "Pirate caves and rock arches."
+   ],
+   [
+    "Klima village",
+    "Fishermen's boathouses with colourful doors."
+   ],
+   [
+    "Sunset in Plaka",
+    "From the castle hill, out over the island."
+   ]
+  ],
+  "ye": [
+   [
+    "Medusa, Mandrakia",
+    "A fish taverna next to the boathouses."
+   ],
+   [
+    "O! Hamos, Papikinou",
+    "A much-loved taverna cooking farm produce."
+   ],
+   [
+    "Plaka",
+    "Evening strolls and meze houses."
+   ]
+  ],
+  "lez": [
+   "Pitarakia (cheese pies)",
+   "Ladenia (flatbread)",
+   "Karpouzopita (watermelon pie)"
+  ],
+  "plaj": [
+   "Sarakiniko",
+   "Firiplaka",
+   "Tsigrado"
+  ],
+  "zaman": "June and September",
+  "ul": "3–7 hour ferry from Piraeus; small plane from Athens.",
+  "h": "mjni8q"
+ },
+ "ios": {
+  "sum": "Known as a young people's party island, but it also has quiet coves, the tomb of Homer and a white Chora.",
+  "yap": [
+   [
+    "Chora",
+    "The white hilltop village and its windmills."
+   ],
+   [
+    "Homer's tomb",
+    "The legendary burial site at the northern tip."
+   ],
+   [
+    "Skarkos",
+    "Remains of a Bronze Age settlement."
+   ],
+   [
+    "Nightlife",
+    "Bars in Chora's narrow lanes."
+   ]
+  ],
+  "ye": [
+   [
+    "Chora",
+    "Tavernas open until midnight."
+   ],
+   [
+    "Mylopotas",
+    "Lunch by the beach."
+   ],
+   [
+    "Manganari",
+    "A quiet taverna in a remote bay."
+   ]
+  ],
+  "lez": [
+   "Myzithra cheese",
+   "Tsimetia (stuffed courgette flowers)",
+   "Kalogeraki cheese"
+  ],
+  "plaj": [
+   "Mylopotas",
+   "Manganari",
+   "Agia Theodoti"
+  ],
+  "zaman": "June and September",
+  "ul": "4–8 hour ferry from Piraeus; a short hop from Santorini.",
+  "h": "vvag38"
+ },
+ "thasos": {
+  "sum": "An emerald island covered in pine forest, with marble quarries, mountain villages and quiet beaches.",
+  "yap": [
+   [
+    "Ancient Limenas",
+    "The agora and theatre, right in town."
+   ],
+   [
+    "Giola lagoon",
+    "A natural pool among the rocks."
+   ],
+   [
+    "Theologos village",
+    "The old capital, built of stone."
+   ],
+   [
+    "Aliki",
+    "Ancient marble quarries and two coves."
+   ]
+  ],
+  "ye": [
+   [
+    "Theologos",
+    "Village tavernas roasting lamb on the spit."
+   ],
+   [
+    "Panagia village",
+    "Tavernas and honey by the stream."
+   ],
+   [
+    "Limenas harbour",
+    "Fish and meze."
+   ]
+  ],
+  "lez": [
+   "Thassos honey",
+   "Black olives",
+   "Walnut spoon sweet"
+  ],
+  "plaj": [
+   "Golden Beach",
+   "Paradise Beach",
+   "Marble Beach"
+  ],
+  "zaman": "June–September",
+  "ul": "Short ferry from Kavala or Keramoti.",
+  "h": "q2d60c"
+ },
+ "skiathos": {
+  "sum": "A small, lively island with more than 60 beaches where the pines run down to the sand. Close to where Mamma Mia! was filmed.",
+  "yap": [
+   [
+    "Bourtzi",
+    "Sunset on the pine-covered peninsula in the harbour."
+   ],
+   [
+    "Lalaria boat trip",
+    "A white-pebble cove and sea caves."
+   ],
+   [
+    "Kastro",
+    "Walk to the ruins of the old capital."
+   ],
+   [
+    "Day trip to Skopelos",
+    "A short boat ride to the neighbouring island."
+   ]
+  ],
+  "ye": [
+   [
+    "Old harbour",
+    "A row of fish tavernas."
+   ],
+   [
+    "Papadiamantis Street",
+    "Cafés and meze places."
+   ],
+   [
+    "Koukounaries",
+    "Beachside tavernas."
+   ]
+  ],
+  "lez": [
+   "Skopelos cheese pie",
+   "Plum spoon sweet",
+   "Fresh fish"
+  ],
+  "plaj": [
+   "Koukounaries",
+   "Lalaria",
+   "Banana Beach"
+  ],
+  "zaman": "June and September",
+  "ul": "Direct flights; ferries from Volos.",
+  "h": "yqu87t"
+ },
+ "midilli": {
+  "sum": "A large island facing Ayvalık, full of olive groves and stone villages. Ouzo, sardines and the castle of Molyvos.",
+  "yap": [
+   [
+    "Molyvos (Mithymna)",
+    "A Byzantine-Genoese castle and stone lanes."
+   ],
+   [
+    "Petrified forest",
+    "A fossil forest millions of years old at Sigri."
+   ],
+   [
+    "Plomari",
+    "Ouzo distilleries and a museum."
+   ],
+   [
+    "Agiasos",
+    "Potters in a mountain village."
+   ]
+  ],
+  "ye": [
+   [
+    "Skala Sykamineas",
+    "Fish tavernas in a tiny harbour."
+   ],
+   [
+    "Molyvos harbour",
+    "Sunset and meze."
+   ],
+   [
+    "Kalloni",
+    "Home of the famous sardines."
+   ]
+  ],
+  "lez": [
+   "Kalloni sardines",
+   "Ladotyri cheese",
+   "Plomari ouzo"
+  ],
+  "plaj": [
+   "Vatera",
+   "Petra",
+   "Tsonia"
+  ],
+  "zaman": "May–October",
+  "ul": "Short ferries from Ayvalık and Dikili; flights from Athens.",
+  "h": "1xhyue1"
+ },
+ "sakiz": {
+  "sum": "Right across from Çeşme: mastic trees, villages with patterned walls and Byzantine mosaics. Ideal for a weekend escape.",
+  "yap": [
+   [
+    "Pyrgi",
+    "Houses decorated with black-and-white geometric xysta patterns."
+   ],
+   [
+    "Mesta",
+    "A maze-like medieval village."
+   ],
+   [
+    "Nea Moni",
+    "A UNESCO-listed Byzantine monastery and its mosaics."
+   ],
+   [
+    "Mastic Museum",
+    "The story of Chios mastic."
+   ]
+  ],
+  "ye": [
+   [
+    "Mesta square",
+    "Village tavernas in front of the church."
+   ],
+   [
+    "Kampos",
+    "Coffee in mansions set among citrus orchards."
+   ],
+   [
+    "Chios harbour",
+    "Meze houses and pastry shops."
+   ]
+  ],
+  "lez": [
+   "Mastic sweets",
+   "Mastiha liqueur",
+   "Kampos mandarins"
+  ],
+  "plaj": [
+   "Mavra Volia (black pebbles)",
+   "Karfas",
+   "Agia Dynami"
+  ],
+  "zaman": "April–June, September–October",
+  "ul": "Ferry from Çeşme, about 30–45 minutes.",
+  "h": "13oxvg"
+ },
+ "sisam": {
+  "sum": "Green, mountainous birthplace of Pythagoras: muscat wine, an ancient tunnel and waterfalls. A short hop from Kuşadası.",
+  "yap": [
+   [
+    "Pythagorio",
+    "A UNESCO-listed harbour town."
+   ],
+   [
+    "Tunnel of Eupalinos",
+    "An engineering marvel of the ancient world."
+   ],
+   [
+    "Heraion",
+    "Remains of the Temple of Hera."
+   ],
+   [
+    "Potami waterfalls",
+    "Walking and swimming near Karlovasi."
+   ]
+  ],
+  "ye": [
+   [
+    "Kokkari",
+    "Seafront tavernas in a fishing village."
+   ],
+   [
+    "Pythagorio harbour",
+    "Meze and fish."
+   ],
+   [
+    "Manolates village",
+    "A taverna in a mountain village."
+   ]
+  ],
+  "lez": [
+   "Samos muscat wine",
+   "Revithada (chickpeas)",
+   "Samos olive oil"
+  ],
+  "plaj": [
+   "Tsamadou",
+   "Psili Ammos",
+   "Potami"
+  ],
+  "zaman": "May–June, September–October",
+  "ul": "Ferry from Kuşadası; flights from Athens.",
+  "h": "1k72z40"
+ },
+ "hydra": {
+  "sum": "An elegant island of stone mansions where cars are banned and you get around by donkey and water taxi. Two hours from Athens.",
+  "yap": [
+   [
+    "Harbour and mansions",
+    "Captains' houses and the Koundouriotis Museum."
+   ],
+   [
+    "Coastal walk to Kamini",
+    "20 minutes to the fishing village."
+   ],
+   [
+    "Profitis Ilias Monastery",
+    "A hike up the donkey path."
+   ],
+   [
+    "Swimming off the rocks",
+    "Hydronetta and Spilia."
+   ]
+  ],
+  "ye": [
+   [
+    "Kamini",
+    "A harbour taverna at sunset."
+   ],
+   [
+    "Vlychos",
+    "Fish in a quiet bay."
+   ],
+   [
+    "Hydra harbour",
+    "Cafés and meze."
+   ]
+  ],
+  "lez": [
+   "Amygdalota (almond sweets)",
+   "Fresh fish",
+   "Octopus"
+  ],
+  "plaj": [
+   "Vlychos",
+   "Bisti",
+   "Agios Nikolaos"
+  ],
+  "zaman": "April–June, September–October",
+  "ul": "1.5–2 hours by fast ferry from Piraeus.",
+  "h": "iqhcpa"
+ },
+ "egina": {
+  "sum": "The island closest to Athens: pistachio orchards, a well-preserved temple and weekend fish lunches.",
+  "yap": [
+   [
+    "Temple of Aphaia",
+    "A Doric temple forming a triangle with the Acropolis and Sounion."
+   ],
+   [
+    "Agios Nektarios",
+    "An important pilgrimage monastery."
+   ],
+   [
+    "Paleochora",
+    "An abandoned medieval town full of churches."
+   ],
+   [
+    "Pistachio orchards",
+    "The famous Aegina pistachio."
+   ]
+  ],
+  "ye": [
+   [
+    "Perdika",
+    "Seafront tavernas in a fishing village."
+   ],
+   [
+    "Aegina harbour",
+    "Ouzeri in front of the fish market."
+   ],
+   [
+    "Agia Marina",
+    "Beachside eating."
+   ]
+  ],
+  "lez": [
+   "Aegina pistachios",
+   "Pistachio butter",
+   "Fresh fish"
+  ],
+  "plaj": [
+   "Agia Marina",
+   "Marathonas",
+   "Moni islet"
+  ],
+  "zaman": "April–October",
+  "ul": "40–75 minute ferry from Piraeus.",
+  "h": "1rda7iw"
+ },
+ "andros": {
+  "sum": "The northernmost and greenest of the Cyclades: springs, waymarked trails and an elegant Chora built on shipowners' wealth.",
+  "yap": [
+   [
+    "Andros Routes trails",
+    "An award-winning waymarked network; the Pithara waterfalls are the favourite stretch."
+   ],
+   [
+    "Chora",
+    "The Goulandris Museum of Contemporary Art and a Venetian castle reached by a stone bridge."
+   ],
+   [
+    "Menites and Apikia",
+    "Mountain villages known for their springs."
+   ],
+   [
+    "Batsi",
+    "The island's liveliest harbour village."
+   ]
+  ],
+  "ye": [
+   [
+    "Batsi harbour",
+    "Fish tavernas busy in the evening."
+   ],
+   [
+    "Menites",
+    "Village tavernas beside the fountain."
+   ],
+   [
+    "Chora",
+    "Meze among the captains' mansions."
+   ]
+  ],
+  "lez": [
+   "Froutalia (sausage omelette)",
+   "Kalsounia",
+   "Amygdalota"
+  ],
+  "plaj": [
+   "Tis Grias to Pidima",
+   "Achla",
+   "Vitali"
+  ],
+  "zaman": "May–June, September–October",
+  "ul": "Ferry from Rafina (to Gavrio).",
+  "h": "8khgam"
+ },
+ "tinos": {
+  "sum": "A pilgrimage church, more than a thousand dovecotes and villages of marble carvers. One of the best village food scenes in Greece.",
+  "yap": [
+   [
+    "Panagia Evangelistria",
+    "One of Greece's most important pilgrimage churches."
+   ],
+   [
+    "Pyrgos",
+    "The Museum of Marble Crafts and workshops."
+   ],
+   [
+    "Volax",
+    "A basket-weavers' village among giant granite boulders."
+   ],
+   [
+    "Dovecotes",
+    "Ornate stone towers in the Tarampados valley."
+   ]
+  ],
+  "ye": [
+   [
+    "Pyrgos square",
+    "Café and galaktoboureko under the plane tree."
+   ],
+   [
+    "Ktikados village",
+    "Village tavernas overlooking the valley."
+   ],
+   [
+    "Tinos harbour",
+    "Meze houses and pastry shops."
+   ]
+  ],
+  "lez": [
+   "Artichokes",
+   "Louza",
+   "Kariki cheese"
+  ],
+  "plaj": [
+   "Kolymbithra",
+   "Agios Sostis",
+   "Agios Ioannis Porto"
+  ],
+  "zaman": "May–October",
+  "ul": "Ferries from Piraeus and Rafina; 15–35 minutes to Mykonos.",
+  "h": "1mg09yn"
+ },
+ "siros": {
+  "sum": "Capital of the Cyclades: neoclassical Ermoupoli with Catholic Ano Syros on the hill above. Lively all year, run on local life rather than tourism.",
+  "yap": [
+   [
+    "Miaouli Square",
+    "The marble town hall and cafés."
+   ],
+   [
+    "Apollo Theatre",
+    "An opera house known as the 'little La Scala'."
+   ],
+   [
+    "Ano Syros",
+    "Stepped lanes in the medieval Catholic quarter."
+   ],
+   [
+    "Vaporia",
+    "Swimming off the rocks below the captains' mansions."
+   ]
+  ],
+  "ye": [
+   [
+    "Ermoupoli harbour",
+    "Fish and meze restaurants."
+   ],
+   [
+    "Ano Syros",
+    "Village tavernas with a view."
+   ],
+   [
+    "Kini",
+    "Beach tavernas at sunset."
+   ]
+  ],
+  "lez": [
+   "Syros loukoumi",
+   "Halvadopita",
+   "San Michali cheese"
+  ],
+  "plaj": [
+   "Galissas",
+   "Kini",
+   "Agathopes"
+  ],
+  "zaman": "April–October; lively in winter too",
+  "ul": "Ferries from Piraeus; 25 min – 1 h 20 min to Mykonos.",
+  "h": "dj5847"
+ },
+ "kea": {
+  "sum": "The Cycladic island closest to Athens, an hour from Lavrio. Oak woods, ancient paths and a weekend escape for Athenians.",
+  "yap": [
+   [
+    "Lion of Kea",
+    "An ancient lion carved into the rock near Ioulida."
+   ],
+   [
+    "Ioulida (Chora)",
+    "A village spread over the hillside like an amphitheatre."
+   ],
+   [
+    "Karthaia",
+    "A long hike to the ancient city."
+   ],
+   [
+    "Britannic wreck",
+    "A famous wreck for experienced divers."
+   ]
+  ],
+  "ye": [
+   [
+    "Vourkari",
+    "Fish restaurants in the yacht harbour."
+   ],
+   [
+    "Ioulida",
+    "A taverna on the village square."
+   ],
+   [
+    "Korissia",
+    "Harbour restaurants."
+   ]
+  ],
+  "lez": [
+   "Paspalas (pork confit)",
+   "Kea honey",
+   "Pasteli"
+  ],
+  "plaj": [
+   "Koundouros",
+   "Otzias",
+   "Spathi"
+  ],
+  "zaman": "May–October",
+  "ul": "One-hour ferry from Lavrio (to Korissia).",
+  "h": "16ic6bg"
+ },
+ "kitnos": {
+  "sum": "A quiet island known for its hot springs and for Kolona, the sandbar that joins two bays.",
+  "yap": [
+   [
+    "Kolona",
+    "A sandbar with sea on both sides."
+   ],
+   [
+    "Loutra",
+    "Thermal baths and a hot spring."
+   ],
+   [
+    "Katafiki Cave",
+    "An old mining cave in Dryopida."
+   ],
+   [
+    "Chora–Dryopida",
+    "An old stone path between white villages."
+   ]
+  ],
+  "ye": [
+   [
+    "Merichas harbour",
+    "Fish tavernas."
+   ],
+   [
+    "Loutra",
+    "A seafront taverna."
+   ],
+   [
+    "Chora",
+    "Small restaurants in the lanes."
+   ]
+  ],
+  "lez": [
+   "Sitaka",
+   "Kythnos honey",
+   "Thermiotiko cheese"
+  ],
+  "plaj": [
+   "Kolona",
+   "Apokrousi",
+   "Episkopi"
+  ],
+  "zaman": "June–September",
+  "ul": "Ferries from Piraeus or Lavrio.",
+  "h": "1ria362"
+ },
+ "serifos": {
+  "sum": "A white Chora climbing a rocky hill, old mining remains and wild beaches; the Cyclades without the crowds.",
+  "yap": [
+   [
+    "Climb to Chora",
+    "Up the stone steps from Livadi."
+   ],
+   [
+    "Megalo Livadi",
+    "Mining-era buildings and the remains of a loading pier."
+   ],
+   [
+    "Taxiarches Monastery",
+    "A fortress-like 16th-century monastery."
+   ],
+   [
+    "Sunset in Chora",
+    "From the castle hill."
+   ]
+  ],
+  "ye": [
+   [
+    "Livadi seafront",
+    "Tavernas along the beach."
+   ],
+   [
+    "Chora square",
+    "Dinner and coffee."
+   ],
+   [
+    "Megalo Livadi",
+    "Fish by the bay."
+   ]
+  ],
+  "lez": [
+   "Marathotiganites (fennel fritters)",
+   "Capers",
+   "Fresh fish"
+  ],
+  "plaj": [
+   "Psili Ammos",
+   "Ganema",
+   "Kalo Ampeli"
+  ],
+  "zaman": "June and September",
+  "ul": "Ferries from Piraeus; 20–50 minutes to Sifnos.",
+  "h": "3qrd89"
+ },
+ "sifnos": {
+  "sum": "The gourmet island of the Cyclades: dishes slow-cooked in clay pots, pottery workshops and paths linking the villages.",
+  "yap": [
+   [
+    "Kastro",
+    "A medieval village on an ancient acropolis."
+   ],
+   [
+    "Chrysopigi Monastery",
+    "A church on a rock reaching into the sea."
+   ],
+   [
+    "Potters",
+    "Workshops in Kamares and Platis Gialos."
+   ],
+   [
+    "Sifnos Trails",
+    "A waymarked walking network."
+   ]
+  ],
+  "ye": [
+   [
+    "Cheronissos",
+    "A taverna in the fishermen's cove."
+   ],
+   [
+    "Artemonas",
+    "Almond-sweet makers and pastry shops."
+   ],
+   [
+    "Apollonia",
+    "Lanes that come alive in the evening."
+   ]
+  ],
+  "lez": [
+   "Revithada (chickpeas baked in clay)",
+   "Mastelo (lamb)",
+   "Manoura cheese"
+  ],
+  "plaj": [
+   "Vathi",
+   "Platis Gialos",
+   "Faros"
+  ],
+  "zaman": "May–June, September",
+  "ul": "Ferries from Piraeus; short hops to Milos and Serifos.",
+  "h": "1oj3ygr"
+ },
+ "kimolos": {
+  "sum": "Milos's quiet neighbour: chalky cliffs, white-sand coves and a 16th-century castle village.",
+  "yap": [
+   [
+    "Kastro",
+    "A village still lived in inside its walls."
+   ],
+   [
+    "Skiadi",
+    "A hike to the mushroom-shaped rock."
+   ],
+   [
+    "Prassa",
+    "A turquoise beach with kaolin sand."
+   ],
+   [
+    "Polyaigos",
+    "Boat trip to the uninhabited neighbouring island."
+   ]
+  ],
+  "ye": [
+   [
+    "Psathi harbour",
+    "A taverna at the ferry quay."
+   ],
+   [
+    "Chora",
+    "Meze on the village square."
+   ],
+   [
+    "Goupa",
+    "Fish next to the boathouses."
+   ]
+  ],
+  "lez": [
+   "Ladenia",
+   "Kimolos cheese",
+   "Fresh fish"
+  ],
+  "plaj": [
+   "Prassa",
+   "Aliki",
+   "Bonatsa"
+  ],
+  "zaman": "June–September",
+  "ul": "Short ferry from Milos; also from Piraeus.",
+  "h": "6uxwkx"
+ },
+ "antiparos": {
+  "sum": "Ten minutes from Paros: a bohemian feel, a cave of giant stalactites and an ancient sanctuary reached by boat.",
+  "yap": [
+   [
+    "Antiparos Cave",
+    "A stalactite cave reached down hundreds of steps."
+   ],
+   [
+    "Despotiko",
+    "Boat trip to the excavated sanctuary of Apollo."
+   ],
+   [
+    "Kastro",
+    "The Venetian castle at the end of the main street."
+   ],
+   [
+    "Sunset at Soros",
+    "On the west coast."
+   ]
+  ],
+  "ye": [
+   [
+    "Main street",
+    "A row of cafés and tavernas."
+   ],
+   [
+    "Agios Georgios",
+    "Fish tavernas facing Despotiko."
+   ],
+   [
+    "Soros",
+    "A beach taverna."
+   ]
+  ],
+  "lez": [
+   "Octopus",
+   "Fresh fish",
+   "Paros wine"
+  ],
+  "plaj": [
+   "Soros",
+   "Psaraliki",
+   "Apantima"
+  ],
+  "zaman": "June–September",
+  "ul": "Car ferry from Pounta on Paros, 30 minutes from Parikia.",
+  "h": "mibjos"
+ },
+ "sikinos": {
+  "sum": "One of the quietest islands in the Cyclades: two villages, vineyards and a single bus route. Perfect for switching off.",
+  "yap": [
+   [
+    "Kastro and Chora",
+    "Villages on a ridge with windmills."
+   ],
+   [
+    "Episkopi",
+    "A Roman-era tomb temple."
+   ],
+   [
+    "Zoodochos Pigi",
+    "A fortified monastery."
+   ],
+   [
+    "Vineyards",
+    "Tastings at the island's winery."
+   ]
+  ],
+  "ye": [
+   [
+    "Kastro square",
+    "Evening tavernas."
+   ],
+   [
+    "Alopronia",
+    "Harbour restaurants."
+   ],
+   [
+    "Manalis winery",
+    "Tastings with a view."
+   ]
+  ],
+  "lez": [
+   "Sikinos wine",
+   "Goat's cheese",
+   "Capers"
+  ],
+  "plaj": [
+   "Agios Georgios",
+   "Agios Nikolaos",
+   "Dialiskari"
+  ],
+  "zaman": "June–September",
+  "ul": "25–30 minutes from Ios; a long route from Piraeus.",
+  "h": "tff6q0"
+ },
+ "folegandros": {
+  "sum": "One of the most romantic villages in the Cyclades, its Chora built on the edge of a cliff; small, quiet and elegant.",
+  "yap": [
+   [
+    "Chora's squares",
+    "Three squares, lively day and night."
+   ],
+   [
+    "Panagia path",
+    "Zigzag up to the church at sunset."
+   ],
+   [
+    "Chrysospilia",
+    "A cave visit by boat."
+   ],
+   [
+    "Ano Meria",
+    "A farming village and folk museum."
+   ]
+  ],
+  "ye": [
+   [
+    "Chora",
+    "Dinner on the squares."
+   ],
+   [
+    "Ano Meria",
+    "Tavernas serving matsata pasta."
+   ],
+   [
+    "Karavostasis",
+    "Fish at the harbour."
+   ]
+  ],
+  "lez": [
+   "Matsata",
+   "Souroto cheese",
+   "Karpouzenia"
+  ],
+  "plaj": [
+   "Katergo",
+   "Agali",
+   "Agios Nikolaos"
+  ],
+  "zaman": "June and September",
+  "ul": "Ferries from Piraeus; 45 min – 3 h to Santorini.",
+  "h": "123uc0q"
+ },
+ "anafi": {
+  "sum": "Remote and simple, east of Santorini: the giant Kalamos rock and untouched coves.",
+  "yap": [
+   [
+    "Kalamos rock",
+    "A hike to the monastery at the top."
+   ],
+   [
+    "Chora",
+    "A small village with windmills."
+   ],
+   [
+    "Roukounas",
+    "The island's best sandy beach."
+   ],
+   [
+    "Katalymatsa",
+    "Remains of the ancient city."
+   ]
+  ],
+  "ye": [
+   [
+    "Chora square",
+    "A few family tavernas."
+   ],
+   [
+    "Klissidi",
+    "A beach taverna by the harbour."
+   ]
+  ],
+  "lez": [
+   "Goat's cheese",
+   "Capers",
+   "Fresh fish"
+  ],
+  "plaj": [
+   "Roukounas",
+   "Klissidi",
+   "Agioi Anargyri"
+  ],
+  "zaman": "June–September",
+  "ul": "1 h 20 min from Santorini; a long route from Piraeus.",
+  "h": "o0kzd1"
+ },
+ "amorgos": {
+  "sum": "The island of The Big Blue: Hozoviotissa Monastery clinging to the cliff, deep blue sea and some of the best walking in the Aegean.",
+  "yap": [
+   [
+    "Hozoviotissa Monastery",
+    "11th century, set into the rock face."
+   ],
+   [
+    "Chora",
+    "A white village around the castle rock."
+   ],
+   [
+    "Langada and Tholaria",
+    "Villages above Aegiali."
+   ],
+   [
+    "The old path",
+    "A long trail between Chora and Aegiali."
+   ]
+  ],
+  "ye": [
+   [
+    "Langada and Tholaria",
+    "Village tavernas with views."
+   ],
+   [
+    "Chora",
+    "Meze houses in the evening."
+   ],
+   [
+    "Katapola",
+    "Harbour restaurants."
+   ]
+  ],
+  "lez": [
+   "Psimeni raki (with honey)",
+   "Patatato (goat stew)",
+   "Xerotigana"
+  ],
+  "plaj": [
+   "Agia Anna",
+   "Mouros",
+   "Levrossos"
+  ],
+  "zaman": "May–June, September",
+  "ul": "3–6 hours from Naxos; from Piraeus to Katapola and Aegiali.",
+  "h": "1u16ozz"
+ },
+ "donusa": {
+  "sum": "The most remote of the Small Cyclades: a few hundred people, crystal-clear coves and real silence.",
+  "yap": [
+   [
+    "Kedros bay",
+    "A shipwreck just off the beach."
+   ],
+   [
+    "Mersini",
+    "Walk to the village and Fokospilia."
+   ],
+   [
+    "Livadi",
+    "A long walk to a deserted cove."
+   ]
+  ],
+  "ye": [
+   [
+    "Stavros harbour",
+    "A few tavernas and a bakery."
+   ],
+   [
+    "Mersini",
+    "A village taverna by the spring."
+   ]
+  ],
+  "lez": [
+   "Fresh fish",
+   "Capers",
+   "Goat's cheese"
+  ],
+  "plaj": [
+   "Kedros",
+   "Livadi",
+   "Fokospilia"
+  ],
+  "zaman": "June–September",
+  "ul": "1–3.5 hours from Naxos (Small Cyclades Lines, Blue Star).",
+  "h": "x4kfu7"
+ },
+ "kufonisia": {
+  "sum": "Star of the Small Cyclades: turquoise coves, a flat island to explore by bike and a coastal footpath.",
+  "yap": [
+   [
+    "Pori bay",
+    "The island's finest beach."
+   ],
+   [
+    "Coastal path",
+    "Past Platia Pounta, Pisina and Pori."
+   ],
+   [
+    "Kato Koufonisi",
+    "By caique to the empty neighbouring island."
+   ],
+   [
+    "Sunset in Chora",
+    "Next to the windmill."
+   ]
+  ],
+  "ye": [
+   [
+    "Chora harbour",
+    "Fish tavernas."
+   ],
+   [
+    "Kato Koufonisi",
+    "A single taverna by the church."
+   ],
+   [
+    "Pori",
+    "Above the beach."
+   ]
+  ],
+  "lez": [
+   "Fresh fish",
+   "Kakavia",
+   "Loukoumi sweets"
+  ],
+  "plaj": [
+   "Pori",
+   "Italida",
+   "Fanos"
+  ],
+  "zaman": "June and September",
+  "ul": "2 h 15 min from Naxos; fast ferries from Piraeus.",
+  "h": "16u92ix"
+ },
+ "sinusa": {
+  "sum": "Small and quiet: empty coves reached on foot from the hilltop village.",
+  "yap": [
+   [
+    "Chora",
+    "The hilltop village and its church."
+   ],
+   [
+    "Footpaths",
+    "Walk to every cove on the island."
+   ],
+   [
+    "Tsigouri",
+    "The easiest beach to reach."
+   ]
+  ],
+  "ye": [
+   [
+    "Mersini harbour",
+    "A fishermen's taverna."
+   ],
+   [
+    "Chora",
+    "Tavernas on the village square."
+   ]
+  ],
+  "lez": [
+   "Fresh fish",
+   "Fava",
+   "Goat's cheese"
+  ],
+  "plaj": [
+   "Tsigouri",
+   "Livadi",
+   "Psili Ammos"
+  ],
+  "zaman": "June–September",
+  "ul": "1 h 20 min – 1 h 45 min from Naxos.",
+  "h": "3ry0t3"
+ },
+ "iraklia": {
+  "sum": "The largest of the Small Cyclades: the stalactite cave of Agios Ioannis and goat paths.",
+  "yap": [
+   [
+    "Agios Ioannis Cave",
+    "A stalactite cave you explore by torchlight."
+   ],
+   [
+    "Panagia village",
+    "The village in the island's interior."
+   ],
+   [
+    "Alimia bay",
+    "A wartime seaplane wreck under the water."
+   ]
+  ],
+  "ye": [
+   [
+    "Agios Georgios harbour",
+    "Tavernas and cafés."
+   ],
+   [
+    "Panagia",
+    "A village taverna."
+   ]
+  ],
+  "lez": [
+   "Fresh fish",
+   "Fava",
+   "Capers"
+  ],
+  "plaj": [
+   "Livadi",
+   "Tourkopigado",
+   "Alimia"
+  ],
+  "zaman": "June–September",
+  "ul": "1–1.5 hours from Naxos.",
+  "h": "1uklzaq"
+ },
+ "kalimnos": {
+  "sum": "The island of sponge divers and a world-famous rock-climbing destination, with colourful Pothia harbour.",
+  "yap": [
+   [
+    "Rock climbing",
+    "Hundreds of routes at Masouri and Arginonta."
+   ],
+   [
+    "Sponge workshops",
+    "Sponge processing and a maritime museum in Pothia."
+   ],
+   [
+    "Telendos",
+    "By caique to the islet opposite."
+   ],
+   [
+    "Vathi fjord",
+    "A narrow inlet lined with citrus groves."
+   ]
+  ],
+  "ye": [
+   [
+    "Pothia harbour",
+    "Meze and fish restaurants."
+   ],
+   [
+    "Vathi",
+    "A taverna by the inlet."
+   ],
+   [
+    "Emporios",
+    "A quiet village in the north."
+   ]
+  ],
+  "lez": [
+   "Mououri (lamb in a clay pot)",
+   "Kalymnos honey",
+   "Fouskes (sea squirts)"
+  ],
+  "plaj": [
+   "Masouri",
+   "Kantouni",
+   "Emporios"
+  ],
+  "zaman": "April–June, September–October",
+  "ul": "35 min – 1 h 10 min from Kos; also from Piraeus.",
+  "h": "hrevaa"
+ },
+ "leros": {
+  "sum": "Italian-era art deco in Lakki, a castle above windmills and quiet coves; well away from the crowds.",
+  "yap": [
+   [
+    "Pandeli Castle",
+    "A Byzantine castle above the windmills."
+   ],
+   [
+    "Lakki",
+    "Italian art deco buildings."
+   ],
+   [
+    "War museum",
+    "In the tunnels at Merikia."
+   ],
+   [
+    "Agia Marina",
+    "The harbour village below the castle."
+   ]
+  ],
+  "ye": [
+   [
+    "Pandeli",
+    "Fish tavernas."
+   ],
+   [
+    "Agia Marina",
+    "Harbour restaurants."
+   ],
+   [
+    "Alinda",
+    "Along the seafront."
+   ]
+  ],
+  "lez": [
+   "Soumada (almond syrup)",
+   "Pougia",
+   "Fresh fish"
+  ],
+  "plaj": [
+   "Alinda",
+   "Dio Liskaria",
+   "Vromolithos"
+  ],
+  "zaman": "May–October",
+  "ul": "Overnight ferry from Piraeus; links to Patmos and Kos; airport.",
+  "h": "1hf5nkr"
+ },
+ "patmos": {
+  "sum": "St John's Cave of the Apocalypse and his fortress-like monastery (UNESCO); a calm, stylish and spiritual island.",
+  "yap": [
+   [
+    "Cave of the Apocalypse",
+    "Where St John wrote the Book of Revelation."
+   ],
+   [
+    "Monastery of St John",
+    "The fortress-monastery crowning Chora."
+   ],
+   [
+    "Chora's lanes",
+    "White mansions and small squares."
+   ],
+   [
+    "Psili Ammos",
+    "By caique to the beach."
+   ]
+  ],
+  "ye": [
+   [
+    "Skala harbour",
+    "Restaurants and cafés."
+   ],
+   [
+    "Chora",
+    "Tavernas below the monastery."
+   ],
+   [
+    "Grikos",
+    "Fish by the bay."
+   ]
+  ],
+  "lez": [
+   "Patmos cheese pie",
+   "Pouggakia",
+   "Fresh fish"
+  ],
+  "plaj": [
+   "Psili Ammos",
+   "Lambi",
+   "Agriolivado"
+  ],
+  "zaman": "May–June, September–October",
+  "ul": "1.5–4 hours from Kos; also from Piraeus.",
+  "h": "x4a785"
+ },
+ "lipsi": {
+  "sum": "Patmos's small, peaceful neighbour: one village, a blue-domed church and white sandy beaches.",
+  "yap": [
+   [
+    "Harbour village",
+    "The blue-domed church of Agios Ioannis."
+   ],
+   [
+    "Platis Gialos",
+    "A shallow bay good for families with children."
+   ],
+   [
+    "Aspronisia",
+    "A caique trip around the islets."
+   ]
+  ],
+  "ye": [
+   [
+    "Harbour tavernas",
+    "Octopus and fish."
+   ],
+   [
+    "Katsadia",
+    "A beach taverna."
+   ]
+  ],
+  "lez": [
+   "Lipsi wine",
+   "Goat's cheese",
+   "Octopus"
+  ],
+  "plaj": [
+   "Platis Gialos",
+   "Katsadia",
+   "Tourkomnima"
+  ],
+  "zaman": "June–September",
+  "ul": "20–40 minutes from Patmos; links to Leros and Kos.",
+  "h": "1q6gbko"
+ },
+ "agathonisi": {
+  "sum": "A far-flung island of a few hundred people near the Didim coast; for those who want to switch off completely.",
+  "yap": [
+   [
+    "Agios Georgios",
+    "The small harbour village."
+   ],
+   [
+    "Kastraki",
+    "Byzantine-era remains."
+   ],
+   [
+    "Footpaths",
+    "Short walks between the hamlets."
+   ]
+  ],
+  "ye": [
+   [
+    "Agios Georgios harbour",
+    "A handful of family tavernas."
+   ]
+  ],
+  "lez": [
+   "Fresh fish",
+   "Goat's cheese",
+   "Honey"
+  ],
+  "plaj": [
+   "Spilia",
+   "Tsangari",
+   "Agios Georgios"
+  ],
+  "zaman": "June–September",
+  "ul": "1–1.5 hours from Patmos; link to Samos (Pythagorio).",
+  "h": "12rgfsi"
+ },
+ "astipalea": {
+  "sum": "A butterfly-shaped island whose hilltop Venetian castle and windmills make it look Cycladic, though it belongs to the Dodecanese.",
+  "yap": [
+   [
+    "Chora and the castle",
+    "The Querini castle and windmills."
+   ],
+   [
+    "Livadi",
+    "A bay with citrus orchards."
+   ],
+   [
+    "Kaminakia",
+    "A remote cove in the south."
+   ],
+   [
+    "Vathi",
+    "A natural harbour in the north."
+   ]
+  ],
+  "ye": [
+   [
+    "Chora",
+    "Tavernas below the castle."
+   ],
+   [
+    "Maltezana",
+    "A fishing village."
+   ],
+   [
+    "Kaminakia",
+    "A beach taverna."
+   ]
+  ],
+  "lez": [
+   "Pouggia",
+   "Astypalaia saffron and honey",
+   "Lambrokouloura"
+  ],
+  "plaj": [
+   "Kaminakia",
+   "Agios Konstantinos",
+   "Livadi"
+  ],
+  "zaman": "June and September",
+  "ul": "4–4.5 hours from Naxos; links to Piraeus and Kalymnos; airport.",
+  "h": "u9omrh"
+ },
+ "karpathos": {
+  "sum": "Mountainous, windswept and authentic, between Rhodes and Crete; in Olympos village women still wear traditional dress.",
+  "yap": [
+   [
+    "Olympos",
+    "A centuries-old village on a ridge of windmills."
+   ],
+   [
+    "Apella",
+    "The island's most famous beach."
+   ],
+   [
+    "Saria",
+    "By boat from Diafani."
+   ],
+   [
+    "Windsurfing",
+    "Afiartis bay."
+   ]
+  ],
+  "ye": [
+   [
+    "Pigadia harbour",
+    "Restaurants and cafés."
+   ],
+   [
+    "Olympos",
+    "The village bakery and tavernas."
+   ],
+   [
+    "Arkasa",
+    "Seafront tavernas."
+   ]
+  ],
+  "lez": [
+   "Makarounes",
+   "Karpathian flatbread",
+   "Manouli cheese"
+  ],
+  "plaj": [
+   "Apella",
+   "Kyra Panagia",
+   "Achata"
+  ],
+  "zaman": "June–September",
+  "ul": "4–5 hours from Rhodes; links to Piraeus and Crete; airport.",
+  "h": "13skrc"
+ },
+ "kasos": {
+  "sum": "A quiet seafaring island south of Karpathos that tourism has largely passed by.",
+  "yap": [
+   [
+    "Fry",
+    "A small harbour and the Bouka inlet."
+   ],
+   [
+    "Armathia",
+    "By caique to a white-sand islet."
+   ],
+   [
+    "Agios Mamas",
+    "A clifftop chapel."
+   ]
+  ],
+  "ye": [
+   [
+    "Fry harbour",
+    "Fish tavernas."
+   ],
+   [
+    "Emporios",
+    "A small harbour restaurant."
+   ]
+  ],
+  "lez": [
+   "Fresh fish",
+   "Goat's cheese",
+   "Kasos flatbread"
+  ],
+  "plaj": [
+   "Helatros",
+   "Armathia",
+   "Antiperatos"
+  ],
+  "zaman": "June–September",
+  "ul": "1 h 15 min from Karpathos; links to Rhodes and Crete.",
+  "h": "17qpz38"
+ },
+ "simi": {
+  "sum": "Across from Datça, with one of the most photogenic harbours in the Aegean, lined with colourful neoclassical mansions.",
+  "yap": [
+   [
+    "Gialos harbour",
+    "Captains' mansions and the Kali Strata steps."
+   ],
+   [
+    "Panormitis Monastery",
+    "A large monastery in a southern bay."
+   ],
+   [
+    "Boat trips",
+    "To coves such as Agios Georgios Dysalona."
+   ],
+   [
+    "Chorio",
+    "The upper village and castle ruins."
+   ]
+  ],
+  "ye": [
+   [
+    "Gialos harbour",
+    "Fish restaurants."
+   ],
+   [
+    "Pedi bay",
+    "Quiet fish tavernas."
+   ],
+   [
+    "Marathounda",
+    "A taverna by the cove."
+   ]
+  ],
+  "lez": [
+   "Symi shrimp",
+   "Fresh fish",
+   "Honey sweets"
+  ],
+  "plaj": [
+   "Nanou",
+   "Agios Nikolaos",
+   "Marathounda"
+  ],
+  "zaman": "May–June, September–October",
+  "ul": "45 min – 1 h 25 min from Rhodes.",
+  "h": "1i1jtux"
+ },
+ "tilos": {
+  "sum": "A paradise for walking and birdwatching; a small island known for its conservation policies.",
+  "yap": [
+   [
+    "Mikro Chorio",
+    "A walk to the abandoned village."
+   ],
+   [
+    "Agios Pantelemonas",
+    "A monastery on the mountainside."
+   ],
+   [
+    "Dwarf elephant fossils",
+    "Finds from Charkadio cave."
+   ],
+   [
+    "Footpaths",
+    "Waymarked trails all over the island."
+   ]
+  ],
+  "ye": [
+   [
+    "Livadia harbour",
+    "Beachfront tavernas."
+   ],
+   [
+    "Megalo Chorio",
+    "A village taverna."
+   ]
+  ],
+  "lez": [
+   "Goat stew",
+   "Tilos honey",
+   "Fresh fish"
+  ],
+  "plaj": [
+   "Eristos",
+   "Livadia",
+   "Plaka"
+  ],
+  "zaman": "April–June, September–October",
+  "ul": "2–4 hours from Rhodes.",
+  "h": "16jiuh0"
+ },
+ "nisiros": {
+  "sum": "An island where you can walk inside an active volcanic crater; colourful Mandraki village.",
+  "yap": [
+   [
+    "Stefanos crater",
+    "A walk across the sulphurous crater floor."
+   ],
+   [
+    "Nikia and Emporios",
+    "Villages on the crater rim."
+   ],
+   [
+    "Paleokastro",
+    "Huge ancient walls."
+   ],
+   [
+    "Panagia Spiliani",
+    "A monastery above Mandraki."
+   ]
+  ],
+  "ye": [
+   [
+    "Mandraki",
+    "Seafront tavernas."
+   ],
+   [
+    "Nikia square",
+    "A café facing the crater."
+   ],
+   [
+    "Pali",
+    "A fishing harbour."
+   ]
+  ],
+  "lez": [
+   "Soumada",
+   "Pitia (chickpea fritters)",
+   "Kapamas"
+  ],
+  "plaj": [
+   "Lies",
+   "Pachia Ammos",
+   "Pali"
+  ],
+  "zaman": "May–October",
+  "ul": "45 min – 1.5 hours from Kos.",
+  "h": "1jir34r"
+ },
+ "halki": {
+  "sum": "A small one-harbour island west of Rhodes, with colourful mansions and a Knights' castle.",
+  "yap": [
+   [
+    "Emporio harbour",
+    "Pastel-coloured mansions."
+   ],
+   [
+    "Chorio and the castle",
+    "An abandoned village and the Knights' castle."
+   ],
+   [
+    "Alimia",
+    "By caique to an uninhabited island."
+   ]
+  ],
+  "ye": [
+   [
+    "Emporio harbour",
+    "Harbour tavernas."
+   ]
+  ],
+  "lez": [
+   "Fresh fish",
+   "Goat's cheese",
+   "Honey"
+  ],
+  "plaj": [
+   "Pondamos",
+   "Ftenagia",
+   "Kania"
+  ],
+  "zaman": "May–October",
+  "ul": "1–2 hours from Rhodes; boats also from Kamiros Skala.",
+  "h": "17ahxv1"
+ },
+ "meis": {
+  "sum": "Right across from Kaş: a colourful harbour, the Blue Cave and the easternmost point of Greece.",
+  "yap": [
+   [
+    "Blue Cave",
+    "A glowing sea cave entered by boat."
+   ],
+   [
+    "Red Castle",
+    "The castle and a Lycian rock tomb."
+   ],
+   [
+    "The harbour",
+    "A stroll among the colourful houses."
+   ]
+  ],
+  "ye": [
+   [
+    "Harbour tavernas",
+    "Fish and meze."
+   ]
+  ],
+  "lez": [
+   "Fresh fish",
+   "Strifti (pastry)",
+   "Meze"
+  ],
+  "plaj": [
+   "Harbour rocks",
+   "Agios Stefanos",
+   "Ro islet"
+  ],
+  "zaman": "May–October",
+  "ul": "Short boat from Kaş; 3.5–5 hours from Rhodes.",
+  "h": "1w2iwrx"
+ }
+}

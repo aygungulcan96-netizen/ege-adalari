@@ -1,17 +1,68 @@
-// Siteyi üretir: node src/build.mjs
+// Siteyi üç dilde üretir: node src/build.mjs
+// Çeviri damgalarını güncellemek için (çeviriler Türkçeye göre yenilendikten sonra): node src/build.mjs --stamp
 import fs from 'fs';
 import vm from 'vm';
-import {pages,SITE} from './pages.mjs';
-const d=new URL('.',import.meta.url).pathname, out=d+'../site/';
-const data=fs.readFileSync(d+'data.js','utf8');
-const S=vm.runInNewContext(data+'\n;({GR,D,R,HB,HE,MAJOR,TP,TRR,postcard,esc})');
-const html=fs.readFileSync(d+'page.html','utf8')
-  .replace('__DATA__',()=>data)
-  .replace('__GEO__',()=>fs.readFileSync(d+'map.json','utf8'))
-  .replace('__ADJ__',()=>fs.readFileSync(d+'adj.json','utf8'))
-  .replaceAll('__SITE__',SITE)
-  .replace('__ALLISL__',()=>Object.entries(S.GR).map(([g,n])=>`<b>${n}:</b> `+S.D.filter(a=>a[3]===g).map(a=>`<a href="/${a[0]}/">${S.esc(a[1])}</a>`).join(' ')).join('<br>'));
-fs.writeFileSync(out+'index.html',html);
-const adj=JSON.parse(fs.readFileSync(d+'adj.json','utf8'));
-const n=pages(S,adj,out);
-console.log('site üretildi: ana sayfa +',n,'sayfa');
+import { pages, SITE, LANGS, esc, hash, langSwitch, hreflang, writeSitemap } from './pages.mjs';
+
+const d = new URL('.', import.meta.url).pathname, out = d + '../site/';
+const rd = f => fs.readFileSync(d + f, 'utf8');
+const data = rd('data.js'), tpl = rd('page.html'), geo = rd('map.json'), adjRaw = rd('adj.json');
+const UI = JSON.parse(rd('i18n/ui.json')), NAMES = JSON.parse(rd('i18n/names.json'));
+const CONTENT = { en: JSON.parse(rd('i18n/en.json')), el: JSON.parse(rd('i18n/el.json')) };
+const adj = JSON.parse(adjRaw);
+const js = o => JSON.stringify(o).replace(/</g, '\\u003c');
+const stamp = process.argv.includes('--stamp');
+
+// --- Çeviri güncelliği denetimi ---
+const TRS = vm.runInNewContext(data + '\n;({GR,D,R,HB,HE,TP,TRR})');
+const trHash = a => hash(JSON.stringify(a.slice(7, 14)));
+const warn = [];
+for (const L of ['en', 'el']) {
+  const C = CONTENT[L], N = NAMES[L];
+  for (const a of TRS.D) {
+    const t = C[a[0]];
+    if (!t) warn.push(`${L}: ${a[0]} çevirisi yok (Türkçe gösterilecek)`);
+    else if (stamp) t.h = trHash(a);
+    else if (t.h !== trHash(a)) warn.push(`${L}: ${a[0]} Türkçesi değişmiş, çeviriyi güncelleyin`);
+    if (!N.islands[a[0]]) warn.push(`${L}: ${a[0]} ada adı yok`);
+  }
+  const texts = [...TRS.R.map(r => r[4]), ...TRS.TRR.map(t => t[4]), ...TRS.HE.map(e => e[3])].filter(Boolean);
+  for (const s of new Set(texts)) if (!N.text[s]) warn.push(`${L}: hat notu çevrilmemiş: "${s}"`);
+  for (const k of Object.keys(UI.tr)) if (!(k in UI[L])) warn.push(`${L}: arayüz metni eksik: ${k}`);
+  if (stamp) fs.writeFileSync(d + `i18n/${L}.json`, JSON.stringify(C, null, 1) + '\n');
+}
+
+// --- Üretim ---
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(out, { recursive: true });
+let total = 0;
+for (const L of LANGS) {
+  const T = UI[L], N = L === 'tr' ? null : NAMES[L], C = L === 'tr' ? null : CONTENT[L];
+  const LP = NAMES.paths[L];
+  const S = vm.runInNewContext(data + `\n;applyLang(${js(N)},${js(C)});({GR,D,R,HB,HE,MAJOR,TP,TRR,postcard,esc})`);
+  const GRF = L === 'tr' ? Object.fromEntries(Object.entries(S.GR).map(([k, v]) => [k, v + ' adaları'])) : N.groups;
+  const ctx = { L, T, LP, GRF, NAMES, UI };
+  let html = tpl
+    .replace('__DATA__', () => data)
+    .replace('__T__', () => js(T)).replace('__LP__', () => js(LP)).replace('__GRF__', () => js(GRF))
+    .replace('__NAMES__', () => js(N)).replace('__CONTENT__', () => js(C))
+    .replace('__GEO__', () => geo).replace('__ADJ__', () => adjRaw)
+    .replace('__HREFLANG__', () => hreflang(ctx, 'home'))
+    .replace('__LANGSW__', () => langSwitch(ctx, 'home', 'topnav'))
+    .replace('__ALLISL__', () => Object.entries(GRF).map(([g, n]) => `<b>${esc(n)}:</b> ` + S.D.filter(a => a[3] === g).map(a => `<a href="${LP.prefix}/${a[0]}/">${esc(a[1])}</a>`).join(' ')).join('<br>'))
+    .replaceAll('__SITE__', SITE);
+  const vars = { ...T, P: LP.prefix, pIslands: LP.islands, pAbout: LP.about, pContact: LP.contact, pPrivacy: LP.privacy };
+  html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => {
+    if (!(k in vars)) throw new Error('Eksik anahtar: ' + k);
+    return k === 'dataNote' ? esc(vars[k]).replace('{link}', '<a href="https://www.greekferries.gr/" target="_blank" rel="noopener">greekferries.gr</a>') : esc(vars[k]);
+  });
+  const dir = out + (LP.prefix ? LP.prefix.slice(1) + '/' : '');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(dir + 'index.html', html);
+  total += 1 + pages(S, adj, dir, ctx);
+}
+writeSitemap(out);
+fs.writeFileSync(out + 'robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`site üretildi: ${total} sayfa (${LANGS.join(', ')})`);
+if (warn.length) { console.log(`\nÇEVİRİ UYARILARI (${warn.length}):\n` + warn.map(w => ' - ' + w).join('\n')); process.exitCode = stamp ? 0 : 0; }
+else console.log('Çeviriler güncel.');

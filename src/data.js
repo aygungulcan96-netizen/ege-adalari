@@ -387,3 +387,16 @@ function postcard(i,small){
  ${hs}${sigArt(i.sig,i.c)}
 </svg>`;
 }
+// Dil uygulama: Türkçe veriyi seçilen dile çevirir (N: names.json[dil], C: dil.json içerikleri)
+function applyLang(N,C){if(!N)return;
+ const dur=s=>{let o=String(s);for(const [a,b] of N.dur)o=o.split(a).join(b);return o};
+ for(const a of D){const nm=N.islands[a[0]]||a[1],parts=a[2].split(' · ');
+  a[2]=N.lang==='en'?[parts[0],parts[1]].filter(x=>x&&x!==nm).join(' · '):(parts[1]&&parts[1]!==nm?parts[1]:parts[0]);
+  a[1]=nm;const t=C&&C[a[0]];if(t){a[7]=t.sum;a[8]=t.yap;a[9]=t.ye;a[10]=t.lez;a[11]=t.plaj;a[12]=t.zaman;a[13]=t.ul}}
+ for(const k in GR)GR[k]=N.groupShort[k]||GR[k];
+ for(const r of R){r[2]=dur(r[2]);r[3]=N.ops[r[3]]||r[3];r[4]=N.text[r[4]]||r[4]}
+ for(const t of TRR){t[2]=dur(t[2]);t[3]=N.ops[t[3]]||t[3];t[4]=N.text[t[4]]||t[4]}
+ for(const e of HE)e[3]=N.text[e[3]]||e[3];
+ for(const k in TP)TP[k][0]=N.ports[k]||TP[k][0];
+ for(const k in HB)HB[k][0]=N.hubs[k]||HB[k][0];
+}
