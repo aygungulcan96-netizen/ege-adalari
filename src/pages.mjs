@@ -1,7 +1,9 @@
 // Ada sayfaları, adalar dizini, yasal sayfalar ve site haritası — üç dil.
 import fs from 'fs';
 
-export const SITE = 'https://ege-adalari.netlify.app'; // alan adı alınınca burası değişecek
+// Yayın adresi. Alan adı alınınca SITE = 'https://alanadi.com' yap; BASE kendiliğinden '' olur.
+export const SITE = 'https://aygungulcan96-netizen.github.io/ege-adalari';
+export const BASE = new URL(SITE).pathname.replace(/\/$/, '');
 export const LANGS = ['tr', 'en', 'el'];
 const LABEL = { tr: 'TR', en: 'EN', el: 'ΕΛ' };
 const UPDATED = { tr: '5 Aralık 2026', en: '5 December 2026', el: '5 Δεκεμβρίου 2026' };

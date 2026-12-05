@@ -2,7 +2,7 @@
 // Çeviri damgalarını güncellemek için (çeviriler Türkçeye göre yenilendikten sonra): node src/build.mjs --stamp
 import fs from 'fs';
 import vm from 'vm';
-import { pages, SITE, LANGS, esc, hash, langSwitch, hreflang, writeSitemap, ogImg, basemap, ideasTeaser } from './pages.mjs';
+import { pages, SITE, BASE, LANGS, esc, hash, langSwitch, hreflang, writeSitemap, ogImg, basemap, ideasTeaser } from './pages.mjs';
 
 const d = new URL('.', import.meta.url).pathname, out = d + '../site/';
 const rd = f => fs.readFileSync(d + f, 'utf8');
@@ -67,6 +67,15 @@ for (const L of LANGS) {
 writeSitemap(out);
 fs.writeFileSync(out + 'assets/basemap.svg', basemap(GEO));
 fs.writeFileSync(out + 'robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+// Alt klasörde yayın (GitHub Pages proje sitesi): kökten başlayan yolların başına BASE ekle
+if (BASE) {
+  const fix = t => t.replace(/((?:href|src|action|poster)=")\/(?!\/)/g, `$1${BASE}/`)
+    .replace(/(srcset="[^"]*)/g, m => m.replace(/(^srcset="|,\s*)\/(?!\/)/g, `$1${BASE}/`))
+    .replace(/url\(\/(?!\/)/g, `url(${BASE}/`)
+    .replace(/"prefix":"/g, `"prefix":"${BASE}`);
+  const walk = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const q = d + f.name; if (f.isDirectory()) walk(q + '/'); else if (/\.(html|css|js|svg)$/.test(f.name)) fs.writeFileSync(q, fix(fs.readFileSync(q, 'utf8'))); } };
+  walk(out);
+}
 console.log(`site üretildi: ${total} sayfa (${LANGS.join(', ')})`);
 if (warn.length) { console.log(`\nÇEVİRİ UYARILARI (${warn.length}):\n` + warn.map(w => ' - ' + w).join('\n')); process.exitCode = stamp ? 0 : 0; }
 else console.log('Çeviriler güncel.');
