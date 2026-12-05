@@ -7,3 +7,5 @@ Kiklad ve Onikiada'nın bütün adaları ile en çok gidilen diğer Yunan adalar
 - `src/map.json` — Natural Earth kıyı çizgileri ve ada konumları
 - `src/adj.json` — gtp.gr tarifelerinden adalar arası doğrudan feribot bağlantıları
 - `src/build.mjs` — `node src/build.mjs` ile `site/index.html`'i yeniden üretir
+
+Yayın: https://ege-adalari.netlify.app
