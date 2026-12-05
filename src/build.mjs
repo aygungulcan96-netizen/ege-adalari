@@ -14,7 +14,7 @@ const js = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const stamp = process.argv.includes('--stamp');
 
 // --- Çeviri güncelliği denetimi ---
-const TRS = vm.runInNewContext(data + '\n;({GR,D,R,HB,HE,TP,TRR})');
+const TRS = vm.runInNewContext(data + '\n;({GR,D,R,HB,HE,TP,TRR,PR})');
 const trHash = a => hash(JSON.stringify(a.slice(7, 14)));
 const warn = [];
 for (const L of ['en', 'el']) {
@@ -26,7 +26,7 @@ for (const L of ['en', 'el']) {
     else if (t.h !== trHash(a)) warn.push(`${L}: ${a[0]} Türkçesi değişmiş, çeviriyi güncelleyin`);
     if (!N.islands[a[0]]) warn.push(`${L}: ${a[0]} ada adı yok`);
   }
-  const texts = [...TRS.R.map(r => r[4]), ...TRS.TRR.map(t => t[4]), ...TRS.HE.map(e => e[3])].filter(Boolean);
+  const texts = [...TRS.R.map(r => r[4]), ...TRS.TRR.map(t => t[4]), ...TRS.HE.map(e => e[3]), ...TRS.PR.map(r => r[4])].filter(Boolean);
   for (const s of new Set(texts)) if (!N.text[s]) warn.push(`${L}: hat notu çevrilmemiş: "${s}"`);
   for (const k of Object.keys(UI.tr)) if (!(k in UI[L])) warn.push(`${L}: arayüz metni eksik: ${k}`);
   if (stamp) fs.writeFileSync(d + `i18n/${L}.json`, JSON.stringify(C, null, 1) + '\n');
@@ -40,7 +40,7 @@ let total = 0;
 for (const L of LANGS) {
   const T = UI[L], N = L === 'tr' ? null : NAMES[L], C = L === 'tr' ? null : CONTENT[L];
   const LP = NAMES.paths[L];
-  const S = vm.runInNewContext(data + `\n;applyLang(${js(N)},${js(C)});({GR,D,R,HB,HE,MAJOR,TP,TRR,postcard,esc})`);
+  const S = vm.runInNewContext(data + `\n;applyLang(${js(N)},${js(C)});({GR,D,R,HB,HE,MAJOR,TP,TRR,PR,postcard,esc})`);
   const GRF = L === 'tr' ? Object.fromEntries(Object.entries(S.GR).map(([k, v]) => [k, v + ' adaları'])) : N.groups;
   const ctx = { L, T, LP, GRF, NAMES, UI };
   let html = tpl

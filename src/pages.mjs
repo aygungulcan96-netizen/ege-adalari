@@ -30,7 +30,7 @@ export const hreflang = (ctx, key) => LANGS.map(l => `<link rel="alternate" href
 export const langSwitch = (ctx, key, cls) => `<span class="langs ${cls || ''}" aria-label="${esc(ctx.T.langMenu)}">${LANGS.map(l => l === ctx.L ? `<b aria-current="true">${LABEL[l]}</b>` : `<a href="${urlFor(l, key)}" hreflang="${l}" lang="${l}">${LABEL[l]}</a>`).join('')}</span>`;
 
 export function pages(S, adj, out, ctx) {
-  const { GR, D, R, HB, HE, MAJOR, TP, TRR, postcard } = S;
+  const { GR, D, R, HB, HE, MAJOR, TP, TRR, PR, postcard } = S;
   const { L, T, LP, GRF } = ctx;
   const P = LP.prefix;
   const isl = D.map(a => ({ id: a[0], ad: a[1], gr: a[2], g: a[3], sig: a[4], c: a[6], sum: a[7], yap: a[8], ye: a[9], lez: a[10], plaj: a[11], zaman: a[12], ul: a[13] }));
@@ -40,6 +40,7 @@ export function pages(S, adj, out, ctx) {
   const extra = id => XR.filter(r => r[0] === id || r[1] === id).map(r => [r[0] === id ? r[1] : r[0], r[2]]);
   const hubs = id => {
     const seen = new Set(), o = [];
+    for (const r of PR) if (r[0] === id && !seen.has(r[1])) { seen.add(r[1]); o.push(`${HB[r[1]][0]}: ${r[2]} · ${r[3]} · ${r[4]}`); }
     for (const e of HE) if (e[0] === id && e[2] === 'feribot' && !seen.has(e[1])) { seen.add(e[1]); o.push(e[3]); }
     for (const [a, b] of adj) { const h = HB[a] ? a : HB[b] ? b : null, i = h === a ? b : a; if (h && i === id && !seen.has(h)) { seen.add(h); o.push(T.hubDirect.replace('{h}', HB[h][0])); } }
     return o;

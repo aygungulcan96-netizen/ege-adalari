@@ -143,14 +143,67 @@ const R=[
 // Anakara limanları ve bağlantılar
 const HB={pire:['Pire (Atina)',[415,459]],rafina:['Rafina',[450,449]],lavrio:['Lavrio',[454,486]],kyllini:['Kyllini',[182,459]],igoumenitsa:['Igoumenitsa',[100,272]],volos:['Volos',[350,289]],keramoti:['Keramoti',[514,106]]};
 const HE=[
-...['santorini','mikonos','naxos','paros','milos','ios','girit','rodos','kos','midilli','sakiz','sisam','hydra','egina'].map(i=>[i,'pire','feribot','Pire\'den düzenli feribot']),
-['zakintos','kyllini','feribot','Levante Ferries · 1 sa – 1 sa 15 dk · tüm yıl, günde 3–7'],
-['kefalonya','kyllini','feribot','Levante Ferries · Poros limanına 1 sa 15 dk – 1 sa 30 dk · tüm yıl, günde 3–4'],
 ['korfu','igoumenitsa','feribot','Igoumenitsa\'dan sık ve kısa feribot'],
 ['skiathos','volos','feribot','Volos\'tan feribot (Selanik\'ten de hat var)'],
 ['thasos','keramoti','feribot','Keramoti\'den kısa feribot (Kavala\'dan Prinos\'a da)'],
 ['kyllini','pire','kara','Karayolu, yaklaşık 4 saat'],['igoumenitsa','pire','kara','Karayolu ya da Atina–Korfu uçağı'],['volos','pire','kara','Karayolu, yaklaşık 4 saat'],['keramoti','pire','kara','Karayolu uzun; Kavala\'ya uçak daha pratik'],
-['rafina','pire','kara','Atina çevresinde, karayolu ~45 dk'],['lavrio','pire','kara','Atina çevresinde, karayolu ~1 saat'],['kea','lavrio','feribot','Karystia, Hellenic Seaways · 1 sa · tüm yıl, haftada 2–15'],['andros','rafina','feribot','Rafina\'dan düzenli feribot (Gavrio)'],['lefkada','pire','kara','Lefkada köprüyle anakaraya bağlı; Atina\'dan karayolu ~5 saat'],['lefkada','kyllini','kara','Karayolu (Rio–Antirio köprüsü)'],['lefkada','igoumenitsa','kara','Karayolu, yaklaşık 2 saat']
+['rafina','pire','kara','Atina çevresinde, karayolu ~45 dk'],['lavrio','pire','kara','Atina çevresinde, karayolu ~1 saat'],['andros','rafina','feribot','Rafina\'dan düzenli feribot (Gavrio)'],['lefkada','pire','kara','Lefkada köprüyle anakaraya bağlı; Atina\'dan karayolu ~5 saat'],['lefkada','kyllini','kara','Karayolu (Rio–Antirio köprüsü)'],['lefkada','igoumenitsa','kara','Karayolu, yaklaşık 2 saat']
+];
+// Yunanistan anakara limanlarından adalara ayrıntılı hatlar (gtp.gr, 5 Aralık 2026)
+const PR=[
+['santorini','pire','5 sa 5 dk – 12 sa','Seajets, Blue Star, Fast Ferries','Tüm yıl; yazın günde ~6, kışın ~2','santoriniport/piraeusport'],
+['mikonos','pire','2 sa 45 dk – 5 sa 45 dk','Seajets, Blue Star','Tüm yıl; yazın günde ~3, kışın ~1','tourlosport/piraeusport'],
+['naxos','pire','3 sa 35 dk – 6 sa 30 dk','Seajets, Blue Star','Tüm yıl; yazın günde 5–6, kışın 1–2','naxosport/piraeusport'],
+['paros','pire','3 sa 10 dk – 5 sa 15 dk','Seajets, Blue Star','Tüm yıl; yazın günde 4–5, kışın 1–2','parosport/piraeusport'],
+['ios','pire','4 sa 30 dk – 10 sa 35 dk','Seajets, Blue Star, Fast Ferries','Tüm yıl; yazın günde ~4, kışın ~1','iosport/piraeusport'],
+['milos','pire','3 sa 25 dk – 6 sa 45 dk','Minoan Lines, Seajets, Blue Star, Fast Ferries','Tüm yıl; yazın günde ~3, kışın ~2','milosport/piraeusport'],
+['siros','pire','1 sa 55 dk – 4 sa','Seajets, Blue Star','Tüm yıl; yazın günde ~4, kışın 1–2','syrosport/piraeusport'],
+['tinos','pire','2 sa 25 dk – 5 sa','Seajets, Blue Star','Tüm yıl; yazın günde 1–2, kışın daha seyrek','tinosport/piraeusport'],
+['serifos','pire','2 sa 5 dk – 4 sa 20 dk','Seajets, Fast Ferries, Blue Star','Tüm yıl; yazın günde 2–3, kışın ~1','serifosport/piraeusport'],
+['sifnos','pire','2 sa 35 dk – 5 sa 15 dk','Seajets, Fast Ferries','Tüm yıl; yazın günde 2–3, kışın daha seyrek','sifnosport/piraeusport'],
+['kimolos','pire','3 sa 30 dk – 6 sa 20 dk','Seajets, Fast Ferries','Tüm yıl; yazın günde ~1, kışın haftada ~2','kimolosport/piraeusport'],
+['kitnos','pire','1 sa 35 dk','Seajets','Haziran–Eylül; günde ~1','kythnosport/piraeusport'],
+['folegandros','pire','6 sa 10 dk – 8 sa 55 dk','Fast Ferries','Kasım–Haziran haftada 3–4; yaz tarifesi henüz yayımlanmadı','folegandrosport/piraeusport'],
+['sikinos','pire','7 sa 5 dk – 9 sa 50 dk','Fast Ferries','Kasım–Haziran haftada 3–4; yaz tarifesi henüz yayımlanmadı','sikinosport/piraeusport'],
+['amorgos','pire','5 sa 35 dk – 10 sa','Blue Star','Tüm yıl; yazın günde ~1, kışın haftada 3–4','amorgos/piraeusport'],
+['anafi','pire','7 sa 50 dk – 8 sa 20 dk','Blue Star','Haftada ~2; Temmuz–Ağustos tarifede yok','anafiport/piraeusport'],
+['iraklia','pire','7 sa 20 dk – 8 sa','Blue Star','Tüm yıl; haftada 2–3','herakliaport/piraeusport'],
+['sinusa','pire','7 sa 45 dk – 8 sa 20 dk','Blue Star','Tüm yıl; haftada 2–3','schinoussaport/piraeusport'],
+['kufonisia','pire','8 sa 30 dk','Blue Star','Kışın haftada 3–4; yaz tarifesi henüz yayımlanmadı','koufonissiport/piraeusport'],
+['donusa','pire','7 sa 15 dk – 7 sa 40 dk','Blue Star','Kışın haftada ~3; yaz tarifesi henüz yayımlanmadı','donoussaport/piraeusport'],
+['girit','pire','7 sa 25 dk – 11 sa 10 dk (Kandiye)','Minoan Lines, Blue Star, Seajets','Tüm yıl; günde 2–3','heraklioport/piraeusport'],
+['rodos','pire','12 sa 15 dk – 24 sa','Blue Star, Hellenic Seaways','Tüm yıl; kışın günde ~1, yazın haftada 1–2','rhodesport/piraeusport'],
+['kos','pire','9 sa 10 dk – 13 sa 50 dk','Blue Star, Hellenic Seaways','Tüm yıl; kışın günde ~1, yazın haftada 3–4','kosport/piraeusport'],
+['patmos','pire','7 sa 20 dk – 8 sa 20 dk','Blue Star','Tüm yıl; haftada 2–4','patmosport/piraeusport'],
+['leros','pire','8 sa 35 dk – 10 sa 5 dk','Blue Star','Yazın haftada ~3; kışın düzensiz','lerosport/piraeusport'],
+['lipsi','pire','8 sa 45 dk – 9 sa 10 dk','Blue Star','Haftada ~2; Temmuz–Ağustos tarifede yok','lipsiport/piraeusport'],
+['kalimnos','pire','9 sa 45 dk – 11 sa 35 dk','Blue Star','Haftada 2–5; bahar tarifesi henüz yayımlanmadı','kalymnosport/piraeusport'],
+['astipalea','pire','8 sa 25 dk – 11 sa','Blue Star','Tüm yıl; haftada 2–4','astypaleaport/piraeusport'],
+['nisiros','pire','13 sa 15 dk – 14 sa 5 dk','Blue Star','Haftada ~2; yaz tarifesi henüz yayımlanmadı','nissyrosport/piraeusport'],
+['tilos','pire','14 sa 30 dk – 15 sa 20 dk','Blue Star','Haftada ~2; yaz tarifesi henüz yayımlanmadı','tilosport/piraeusport'],
+['simi','pire','14 sa 10 dk – 17 sa 10 dk','Blue Star','Kışın haftada ~3, yazın haftada ~1','symiport/piraeusport'],
+['halki','pire','17 sa 20 dk – 22 sa 10 dk','Blue Star','Haftada ~2; Temmuz–Ağustos tarifede yok','chalkiport/piraeusport'],
+['karpathos','pire','15 sa 20 dk – 20 sa 20 dk','Blue Star','Haftada ~2; Temmuz–Ağustos tarifede yok','diafaniport/piraeusport'],
+['kasos','pire','12 sa 20 dk – 17 sa 10 dk','Blue Star','Kışın haftada ~3; yaz tarifesi henüz yayımlanmadı','kassosport/piraeusport'],
+['meis','pire','22 sa 20 dk – 23 sa 25 dk','Blue Star','Kışın haftada ~2; yaz tarifesi henüz yayımlanmadı','kastelorizoport/piraeusport'],
+['midilli','pire','12 sa – 17 sa','Blue Star, Hellenic Seaways','Tüm yıl; günde ~1','mytiliniport/piraeusport'],
+['sakiz','pire','8 sa – 14 sa 25 dk','Blue Star, Hellenic Seaways','Tüm yıl; günde ~1','chiosport/piraeusport'],
+['sisam','pire','8 sa 45 dk – 11 sa','Blue Star, Hellenic Seaways','Tüm yıl; günde ~1, yazın daha sık','samosisland/piraeusport'],
+['hydra','pire','1 sa 5 dk – 1 sa 45 dk','Hellenic Seaways, Alpha Lines, Magic Sea Ferries','Tüm yıl; yazın günde 7–8, kışın ~3','hydraport/piraeusport'],
+['egina','pire','40 dk – 1 sa 25 dk','Hellenic Seaways, Aegina Ferries, Saronic Ferries','Tüm yıl; günde 7–9','aeginaport/piraeusport'],
+['andros','rafina','1 sa 50 dk – 1 sa 55 dk','Golden Star, Seajets, Fast Ferries','Tüm yıl; yazın günde 7–9, kışın 2–3','gavrioport/rafinaport'],
+['tinos','rafina','3 sa 30 dk – 3 sa 50 dk','Golden Star, Seajets, Fast Ferries','Tüm yıl; yazın günde 10–12, kışın 2–3','rafinaport/tinosport'],
+['mikonos','rafina','4 sa 20 dk – 4 sa 55 dk','Golden Star, Seajets, Fast Ferries','Tüm yıl; yazın günde 10–12, kışın 2–3','tourlosport/rafinaport'],
+['naxos','rafina','3 sa 20 dk – 5 sa 50 dk','Seajets, Golden Star, Fast Ferries','Nisan–Ekim; geçen yaz günde 1–4','naxosport/rafinaport'],
+['ios','rafina','5 sa 5 dk','Golden Star','Haziran–Eylül; geçen yaz günde ~1','iosport/rafinaport'],
+['santorini','rafina','6 sa 5 dk – 6 sa 15 dk','Golden Star','Haziran–Eylül; geçen yaz günde ~1','santoriniport/rafinaport'],
+['kea','lavrio','1 sa','Karystia, Hellenic Seaways','Tüm yıl; haftada 2–15','keaport/lavrioport'],
+['kitnos','lavrio','1 sa 10 dk – 2 sa 55 dk','Magic Sea Ferries, Karystia, Hellenic Seaways','Yazın günde ~1; Ocak–Nisan tarifede yok','kythnosport/lavrioport'],
+['siros','lavrio','5 sa 45 dk','Hellenic Seaways','Haftada 2–3; yeni tarife henüz yayımlanmadı','syrosport/lavrioport'],
+['tinos','lavrio','7 sa 5 dk','Hellenic Seaways','Haftada ~1, adalar üzerinden','tinosport/lavrioport'],
+['andros','lavrio','9 sa 20 dk','Hellenic Seaways','Haftada ~1, adalar üzerinden','gavrioport/lavrioport'],
+['zakintos','kyllini','1 sa – 1 sa 15 dk','Levante Ferries','Tüm yıl; günde 3–7','kylliniport/zakynthosport'],
+['kefalonya','kyllini','1 sa 15 dk – 1 sa 30 dk (Poros)','Levante Ferries','Tüm yıl; günde 3–4','kefalloniaisland/kylliniport'],
 ];
 const MAJOR=new Set(D.map(a=>a[0]));
 D.push(
@@ -395,6 +448,7 @@ function applyLang(N,C){if(!N)return;
   a[1]=nm;const t=C&&C[a[0]];if(t){a[7]=t.sum;a[8]=t.yap;a[9]=t.ye;a[10]=t.lez;a[11]=t.plaj;a[12]=t.zaman;a[13]=t.ul}}
  for(const k in GR)GR[k]=N.groupShort[k]||GR[k];
  for(const r of R){r[2]=dur(r[2]);r[3]=N.ops[r[3]]||r[3];r[4]=N.text[r[4]]||r[4]}
+ for(const r of PR){r[2]=dur(r[2]);r[3]=N.ops[r[3]]||r[3];r[4]=N.text[r[4]]||r[4]}
  for(const t of TRR){t[2]=dur(t[2]);t[3]=N.ops[t[3]]||t[3];t[4]=N.text[t[4]]||t[4]}
  for(const e of HE)e[3]=N.text[e[3]]||e[3];
  for(const k in TP)TP[k][0]=N.ports[k]||TP[k][0];

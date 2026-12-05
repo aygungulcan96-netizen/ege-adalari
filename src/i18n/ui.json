@@ -109,7 +109,10 @@
   "backToPlanner": "Rota planlayıcı",
   "goFrom": "Buradan git",
   "goTo": "Buraya git",
-  "showOnMap": "Haritada göster"
+  "showOnMap": "Haritada göster",
+  "greecePorts": "Yunanistan limanları",
+  "mainlandFerries": "Atina ve anakaradan feribot",
+  "fromHubMsg": "{p} limanından {k} adaya doğrudan feribot var; haritada sarıyla görünüyor. Şimdi varış adasını seçin."
  },
  "en": {
   "htmlLang": "en",
@@ -221,7 +224,10 @@
   "backToPlanner": "Route planner",
   "goFrom": "Start here",
   "goTo": "Go here",
-  "showOnMap": "Show on map"
+  "showOnMap": "Show on map",
+  "greecePorts": "Greek mainland ports",
+  "mainlandFerries": "Ferries from Athens and the mainland",
+  "fromHubMsg": "From {p} there are direct ferries to {k} islands, shown in yellow on the map. Now choose where you are going."
  },
  "el": {
   "htmlLang": "el",
@@ -333,6 +339,9 @@
   "backToPlanner": "Σχεδιασμός διαδρομής",
   "goFrom": "Αφετηρία",
   "goTo": "Προορισμός",
-  "showOnMap": "Στον χάρτη"
+  "showOnMap": "Στον χάρτη",
+  "greecePorts": "Λιμάνια ηπειρωτικής Ελλάδας",
+  "mainlandFerries": "Πλοία από Αθήνα και ηπειρωτική χώρα",
+  "fromHubMsg": "Από {p} υπάρχουν απευθείας πλοία για {k} νησιά, με κίτρινο στον χάρτη. Τώρα επιλέξτε προορισμό."
  }
 }
