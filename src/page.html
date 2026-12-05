@@ -80,6 +80,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .isl:not(.major) text{display:none}
 .zoomed .isl text,.isl:hover text,.isl:focus text,.isl.on text{display:block}
 .zoomed .isl.dim text{display:none}
+.isl.lk{opacity:1}.isl.lk text,.zoomed .isl.dim.lk text{display:block}
 .land,.rt path{vector-effect:non-scaling-stroke}
 #map .city{font-size:calc(13px / var(--k,1))}#map .hub{font-size:calc(12px / var(--k,1));paint-order:stroke;stroke:#fff;stroke-width:calc(3px / var(--k,1));stroke-linejoin:round}#map .hb rect{stroke:#fff;stroke-width:calc(1.5px / var(--k,1))}#map .hb[data-id=pire] .hub{font-size:calc(13px / var(--k,1));font-weight:800}
 #map{transition:none}
@@ -124,7 +125,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .go button.pri{background:var(--sea);color:#fff}
 .explore{background:light-dark(#f6f9fd,#0d2140)}
 .exin{max-width:1320px;margin:auto}
-.exin>h2{font-size:clamp(30px,4vw,42px);margin-bottom:6px}
+.exin>h2{font-size:clamp(30px,4vw,42px);margin-bottom:14px}#chips2{margin-bottom:0}
 #list .grp{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:22px}
 #list .grp h3{grid-column:1/-1;font-size:24px;display:flex;gap:8px;align-items:baseline;margin:0}
 #list .grp h3 small{font:600 13px Manrope,sans-serif;color:var(--soft)}
@@ -172,6 +173,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="band explore" id="adalar">
   <div class="exin">
     <h2>{{exploreH2}}</h2>
+    <div class="chips" id="chips2" role="group" aria-label="{{chipsLabel}}"></div>
     <div id="list" aria-label="{{listLabel}}"></div>
     <p class="note">{{note}}</p>
   </div>
@@ -229,12 +231,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .leg a{color:#8fc0ff}}
 .rt path{fill:none;stroke:#ffe05c;stroke-width:3.5;stroke-linecap:round}
 .rt path.land{stroke:#ffffffcc;stroke-dasharray:2 8}
-.rt path.trl{stroke:#ff3b30;stroke-dasharray:7 5}
-.tp,.hb{cursor:pointer}.hb:focus:not(:focus-visible){outline:none}.hb:hover rect{fill:var(--pink)}.tp path{fill:#e30a17;stroke:#fff;stroke-width:calc(1.5px / var(--k,1))}
-#map .tp text{font:700 calc(12px / var(--k,1)) Manrope,sans-serif;fill:#b0000c;paint-order:stroke;stroke:#f3ead9;stroke-width:calc(3px / var(--k,1))}
-.leg.trk i{background:#e30a17}
-.trsec li{border-left-color:#e30a17}
-.key{color:#ff8a80;font-weight:700}
+.rt path.trl{stroke:#5ee08f;stroke-dasharray:7 5}
+.tp,.hb{cursor:pointer}.hb:focus:not(:focus-visible){outline:none}.hb:hover rect{fill:var(--pink)}.tp path{fill:#17a34a;stroke:#fff;stroke-width:calc(1.5px / var(--k,1))}
+#map .tp text{font:700 calc(12px / var(--k,1)) Manrope,sans-serif;fill:#12693a;paint-order:stroke;stroke:#f3ead9;stroke-width:calc(3px / var(--k,1))}
+.leg.trk i{background:#17a34a}
+.trsec li{border-left-color:#17a34a}
+.key{color:#5ee08f;font-weight:700}
 .rt circle{fill:#ffe05c}
 .hub{font:600 12px Manrope,sans-serif;fill:#0b3c75}
 .ferr li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
@@ -294,6 +296,7 @@ function edgeInfo(a,b){const r=R.find(r=>(r[0]===a&&r[1]===b)||(r[0]===b&&r[1]==
  const x=XR.find(r=>(r[0]===a&&r[1]===b)||(r[0]===b&&r[1]===a));if(x)return{a,b,kind:'feribot',note:T.directNote,s:x[2]};
  const e=HE.find(e=>(e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a));return{a,b,kind:e[2],note:e[3],s:e[4]}}
 function drawLines(ls){const g=document.getElementById('rt');if(!g)return;
+ const ks=new Set(ls.flatMap(([a,b])=>[a+'',b+'']));for(const e of document.querySelectorAll('#map .isl'))e.classList.toggle('lk',ks.has(P(e.dataset.id)+''));
  g.innerHTML=ls.map(([[x1,y1],[x2,y2],k])=>{const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,c=.18;return `<path class="${k==='l'?'land':k==='t'?'trl':''}" d="M${x1} ${y1}Q${mx-dy*c} ${my+dx*c} ${x2} ${y2}"/>`}).join('')}
 
 
@@ -309,10 +312,11 @@ map.innerHTML=`<defs><pattern id="wv" width="40" height="20" patternUnits="userS
  isl.map(i=>{const [x,y]=G.pts[i.id];const d=i.lab,o=16;const [tx,ty,ta]=d==='r'?[x+o,y+6,'start']:d==='l'?[x-o,y+6,'end']:d==='t'?[x,y-o+2,'middle']:[x,y+o+14,'middle'];return `<g class="isl${MAJOR.has(i.id)?' major':''}" data-id="${i.id}" tabindex="0" role="button" aria-label="${esc(i.ad)}"><circle class="ring" cx="${x}" cy="${y}" r="20"/><circle class="dot" cx="${x}" cy="${y}" r="9"/><text x="${tx}" y="${ty}" text-anchor="${ta}" data-x="${x}" data-y="${y}" data-d="${d}">${esc(i.ad)}</text></g>`}).join('');
 
 // Liste ve filtre
-const list=document.getElementById('list'),chips=document.getElementById('chips');
+const list=document.getElementById('list'),chips=document.getElementById('chips'),chips2=document.getElementById('chips2');
 let grp='';
 list.innerHTML=Object.entries(GR).map(([k,v])=>{const g=isl.filter(i=>i.g===k);return `<div class="grp" data-g="${k}"><h3>${esc(GRF[k])} <small>${g.length}</small></h3>${g.map(i=>`<article class="card">${postcard(i,true)}<a class="cl" href="${LP.prefix}/${i.id}/"><b>${esc(i.ad)}</b><small>${esc(i.gr)}</small><p>${esc(i.sum)}</p></a><button class="row" data-id="${i.id}" type="button">${esc(T.showOnMap)}</button></article>`).join('')}</div>`}).join('');
 chips.innerHTML=`<button class="chip" data-g="" aria-pressed="true">${esc(T.all)} (${isl.length})</button>`+Object.entries(GR).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="false">${v} (${isl.filter(i=>i.g===k).length})</button>`).join('');
+chips2.innerHTML=chips.innerHTML;
 const POP=[['cesme','sakiz'],['bodrum','kos'],['ayvalik','midilli'],['kas','meis'],['mikonos','santorini']];
 document.getElementById('pop').insertAdjacentHTML('beforeend',POP.map(([a,b])=>`<button type="button" data-a="${a}" data-b="${b}">${esc(nm(a))} → ${esc(nm(b))}</button>`).join(''));
 document.getElementById('pop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(cur)close(true);fromS.value=b.dataset.a;toS.value=b.dataset.b;plan();document.querySelector('.main').scrollIntoView({behavior:'smooth'})});
@@ -343,10 +347,11 @@ function zoom(g){let vb=[0,0,1000,860];
   let w=Math.max(x1-x0+140,240),h=Math.max(y1-y0+110,240*.86);if(w/h<1000/860)w=h*1000/860;
   vb=[(x0+x1)/2-w/2,(y0+y1)/2-w*.43,w];}
  setVB(vb,g);}
-function filt(g){grp=g;for(const c of chips.children)c.setAttribute('aria-pressed',c.dataset.g===g);
+function filt(g){grp=g;for(const c of [...chips.children,...chips2.children])c.setAttribute('aria-pressed',c.dataset.g===g);
  for(const e of map.querySelectorAll('.isl'))e.classList.toggle('dim',!!g&&byId[e.dataset.id].g!==g);
  for(const e of list.querySelectorAll('.grp'))e.hidden=!!g&&e.dataset.g!==g;zoom(g);}
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)filt(b.dataset.g)});
+chips2.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const g=b.dataset.g;for(const c of chips2.children)c.setAttribute('aria-pressed',c.dataset.g===g);for(const e of list.querySelectorAll('.grp'))e.hidden=!!g&&e.dataset.g!==g});
 const zr=document.getElementById('zr');
 document.getElementById('zin').onclick=()=>zoomAt(1.5);
 document.getElementById('zout').onclick=()=>zoomAt(1/1.5);
@@ -422,6 +427,7 @@ function plan(){const a=fromS.value,b=toS.value;
   res.innerHTML=a?`<p>${esc(T.fromIslandMsg.replace('{n}',byId[a].ad).replace('{k}',direct(a).length+extra(a).length))}</p>`:'';lastPlan=a?[...direct(a),...extra(a)].map(([o])=>[P(a),P(o),'f']):[];drawLines(lastPlan);return}
  if(a===b){res.innerHTML=`<p>${esc(T.sameIsland)}</p>`;lastPlan=[];drawLines([]);return}
  const path=route(a,b);if(!path){res.innerHTML=`<p>${esc(T.noRoute)}</p>`;return}
+ if(grp&&path.some(n=>!byId[n]||byId[n].g!==grp))filt('');
  const legs=path.slice(1).map((n,k)=>edgeInfo(path[k],n));
  const ferries=legs.filter(l=>l.kind!=='kara').length;
  const head=legs.length===1&&(legs[0].r||legs[0].t)?T.directFerry:T.legsN.replace('{n}',legs.length)+(ferries<legs.length?T.inclRoad:'');
