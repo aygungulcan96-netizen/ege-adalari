@@ -1,0 +1,1095 @@
+{
+ "trips": [
+  {
+   "id": "sakiz-hafta-sonu",
+   "days": 3,
+   "stops": [
+    "cesme",
+    "sakiz",
+    "cesme"
+   ],
+   "hero": "sakiz",
+   "tr": true
+  },
+  {
+   "id": "bodrumdan-onikiada",
+   "days": 6,
+   "stops": [
+    "bodrum",
+    "kos",
+    "patmos",
+    "leros",
+    "kos",
+    "bodrum"
+   ],
+   "hero": "patmos",
+   "tr": true,
+   "multi": true
+  },
+  {
+   "id": "kas-meis-rodos",
+   "days": 5,
+   "stops": [
+    "kas",
+    "meis",
+    "rodos",
+    "simi",
+    "rodos",
+    "marmaris"
+   ],
+   "hero": "meis",
+   "tr": true,
+   "multi": true
+  },
+  {
+   "id": "ilk-kez-kiklad",
+   "days": 8,
+   "stops": [
+    "pire",
+    "mikonos",
+    "paros",
+    "naxos",
+    "santorini",
+    "pire"
+   ],
+   "hero": "santorini"
+  },
+  {
+   "id": "sakin-kiklad",
+   "days": 7,
+   "stops": [
+    "pire",
+    "sifnos",
+    "milos",
+    "folegandros",
+    "pire"
+   ],
+   "hero": "folegandros"
+  },
+  {
+   "id": "amorgos-kucuk-kikladlar",
+   "days": 7,
+   "stops": [
+    "pire",
+    "amorgos",
+    "naxos",
+    "kufonisia",
+    "pire"
+   ],
+   "hero": "kufonisia"
+  }
+ ],
+ "lang": {
+  "tr": {
+   "title": "Yunan adaları gezi önerileri: hazır rotalar, kime hangi ada, mevsimler",
+   "desc": "Türkiye'den ve Atina'dan hazır ada atlama rotaları, çiftlere, ailelere ve sessizlik arayanlara göre adalar, mevsime göre öneriler ve pratik ipuçları.",
+   "h1": "Öneriler",
+   "intro": "Nereye gideceğinize karar vermek için: gün gün hazır rotalar, kime hangi adanın uyduğu, mevsime göre seçimler ve yola çıkmadan bilmeniz gerekenler.",
+   "tripsH": "Hazır gezi rotaları",
+   "whoH": "Kime hangi ada",
+   "seasonH": "Mevsime göre",
+   "tipsH": "Pratik ipuçları",
+   "daysFmt": "{n} gün",
+   "planH": "Gün gün plan",
+   "legsH": "Rotadaki feribotlar",
+   "stopsH": "Rotadaki adalar",
+   "otherTrips": "Diğer rotalar",
+   "allIdeas": "Bütün öneriler →",
+   "homeH": "Gezi önerileri",
+   "homeIntro": "Gün gün hazır rotalar; hepsi haritada ve feribot bilgileriyle.",
+   "tripTitle": "{t}: {n} günlük ada rotası",
+   "startFrom": "Başlangıç",
+   "total": "Süre",
+   "kick": "{n} günlük rota",
+   "multiVisa": "Bu rotada birden fazla adaya geçiyorsunuz. Haberlere göre kapıda vize yalnızca giriş yapılan adayı kapsıyor; bu yüzden Schengen vizesi gerekebilir. Yola çıkmadan güncel koşulları kontrol edin.",
+   "singleVisa": "Bu ada kapıda vize programı kapsamında; koşullar değişebildiği için yola çıkmadan kontrol edin.",
+   "noLeg": "doğrudan hat; süre için tarifeye bakın",
+   "trips": {
+    "sakiz-hafta-sonu": {
+     "t": "Çeşme'den hafta sonu: Sakız",
+     "s": "Çeşme'den kısa bir geçiş ve iki gece Sakız: sakız köyleri, Mesta'nın dar sokakları ve Kampos'un konakları.",
+     "plan": [
+      [
+       "1. gün",
+       "Çeşme'den sabah feribotu. Öğleden sonra Sakız kasabası: kale, liman boyu ve akşam yemeği."
+      ],
+      [
+       "2. gün",
+       "Arabayla güneye: Pyrgi'nin desenli evleri, Mesta ve Olympi; Mavra Volia'nın kara çakıllı koyunda yüzme."
+      ],
+      [
+       "3. gün",
+       "Kampos'taki narenciye bahçeli konaklar ve sakız müzesi; akşam feribotuyla Çeşme'ye dönüş."
+      ]
+     ]
+    },
+    "bodrumdan-onikiada": {
+     "t": "Bodrum'dan Onikiada: İstanköy, Patmos, Leros",
+     "s": "Bodrum'dan kısa bir geçişle İstanköy'e, oradan Patmos'un manastırlarına ve Leros'un sakin koylarına uzanan bir haftalık ada atlama.",
+     "plan": [
+      [
+       "1–2. gün",
+       "İstanköy: Hipokrat çınarı, Asklepieion ve bisikletle Tigaki. İkinci gün tekneyle Kalimnos'a günübirlik."
+      ],
+      [
+       "3–4. gün",
+       "Patmos: Vahiy Mağarası ve Aziz Yuhanna Manastırı, Hora'da gün batımı, Psili Ammos plajı."
+      ],
+      [
+       "5. gün",
+       "Leros: Pandeli Kalesi, Agia Marina limanı ve Lakki'nin art deco binaları."
+      ],
+      [
+       "6. gün",
+       "Leros'tan İstanköy'e, oradan Bodrum'a dönüş."
+      ]
+     ]
+    },
+    "kas-meis-rodos": {
+     "t": "Kaş'tan Meis, Rodos ve Simi",
+     "s": "Kaş'tan yarım saatte Meis'e, oradan Rodos'un Şövalyeler şehrine ve Simi'nin renkli limanına; dönüş Marmaris'e.",
+     "plan": [
+      [
+       "1. gün",
+       "Kaş'tan Meis'e. Renkli liman, Kırmızı Kale ve tekneyle Mavi Mağara."
+      ],
+      [
+       "2–3. gün",
+       "Meis'ten Rodos'a. Surlarla çevrili eski şehir ve Şövalyeler Sokağı; ertesi gün Lindos."
+      ],
+      [
+       "4. gün",
+       "Rodos'tan Simi'ye günübirlik: neoklasik konaklar ve Panormitis Manastırı."
+      ],
+      [
+       "5. gün",
+       "Rodos'tan Marmaris'e feribot."
+      ]
+     ]
+    },
+    "ilk-kez-kiklad": {
+     "t": "İlk kez Kiklad: Mikonos, Paros, Naksos, Santorini",
+     "s": "Kiklad'ın dört ünlü adası tek rotada: Mikonos'un yel değirmenleri, Paros'un limanları, Naksos'un köyleri ve Santorini'nin kalderası.",
+     "plan": [
+      [
+       "1–2. gün",
+       "Pire'den Mikonos'a. Küçük Venedik ve yel değirmenleri; ikinci gün Delos'a tekne turu."
+      ],
+      [
+       "3–4. gün",
+       "Paros: Naoussa limanı, Lefkes köyü ve Antiparos'a kısa geçiş."
+      ],
+      [
+       "5–6. gün",
+       "Naksos: Portara, dağ köyleri Halki ve Apiranthos, Agios Prokopios plajı."
+      ],
+      [
+       "7–8. gün",
+       "Santorini: Fira'dan Oia'ya kaldera yürüyüşü, Akrotiri ve gün batımı; Pire'ye feribot ya da Atina'ya uçak."
+      ]
+     ]
+    },
+    "sakin-kiklad": {
+     "t": "Sakin Kiklad: Sifnos, Milos, Folegandros",
+     "s": "Kalabalıktan uzak üç ada: Sifnos'un mutfağı, Milos'un ay yüzeyini andıran kıyıları ve Folegandros'un uçurum kenarındaki Hora'sı.",
+     "plan": [
+      [
+       "1–2. gün",
+       "Sifnos: Apollonia ve Kastro, çömlek atölyeleri, fırında nohut (revithada)."
+      ],
+      [
+       "3–5. gün",
+       "Milos: Sarakiniko, Klima'nın renkli kayıkhaneleri, tekneyle Kleftiko; Plaka'da gün batımı."
+      ],
+      [
+       "6–7. gün",
+       "Folegandros: Hora'nın meydanları, Panagia kilisesine yürüyüş, Katergo koyu; Pire'ye dönüş."
+      ]
+     ]
+    },
+    "amorgos-kucuk-kikladlar": {
+     "t": "Amorgos, Naksos ve Küçük Kikladlar",
+     "s": "Le Grand Bleu'nün Amorgos'u, büyük ve yeşil Naksos ve turkuaz koylarıyla Kufonisia: yürüyüş ve deniz için bir hafta.",
+     "plan": [
+      [
+       "1–2. gün",
+       "Amorgos: Hozoviotissa Manastırı, Hora ve Langada–Tholaria patikası."
+      ],
+      [
+       "3–4. gün",
+       "Naksos: Hora'nın kale mahallesi, Apiranthos ve Plaka plajı."
+      ],
+      [
+       "5–7. gün",
+       "Kufonisia: bisikletle Pori ve Italida koyları, karşıdaki Kato Kufonisi; Pire'ye dönüş."
+      ]
+     ]
+    }
+   },
+   "who": [
+    {
+     "t": "Çiftler",
+     "d": "Gün batımı, sakin akşamlar ve küçük oteller.",
+     "i": [
+      "santorini",
+      "folegandros",
+      "milos",
+      "paksos",
+      "simi"
+     ]
+    },
+    {
+     "t": "Aileler",
+     "d": "Sığ kumsallar, kolay ulaşım ve çocuk dostu tavernalar.",
+     "i": [
+      "naxos",
+      "paros",
+      "kos",
+      "rodos",
+      "girit"
+     ]
+    },
+    {
+     "t": "Sessizlik arayanlar",
+     "d": "Az nüfus, boş koylar ve gece sessizliği.",
+     "i": [
+      "donusa",
+      "sinusa",
+      "tilos",
+      "alonisos",
+      "kitira",
+      "agathonisi"
+     ]
+    },
+    {
+     "t": "Plaj sevenler",
+     "d": "Turkuaz su ve ünlü koylar.",
+     "i": [
+      "milos",
+      "kufonisia",
+      "zakintos",
+      "lefkada",
+      "paksos"
+     ]
+    },
+    {
+     "t": "Yürüyüşçüler",
+     "d": "İşaretli patikalar ve köyden köye yürüyüş.",
+     "i": [
+      "amorgos",
+      "andros",
+      "tilos",
+      "semadirek",
+      "ikarya",
+      "sifnos"
+     ]
+    },
+    {
+     "t": "Yemek meraklıları",
+     "d": "Yerel peynirler, fırın yemekleri ve köy tavernaları.",
+     "i": [
+      "naxos",
+      "sifnos",
+      "tinos",
+      "sakiz",
+      "girit"
+     ]
+    },
+    {
+     "t": "Tarih ve kültür",
+     "d": "Antik kentler, kaleler ve manastırlar.",
+     "i": [
+      "rodos",
+      "patmos",
+      "girit",
+      "mikonos",
+      "semadirek"
+     ]
+    },
+    {
+     "t": "Türkiye'den kısa kaçamak",
+     "d": "Kıyıdan kısa bir geçiş; kapıda vize kapsamındaki adalar.",
+     "i": [
+      "sakiz",
+      "midilli",
+      "kos",
+      "simi",
+      "meis",
+      "sisam"
+     ]
+    },
+    {
+     "t": "Bütçesi sınırlı olanlar",
+     "d": "Daha uygun konaklama ve yıl boyu süren yerel hayat.",
+     "i": [
+      "naxos",
+      "siros",
+      "midilli",
+      "kitnos",
+      "egina"
+     ]
+    }
+   ],
+   "seasons": [
+    {
+     "t": "İlkbahar",
+     "m": "Nisan–Mayıs",
+     "d": "Çiçekli yürüyüşler, Paskalya kutlamaları ve kalabalıksız köyler. Deniz henüz serin.",
+     "i": [
+      "girit",
+      "rodos",
+      "naxos",
+      "tinos",
+      "sakiz"
+     ]
+    },
+    {
+     "t": "Yaz",
+     "m": "Haziran–Ağustos",
+     "d": "Deniz sıcak, feribotlar en sık. Temmuz–Ağustos'ta meltem Kiklad'da güçlü esebilir; Ağustos ortası en kalabalık dönem.",
+     "i": [
+      "kufonisia",
+      "milos",
+      "paros",
+      "lefkada",
+      "korfu",
+      "ikarya"
+     ]
+    },
+    {
+     "t": "Sonbahar",
+     "m": "Eylül–Ekim",
+     "d": "Deniz hâlâ ılık, kalabalık ve fiyatlar azalır; çoğu ada için en iyi dönem.",
+     "i": [
+      "santorini",
+      "mikonos",
+      "rodos",
+      "kos",
+      "girit",
+      "simi"
+     ]
+    },
+    {
+     "t": "Kış",
+     "m": "Kasım–Mart",
+     "d": "Yerel hayatın sürdüğü büyük adalar. Feribotlar seyrekleşir, küçük adalarda çoğu yer kapanır.",
+     "i": [
+      "siros",
+      "girit",
+      "rodos",
+      "midilli",
+      "sakiz"
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "q": "Kapıda vize",
+     "a": "Türk vatandaşları Rodos, İstanköy, Sakız, Midilli, Sisam, Meis, Leros, Limni, Simi, Kalimnos, Patmos ve Semadirek'e Schengen vizesi olmadan, en fazla 7 günlük kapıda vizeyle girebiliyor. Program 31 Mart 2026'da bir yıl uzatıldı; 2026 ücreti 85 euro. Vize Yunanistan anakarasında ve diğer Schengen ülkelerinde geçerli değil. Koşullar değişebildiği için yola çıkmadan güncel durumu kontrol edin."
+    },
+    {
+     "q": "Feribot bileti",
+     "a": "Temmuz–Ağustos'ta ve araçla geçişlerde biletinizi önceden alın. Yaz tarifeleri genellikle ilkbaharda açıklanır. Hızlı tekneler rüzgârda iptal olabilir; dönüş gününe pay bırakın."
+    },
+    {
+     "q": "Meltem rüzgârı",
+     "a": "Temmuz–Ağustos'ta Kiklad'da kuzeyden esen meltem kuvvetlenebilir; küçük ve hızlı tekneler iptal edilebilir, büyük feribotlar çoğunlukla çalışır. Deniz tutmasına yatkınsanız büyük feribotu seçin."
+    },
+    {
+     "q": "Ada atlama",
+     "a": "Rotayı bağlantısı çok olan adalar üzerinden kurun: Kiklad'da Paros ve Naksos, Onikiada'da Rodos ve İstanköy. Her adada en az iki gece kalın; aynı gün birden fazla ada değiştirmek yorucu olur."
+    },
+    {
+     "q": "Araç, scooter ve ATV",
+     "a": "Küçük adalarda scooter ve ATV yaygın; kask zorunlu. AB dışından gelen sürücülerden kiralama şirketleri uluslararası sürücü belgesi isteyebilir; önceden sorun."
+    },
+    {
+     "q": "Para ve kart",
+     "a": "Para birimi euro. Büyük adalarda kart yaygın; küçük adalarda ve köy tavernalarında nakit bulundurun, ATM az olabilir."
+    },
+    {
+     "q": "Telefon ve internet",
+     "a": "Türk hatları Yunanistan'da AB'nin ücretsiz dolaşım kapsamında değildir. Operatörünüzün yurt dışı paketini, eSIM'i ya da yerel bir hattı tercih edin."
+    },
+    {
+     "q": "Pasaport",
+     "a": "Schengen kuralına göre pasaportunuzun dönüş tarihinden sonra en az üç ay geçerli olması gerekir."
+    }
+   ]
+  },
+  "en": {
+   "title": "Greek islands trip ideas: ready-made routes, islands for every traveller, seasons",
+   "desc": "Ready-made island-hopping routes from Turkey and Athens, islands for couples, families and those seeking quiet, seasonal picks and practical tips.",
+   "h1": "Ideas",
+   "intro": "To help you decide where to go: day-by-day routes, which island suits whom, seasonal picks and what to know before you set off.",
+   "tripsH": "Ready-made routes",
+   "whoH": "Which island for whom",
+   "seasonH": "By season",
+   "tipsH": "Practical tips",
+   "daysFmt": "{n} days",
+   "planH": "Day by day",
+   "legsH": "Ferries on this route",
+   "stopsH": "Islands on this route",
+   "otherTrips": "More routes",
+   "allIdeas": "All ideas →",
+   "homeH": "Trip ideas",
+   "homeIntro": "Day-by-day routes, each with a map and ferry details.",
+   "tripTitle": "{t}: a {n}-day island route",
+   "startFrom": "Starts from",
+   "total": "Length",
+   "kick": "{n}-day route",
+   "multiVisa": "This route crosses between several islands. According to news reports the express visa for Turkish citizens covers only the island of entry, so a Schengen visa may be needed. Check the current rules before you go.",
+   "singleVisa": "This island is part of the express visa scheme for Turkish citizens; rules can change, so check before you go.",
+   "noLeg": "direct route; see the timetable for times",
+   "trips": {
+    "sakiz-hafta-sonu": {
+     "t": "A weekend on Chios from Çeşme",
+     "s": "A short crossing from Çeşme and two nights on Chios: the mastic villages, the narrow lanes of Mesta and the mansions of Kampos.",
+     "plan": [
+      [
+       "Day 1",
+       "Morning ferry from Çeşme. Afternoon in Chios town: the castle, the waterfront and dinner."
+      ],
+      [
+       "Day 2",
+       "Drive south: the patterned houses of Pyrgi, Mesta and Olympi; swim at the black-pebble cove of Mavra Volia."
+      ],
+      [
+       "Day 3",
+       "The citrus-garden mansions of Kampos and the mastic museum; evening ferry back to Çeşme."
+      ]
+     ]
+    },
+    "bodrumdan-onikiada": {
+     "t": "The Dodecanese from Bodrum: Kos, Patmos, Leros",
+     "s": "A week of island hopping from Bodrum: a short hop to Kos, then the monasteries of Patmos and the quiet coves of Leros.",
+     "plan": [
+      [
+       "Days 1–2",
+       "Kos: the Plane Tree of Hippocrates, the Asklepieion and a bike ride to Tigaki. On day two, a boat trip to Kalymnos."
+      ],
+      [
+       "Days 3–4",
+       "Patmos: the Cave of the Apocalypse and the Monastery of St John, sunset in Chora, Psili Ammos beach."
+      ],
+      [
+       "Day 5",
+       "Leros: Pandeli castle, Agia Marina harbour and the art deco buildings of Lakki."
+      ],
+      [
+       "Day 6",
+       "Leros to Kos, then back to Bodrum."
+      ]
+     ]
+    },
+    "kas-meis-rodos": {
+     "t": "Kastellorizo, Rhodes and Symi from Kaş",
+     "s": "Half an hour from Kaş to Kastellorizo, then on to the Knights' city of Rhodes and the colourful harbour of Symi; back to Marmaris.",
+     "plan": [
+      [
+       "Day 1",
+       "Kaş to Kastellorizo. The colourful harbour, the Red Castle and a boat trip to the Blue Cave."
+      ],
+      [
+       "Days 2–3",
+       "Kastellorizo to Rhodes. The walled old town and the Street of the Knights; Lindos the next day."
+      ],
+      [
+       "Day 4",
+       "Day trip from Rhodes to Symi: neoclassical mansions and Panormitis Monastery."
+      ],
+      [
+       "Day 5",
+       "Ferry from Rhodes to Marmaris."
+      ]
+     ]
+    },
+    "ilk-kez-kiklad": {
+     "t": "First time in the Cyclades: Mykonos, Paros, Naxos, Santorini",
+     "s": "The four best-known Cyclades in one route: the windmills of Mykonos, the harbours of Paros, the villages of Naxos and the caldera of Santorini.",
+     "plan": [
+      [
+       "Days 1–2",
+       "Piraeus to Mykonos. Little Venice and the windmills; on day two, a boat trip to Delos."
+      ],
+      [
+       "Days 3–4",
+       "Paros: Naoussa harbour, Lefkes village and a short hop to Antiparos."
+      ],
+      [
+       "Days 5–6",
+       "Naxos: the Portara, the mountain villages of Halki and Apiranthos, Agios Prokopios beach."
+      ],
+      [
+       "Days 7–8",
+       "Santorini: the caldera walk from Fira to Oia, Akrotiri and the sunset; ferry to Piraeus or fly to Athens."
+      ]
+     ]
+    },
+    "sakin-kiklad": {
+     "t": "The quiet Cyclades: Sifnos, Milos, Folegandros",
+     "s": "Three islands away from the crowds: the cooking of Sifnos, the moonscape coast of Milos and the clifftop Chora of Folegandros.",
+     "plan": [
+      [
+       "Days 1–2",
+       "Sifnos: Apollonia and Kastro, pottery workshops, baked chickpeas (revithada)."
+      ],
+      [
+       "Days 3–5",
+       "Milos: Sarakiniko, the colourful boathouses of Klima, a boat trip to Kleftiko; sunset in Plaka."
+      ],
+      [
+       "Days 6–7",
+       "Folegandros: the squares of Chora, the walk up to Panagia church, Katergo bay; back to Piraeus."
+      ]
+     ]
+    },
+    "amorgos-kucuk-kikladlar": {
+     "t": "Amorgos, Naxos and the Small Cyclades",
+     "s": "The Amorgos of The Big Blue, big green Naxos and Koufonisia's turquoise coves: a week of walking and swimming.",
+     "plan": [
+      [
+       "Days 1–2",
+       "Amorgos: Hozoviotissa Monastery, Chora and the Langada–Tholaria path."
+      ],
+      [
+       "Days 3–4",
+       "Naxos: the castle quarter of Chora, Apiranthos and Plaka beach."
+      ],
+      [
+       "Days 5–7",
+       "Koufonisia: cycle to the coves of Pori and Italida, cross to Kato Koufonisi; back to Piraeus."
+      ]
+     ]
+    }
+   },
+   "who": [
+    {
+     "t": "Couples",
+     "d": "Sunsets, quiet evenings and small hotels.",
+     "i": [
+      "santorini",
+      "folegandros",
+      "milos",
+      "paksos",
+      "simi"
+     ]
+    },
+    {
+     "t": "Families",
+     "d": "Shallow beaches, easy connections and child-friendly tavernas.",
+     "i": [
+      "naxos",
+      "paros",
+      "kos",
+      "rodos",
+      "girit"
+     ]
+    },
+    {
+     "t": "Peace and quiet",
+     "d": "Few people, empty coves and silent nights.",
+     "i": [
+      "donusa",
+      "sinusa",
+      "tilos",
+      "alonisos",
+      "kitira",
+      "agathonisi"
+     ]
+    },
+    {
+     "t": "Beach lovers",
+     "d": "Turquoise water and famous coves.",
+     "i": [
+      "milos",
+      "kufonisia",
+      "zakintos",
+      "lefkada",
+      "paksos"
+     ]
+    },
+    {
+     "t": "Walkers",
+     "d": "Waymarked paths and village-to-village walks.",
+     "i": [
+      "amorgos",
+      "andros",
+      "tilos",
+      "semadirek",
+      "ikarya",
+      "sifnos"
+     ]
+    },
+    {
+     "t": "Food lovers",
+     "d": "Local cheeses, oven dishes and village tavernas.",
+     "i": [
+      "naxos",
+      "sifnos",
+      "tinos",
+      "sakiz",
+      "girit"
+     ]
+    },
+    {
+     "t": "History and culture",
+     "d": "Ancient cities, castles and monasteries.",
+     "i": [
+      "rodos",
+      "patmos",
+      "girit",
+      "mikonos",
+      "semadirek"
+     ]
+    },
+    {
+     "t": "Short trips from Turkey",
+     "d": "A short crossing from the Turkish coast; islands in the express visa scheme.",
+     "i": [
+      "sakiz",
+      "midilli",
+      "kos",
+      "simi",
+      "meis",
+      "sisam"
+     ]
+    },
+    {
+     "t": "Travellers on a budget",
+     "d": "Better-value stays and local life all year.",
+     "i": [
+      "naxos",
+      "siros",
+      "midilli",
+      "kitnos",
+      "egina"
+     ]
+    }
+   ],
+   "seasons": [
+    {
+     "t": "Spring",
+     "m": "April–May",
+     "d": "Walks among wild flowers, Easter celebrations and quiet villages. The sea is still cool.",
+     "i": [
+      "girit",
+      "rodos",
+      "naxos",
+      "tinos",
+      "sakiz"
+     ]
+    },
+    {
+     "t": "Summer",
+     "m": "June–August",
+     "d": "Warm sea and the most frequent ferries. In July–August the meltemi wind can blow hard in the Cyclades; mid-August is the busiest time.",
+     "i": [
+      "kufonisia",
+      "milos",
+      "paros",
+      "lefkada",
+      "korfu",
+      "ikarya"
+     ]
+    },
+    {
+     "t": "Autumn",
+     "m": "September–October",
+     "d": "The sea is still warm while crowds and prices fall; the best time for most islands.",
+     "i": [
+      "santorini",
+      "mikonos",
+      "rodos",
+      "kos",
+      "girit",
+      "simi"
+     ]
+    },
+    {
+     "t": "Winter",
+     "m": "November–March",
+     "d": "The bigger islands where local life carries on. Ferries thin out and most places close on the small islands.",
+     "i": [
+      "siros",
+      "girit",
+      "rodos",
+      "midilli",
+      "sakiz"
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "q": "Express visa for Turkish citizens",
+     "a": "Turkish citizens can enter Rhodes, Kos, Chios, Lesbos, Samos, Kastellorizo, Leros, Lemnos, Symi, Kalymnos, Patmos and Samothrace without a Schengen visa on an express visa of up to 7 days. The scheme was extended for a year on 31 March 2026; the 2026 fee is 85 euros. It is not valid on the Greek mainland or in other Schengen countries. Rules can change, so check before you travel."
+    },
+    {
+     "q": "Ferry tickets",
+     "a": "Book ahead in July–August and if you are taking a car. Summer timetables are usually published in spring. Fast boats can be cancelled in strong wind, so leave some slack before your flight home."
+    },
+    {
+     "q": "The meltemi wind",
+     "a": "In July–August the northerly meltemi can blow strongly in the Cyclades; small fast boats may be cancelled while big ferries usually sail. If you get seasick, choose the big ferry."
+    },
+    {
+     "q": "Island hopping",
+     "a": "Build your route around well-connected hubs: Paros and Naxos in the Cyclades, Rhodes and Kos in the Dodecanese. Stay at least two nights on each island; changing islands every day is tiring."
+    },
+    {
+     "q": "Cars, scooters and ATVs",
+     "a": "Scooters and ATVs are common on small islands and helmets are compulsory. Rental companies may ask drivers from outside the EU for an International Driving Permit; ask in advance."
+    },
+    {
+     "q": "Money and cards",
+     "a": "The currency is the euro. Cards are widely accepted on the big islands; carry cash on small islands and in village tavernas, where ATMs can be scarce."
+    },
+    {
+     "q": "Phone and internet",
+     "a": "Turkish mobile lines are not covered by the EU's roam-like-at-home rules in Greece. Use your operator's travel package, an eSIM or a local SIM."
+    },
+    {
+     "q": "Passport",
+     "a": "Under Schengen rules your passport must be valid for at least three months after your return date."
+    }
+   ]
+  },
+  "el": {
+   "title": "Προτάσεις για τα ελληνικά νησιά: έτοιμες διαδρομές, νησιά για κάθε ταξιδιώτη, εποχές",
+   "desc": "Έτοιμες διαδρομές island hopping από την Τουρκία και την Αθήνα, νησιά για ζευγάρια, οικογένειες και όσους ψάχνουν ησυχία, προτάσεις ανά εποχή και πρακτικές συμβουλές.",
+   "h1": "Προτάσεις",
+   "intro": "Για να αποφασίσετε πού θα πάτε: διαδρομές μέρα με τη μέρα, ποιο νησί ταιριάζει σε ποιον, επιλογές ανά εποχή και τι να ξέρετε πριν φύγετε.",
+   "tripsH": "Έτοιμες διαδρομές",
+   "whoH": "Ποιο νησί για ποιον",
+   "seasonH": "Ανά εποχή",
+   "tipsH": "Πρακτικές συμβουλές",
+   "daysFmt": "{n} ημέρες",
+   "planH": "Μέρα με τη μέρα",
+   "legsH": "Τα πλοία της διαδρομής",
+   "stopsH": "Τα νησιά της διαδρομής",
+   "otherTrips": "Άλλες διαδρομές",
+   "allIdeas": "Όλες οι προτάσεις →",
+   "homeH": "Προτάσεις ταξιδιού",
+   "homeIntro": "Διαδρομές μέρα με τη μέρα, με χάρτη και στοιχεία για τα πλοία.",
+   "tripTitle": "{t}: διαδρομή {n} ημερών",
+   "startFrom": "Αφετηρία",
+   "total": "Διάρκεια",
+   "kick": "Διαδρομή {n} ημερών",
+   "multiVisa": "Η διαδρομή περνά από περισσότερα νησιά. Σύμφωνα με δημοσιεύματα, η ταχεία βίζα για Τούρκους πολίτες ισχύει μόνο για το νησί εισόδου, οπότε μπορεί να χρειαστεί βίζα Σένγκεν. Ελέγξτε τους ισχύοντες κανόνες πριν ταξιδέψετε.",
+   "singleVisa": "Το νησί περιλαμβάνεται στο πρόγραμμα ταχείας βίζας για Τούρκους πολίτες· οι κανόνες μπορεί να αλλάξουν, ελέγξτε πριν ταξιδέψετε.",
+   "noLeg": "απευθείας γραμμή· δείτε το πρόγραμμα για ώρες",
+   "trips": {
+    "sakiz-hafta-sonu": {
+     "t": "Σαββατοκύριακο στη Χίο από το Τσεσμέ",
+     "s": "Σύντομο πέρασμα από το Τσεσμέ και δύο νύχτες στη Χίο: τα μαστιχοχώρια, τα στενά της Μεστών και τα αρχοντικά του Κάμπου.",
+     "plan": [
+      [
+       "1η μέρα",
+       "Πρωινό πλοίο από το Τσεσμέ. Το απόγευμα στη Χώρα: κάστρο, προκυμαία και δείπνο."
+      ],
+      [
+       "2η μέρα",
+       "Με αυτοκίνητο νότια: τα ξυστά του Πυργίου, Μεστά και Ολύμποι· μπάνιο στα Μαύρα Βόλια."
+      ],
+      [
+       "3η μέρα",
+       "Τα αρχοντικά με τα περιβόλια του Κάμπου και το Μουσείο Μαστίχας· βραδινό πλοίο για Τσεσμέ."
+      ]
+     ]
+    },
+    "bodrumdan-onikiada": {
+     "t": "Δωδεκάνησα από το Μπόντρουμ: Κως, Πάτμος, Λέρος",
+     "s": "Μια εβδομάδα island hopping από το Μπόντρουμ: σύντομο πέρασμα στην Κω, μετά τα μοναστήρια της Πάτμου και οι ήσυχοι κόλποι της Λέρου.",
+     "plan": [
+      [
+       "1η–2η μέρα",
+       "Κως: ο Πλάτανος του Ιπποκράτη, το Ασκληπιείο και ποδήλατο ως το Τιγκάκι. Τη δεύτερη μέρα εκδρομή με καΐκι στην Κάλυμνο."
+      ],
+      [
+       "3η–4η μέρα",
+       "Πάτμος: το Σπήλαιο της Αποκάλυψης και η Μονή του Αγίου Ιωάννη, ηλιοβασίλεμα στη Χώρα, παραλία Ψιλή Άμμος."
+      ],
+      [
+       "5η μέρα",
+       "Λέρος: το κάστρο του Παντελιού, το λιμάνι της Αγίας Μαρίνας και τα αρ ντεκό κτίρια του Λακκίου."
+      ],
+      [
+       "6η μέρα",
+       "Από τη Λέρο στην Κω και επιστροφή στο Μπόντρουμ."
+      ]
+     ]
+    },
+    "kas-meis-rodos": {
+     "t": "Καστελλόριζο, Ρόδος και Σύμη από το Κας",
+     "s": "Μισή ώρα από το Κας ως το Καστελλόριζο, μετά η πόλη των Ιπποτών στη Ρόδο και το πολύχρωμο λιμάνι της Σύμης· επιστροφή στη Μαρμαρίδα.",
+     "plan": [
+      [
+       "1η μέρα",
+       "Από το Κας στο Καστελλόριζο. Το πολύχρωμο λιμάνι, το Κόκκινο Κάστρο και εκδρομή στη Γαλάζια Σπηλιά."
+      ],
+      [
+       "2η–3η μέρα",
+       "Από το Καστελλόριζο στη Ρόδο. Η μεσαιωνική πόλη και η Οδός των Ιπποτών· την επόμενη μέρα η Λίνδος."
+      ],
+      [
+       "4η μέρα",
+       "Ημερήσια εκδρομή στη Σύμη: νεοκλασικά αρχοντικά και Μονή Πανορμίτη."
+      ],
+      [
+       "5η μέρα",
+       "Πλοίο από τη Ρόδο για τη Μαρμαρίδα."
+      ]
+     ]
+    },
+    "ilk-kez-kiklad": {
+     "t": "Πρώτη φορά στις Κυκλάδες: Μύκονος, Πάρος, Νάξος, Σαντορίνη",
+     "s": "Τα τέσσερα πιο γνωστά νησιά των Κυκλάδων σε μία διαδρομή: οι ανεμόμυλοι της Μυκόνου, τα λιμάνια της Πάρου, τα χωριά της Νάξου και η καλντέρα της Σαντορίνης.",
+     "plan": [
+      [
+       "1η–2η μέρα",
+       "Από τον Πειραιά στη Μύκονο. Μικρή Βενετία και ανεμόμυλοι· τη δεύτερη μέρα εκδρομή στη Δήλο."
+      ],
+      [
+       "3η–4η μέρα",
+       "Πάρος: το λιμάνι της Νάουσας, οι Λεύκες και σύντομο πέρασμα στην Αντίπαρο."
+      ],
+      [
+       "5η–6η μέρα",
+       "Νάξος: η Πορτάρα, τα ορεινά χωριά Χαλκί και Απείρανθος, παραλία Αγίου Προκοπίου."
+      ],
+      [
+       "7η–8η μέρα",
+       "Σαντορίνη: πεζοπορία στην καλντέρα από τα Φηρά ως την Οία, Ακρωτήρι και ηλιοβασίλεμα· πλοίο για Πειραιά ή πτήση για Αθήνα."
+      ]
+     ]
+    },
+    "sakin-kiklad": {
+     "t": "Οι ήσυχες Κυκλάδες: Σίφνος, Μήλος, Φολέγανδρος",
+     "s": "Τρία νησιά μακριά από τον κόσμο: η κουζίνα της Σίφνου, οι σεληνιακές ακτές της Μήλου και η Χώρα της Φολεγάνδρου στον γκρεμό.",
+     "plan": [
+      [
+       "1η–2η μέρα",
+       "Σίφνος: Απολλωνία και Κάστρο, εργαστήρια κεραμικής, ρεβιθάδα."
+      ],
+      [
+       "3η–5η μέρα",
+       "Μήλος: Σαρακήνικο, τα σύρματα του Κλήματος, εκδρομή στο Κλέφτικο· ηλιοβασίλεμα στην Πλάκα."
+      ],
+      [
+       "6η–7η μέρα",
+       "Φολέγανδρος: οι πλατείες της Χώρας, ανάβαση στην Παναγία, κόλπος Κάτεργο· επιστροφή στον Πειραιά."
+      ]
+     ]
+    },
+    "amorgos-kucuk-kikladlar": {
+     "t": "Αμοργός, Νάξος και Μικρές Κυκλάδες",
+     "s": "Η Αμοργός του Απέραντου Γαλάζιου, η μεγάλη και πράσινη Νάξος και τα τιρκουάζ νερά των Κουφονησιών: μια εβδομάδα για περπάτημα και θάλασσα.",
+     "plan": [
+      [
+       "1η–2η μέρα",
+       "Αμοργός: Μονή Χοζοβιώτισσας, Χώρα και το μονοπάτι Λαγκάδα–Θολάρια."
+      ],
+      [
+       "3η–4η μέρα",
+       "Νάξος: η συνοικία του Κάστρου, Απείρανθος και παραλία Πλάκα."
+      ],
+      [
+       "5η–7η μέρα",
+       "Κουφονήσια: με ποδήλατο στο Πόρι και την Ιταλίδα, πέρασμα στο Κάτω Κουφονήσι· επιστροφή στον Πειραιά."
+      ]
+     ]
+    }
+   },
+   "who": [
+    {
+     "t": "Ζευγάρια",
+     "d": "Ηλιοβασιλέματα, ήσυχα βράδια και μικρά ξενοδοχεία.",
+     "i": [
+      "santorini",
+      "folegandros",
+      "milos",
+      "paksos",
+      "simi"
+     ]
+    },
+    {
+     "t": "Οικογένειες",
+     "d": "Ρηχές παραλίες, εύκολες συνδέσεις και ταβέρνες φιλικές για παιδιά.",
+     "i": [
+      "naxos",
+      "paros",
+      "kos",
+      "rodos",
+      "girit"
+     ]
+    },
+    {
+     "t": "Ησυχία",
+     "d": "Λίγοι κάτοικοι, άδειοι κόλποι και σιωπηλές νύχτες.",
+     "i": [
+      "donusa",
+      "sinusa",
+      "tilos",
+      "alonisos",
+      "kitira",
+      "agathonisi"
+     ]
+    },
+    {
+     "t": "Για παραλία",
+     "d": "Τιρκουάζ νερά και διάσημοι κόλποι.",
+     "i": [
+      "milos",
+      "kufonisia",
+      "zakintos",
+      "lefkada",
+      "paksos"
+     ]
+    },
+    {
+     "t": "Για πεζοπορία",
+     "d": "Σηματοδοτημένα μονοπάτια από χωριό σε χωριό.",
+     "i": [
+      "amorgos",
+      "andros",
+      "tilos",
+      "semadirek",
+      "ikarya",
+      "sifnos"
+     ]
+    },
+    {
+     "t": "Για καλοφαγάδες",
+     "d": "Ντόπια τυριά, φαγητά φούρνου και ταβέρνες χωριού.",
+     "i": [
+      "naxos",
+      "sifnos",
+      "tinos",
+      "sakiz",
+      "girit"
+     ]
+    },
+    {
+     "t": "Ιστορία και πολιτισμός",
+     "d": "Αρχαίες πόλεις, κάστρα και μοναστήρια.",
+     "i": [
+      "rodos",
+      "patmos",
+      "girit",
+      "mikonos",
+      "semadirek"
+     ]
+    },
+    {
+     "t": "Σύντομα ταξίδια από την Τουρκία",
+     "d": "Σύντομο πέρασμα από τα τουρκικά παράλια· νησιά του προγράμματος ταχείας βίζας.",
+     "i": [
+      "sakiz",
+      "midilli",
+      "kos",
+      "simi",
+      "meis",
+      "sisam"
+     ]
+    },
+    {
+     "t": "Με περιορισμένο προϋπολογισμό",
+     "d": "Πιο οικονομική διαμονή και τοπική ζωή όλο τον χρόνο.",
+     "i": [
+      "naxos",
+      "siros",
+      "midilli",
+      "kitnos",
+      "egina"
+     ]
+    }
+   ],
+   "seasons": [
+    {
+     "t": "Άνοιξη",
+     "m": "Απρίλιος–Μάιος",
+     "d": "Περίπατοι ανάμεσα σε αγριολούλουδα, Πάσχα και ήσυχα χωριά. Η θάλασσα είναι ακόμη δροσερή.",
+     "i": [
+      "girit",
+      "rodos",
+      "naxos",
+      "tinos",
+      "sakiz"
+     ]
+    },
+    {
+     "t": "Καλοκαίρι",
+     "m": "Ιούνιος–Αύγουστος",
+     "d": "Ζεστή θάλασσα και τα περισσότερα δρομολόγια. Τον Ιούλιο και τον Αύγουστο τα μελτέμια μπορεί να φυσούν δυνατά στις Κυκλάδες· τα μέσα Αυγούστου είναι η πιο πολυσύχναστη περίοδος.",
+     "i": [
+      "kufonisia",
+      "milos",
+      "paros",
+      "lefkada",
+      "korfu",
+      "ikarya"
+     ]
+    },
+    {
+     "t": "Φθινόπωρο",
+     "m": "Σεπτέμβριος–Οκτώβριος",
+     "d": "Η θάλασσα είναι ακόμη ζεστή, ενώ ο κόσμος και οι τιμές μειώνονται· η καλύτερη εποχή για τα περισσότερα νησιά.",
+     "i": [
+      "santorini",
+      "mikonos",
+      "rodos",
+      "kos",
+      "girit",
+      "simi"
+     ]
+    },
+    {
+     "t": "Χειμώνας",
+     "m": "Νοέμβριος–Μάρτιος",
+     "d": "Τα μεγαλύτερα νησιά, όπου η τοπική ζωή συνεχίζεται. Τα δρομολόγια αραιώνουν και στα μικρά νησιά τα περισσότερα κλείνουν.",
+     "i": [
+      "siros",
+      "girit",
+      "rodos",
+      "midilli",
+      "sakiz"
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "q": "Ταχεία βίζα για Τούρκους πολίτες",
+     "a": "Οι Τούρκοι πολίτες μπορούν να επισκεφθούν Ρόδο, Κω, Χίο, Λέσβο, Σάμο, Καστελλόριζο, Λέρο, Λήμνο, Σύμη, Κάλυμνο, Πάτμο και Σαμοθράκη χωρίς βίζα Σένγκεν, με ταχεία βίζα έως 7 ημερών. Το πρόγραμμα παρατάθηκε για ένα έτος στις 31 Μαρτίου 2026· το τέλος για το 2026 είναι 85 ευρώ. Δεν ισχύει για την ηπειρωτική Ελλάδα και τις άλλες χώρες Σένγκεν. Οι κανόνες μπορεί να αλλάξουν, ελέγξτε πριν ταξιδέψετε."
+    },
+    {
+     "q": "Εισιτήρια πλοίων",
+     "a": "Κλείστε νωρίς τον Ιούλιο και τον Αύγουστο και αν ταξιδεύετε με αυτοκίνητο. Τα θερινά προγράμματα δημοσιεύονται συνήθως την άνοιξη. Τα ταχύπλοα ακυρώνονται με δυνατό αέρα, αφήστε περιθώριο πριν από την πτήση επιστροφής."
+    },
+    {
+     "q": "Τα μελτέμια",
+     "a": "Τον Ιούλιο και τον Αύγουστο τα βόρεια μελτέμια μπορεί να δυναμώσουν στις Κυκλάδες· τα μικρά ταχύπλοα μπορεί να ακυρωθούν, ενώ τα μεγάλα πλοία συνήθως ταξιδεύουν. Αν σας πιάνει η θάλασσα, προτιμήστε το μεγάλο πλοίο."
+    },
+    {
+     "q": "Island hopping",
+     "a": "Στήστε τη διαδρομή γύρω από καλά συνδεδεμένα νησιά: Πάρο και Νάξο στις Κυκλάδες, Ρόδο και Κω στα Δωδεκάνησα. Μείνετε τουλάχιστον δύο νύχτες σε κάθε νησί· η καθημερινή αλλαγή νησιού κουράζει."
+    },
+    {
+     "q": "Αυτοκίνητο, σκούτερ και γουρούνες",
+     "a": "Σκούτερ και γουρούνες είναι διαδεδομένα στα μικρά νησιά και το κράνος είναι υποχρεωτικό. Οι εταιρείες ενοικίασης μπορεί να ζητήσουν διεθνές δίπλωμα από οδηγούς εκτός ΕΕ· ρωτήστε από πριν."
+    },
+    {
+     "q": "Χρήματα και κάρτες",
+     "a": "Το νόμισμα είναι το ευρώ. Οι κάρτες γίνονται δεκτές παντού στα μεγάλα νησιά· στα μικρά νησιά και στις ταβέρνες των χωριών κρατήστε μετρητά, τα ΑΤΜ μπορεί να είναι λίγα."
+    },
+    {
+     "q": "Τηλέφωνο και ίντερνετ",
+     "a": "Οι τουρκικές γραμμές δεν καλύπτονται από τους κανόνες περιαγωγής της ΕΕ. Χρησιμοποιήστε πακέτο του παρόχου σας, eSIM ή τοπική κάρτα SIM."
+    },
+    {
+     "q": "Διαβατήριο",
+     "a": "Σύμφωνα με τους κανόνες Σένγκεν, το διαβατήριο πρέπει να ισχύει τουλάχιστον τρεις μήνες μετά την ημερομηνία επιστροφής."
+    }
+   ]
+  }
+ }
+}

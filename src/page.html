@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <header class="band top">
   <picture class="hbg"><source type="image/webp" srcset="/assets/hero-santorini-900.webp 900w, /assets/hero-santorini-1600.webp 1600w, /assets/hero-santorini-2400.webp 2400w" sizes="100vw"><img src="/assets/hero-santorini-1600.jpg" alt="{{heroAlt}}" width="1600" height="1077" fetchpriority="high" decoding="async"></picture>
-  <nav class="topnav" aria-label="{{mainMenu}}"><a href="{{P}}/{{pIslands}}/">{{navAll}}</a><a href="{{P}}/{{pFerries}}/">{{navFerries}}</a><a href="#rota">{{navPlanner}}</a><a href="{{P}}/{{pAbout}}/">{{navAbout}}</a><a href="{{P}}/{{pContact}}/">{{navContact}}</a>__LANGSW__</nav>
+  <nav class="topnav" aria-label="{{mainMenu}}"><a href="{{P}}/{{pIslands}}/">{{navAll}}</a><a href="{{P}}/{{pFerries}}/">{{navFerries}}</a><a href="{{P}}/{{pIdeas}}/">{{navIdeas}}</a><a href="#rota">{{navPlanner}}</a><a href="{{P}}/{{pAbout}}/">{{navAbout}}</a><a href="{{P}}/{{pContact}}/">{{navContact}}</a>__LANGSW__</nav>
   <div class="in">
     <div>
       <h1>{{h1}}</h1>
@@ -119,6 +119,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .go{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
 .go button{min-height:44px;border-radius:12px;border:1.5px solid var(--sea);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px}
 .go button.pri{background:var(--sea);color:#fff}
+.ideas .exin{max-width:1320px;margin:auto}.ideas .ih{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:18px}.ideas h2{font-size:clamp(28px,3.4vw,38px)}.ideas .ih p{margin:0;color:var(--soft)}.ideas .ih a{color:var(--sea);font-weight:700}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:900px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}.tcard{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}.tcard:hover{transform:translateY(-2px);border-color:var(--pink)}.tcard svg{display:block;width:100%;height:auto}.tc-in{display:grid;gap:4px;padding:12px 14px 14px}.tc-in small{color:var(--pink);font-weight:700;font-size:13px}.tc-in b{font-size:16px;line-height:1.3}
+@media(max-width:600px){.ideas .tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tc-in b{font-size:14px}}
 .explore{background:light-dark(#f6f9fd,#0d2140)}
 .exin{max-width:1320px;margin:auto}
 .exin>h2{font-size:clamp(30px,4vw,42px);margin-bottom:14px}#chips2{margin-bottom:0}
@@ -166,6 +169,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 </main>
 <div class="scrim" id="scrim"></div>
+__IDEAS__
 <section class="band explore" id="adalar">
   <div class="exin">
     <h2>{{exploreH2}}</h2>
@@ -259,7 +263,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .foot a{color:#fff}.foot .allisl{margin:14px auto;font-size:13px;line-height:1.9;display:block}.foot .allisl a{color:#dbe8f8;margin-right:12px;white-space:nowrap}
 .foot .in{max-width:1320px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 </style>
-<footer class="band foot"><div class="in"><span><b>{{site}}</b> · {{footTag}}</span><span><a href="{{P}}/{{pIslands}}/">{{navAll}}</a> · <a href="{{P}}/{{pFerries}}/">{{navFerries}}</a> · <a href="{{P}}/{{pAbout}}/">{{navAbout}}</a> · <a href="{{P}}/{{pContact}}/">{{navContact}}</a> · <a href="{{P}}/{{pPrivacy}}/">{{navPrivacy}}</a></span></div>
+<footer class="band foot"><div class="in"><span><b>{{site}}</b> · {{footTag}}</span><span><a href="{{P}}/{{pIslands}}/">{{navAll}}</a> · <a href="{{P}}/{{pFerries}}/">{{navFerries}}</a> · <a href="{{P}}/{{pIdeas}}/">{{navIdeas}}</a> · <a href="{{P}}/{{pAbout}}/">{{navAbout}}</a> · <a href="{{P}}/{{pContact}}/">{{navContact}}</a> · <a href="{{P}}/{{pPrivacy}}/">{{navPrivacy}}</a></span></div>
 <div class="in allisl">__ALLISL__</div>
 <div class="in"><span>{{mapCredit}}</span></div></footer>
 

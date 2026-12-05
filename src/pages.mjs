@@ -27,6 +27,7 @@ export function urlFor(L, key) {
   const p = PATHS[L];
   if (key === 'home') return `${p.prefix}/`;
   if (key.startsWith('island:')) return `${p.prefix}/${key.slice(7)}/`;
+  if (key.startsWith('trip:')) return `${p.prefix}/${p.ideas}/${key.slice(5)}/`;
   if (key.startsWith('route:')) return `${p.prefix}/${p.ferries}/${key.slice(6)}/`;
   return `${p.prefix}/${p[key]}/`;
 }
@@ -56,6 +57,9 @@ export function pages(S, adj, out, ctx) {
   const ROUTES = routesOf(S);
   const rUrl = r => `${P}/${LP.ferries}/${r.slug}/`;
   const findR = (a, b) => ROUTES.find(r => (r.a === a && r.b === b) || (r.a === b && r.b === a));
+  const ID = ctx.ideas, IL = ID.lang[L];
+  const tUrl = t => `${P}/${LP.ideas}/${t.id}/`;
+  const tripsWith = id => ID.trips.filter(t => t.stops.includes(id));
   const write = (p, html) => { fs.mkdirSync(out + p, { recursive: true }); fs.writeFileSync(out + p + 'index.html', html); };
   let n = 0;
   if (L === 'tr') { SITEMAP.length = 0; SITEMAP.push(['home', '1.0']); fs.mkdirSync(out + 'assets', { recursive: true }); fs.writeFileSync(out + 'assets/site.css', CSS); }
@@ -100,6 +104,7 @@ export function pages(S, adj, out, ctx) {
   <h2>${esc(T.othersIn.replace('{g}', GRF[i.g]))}</h2>
   <ul class="isle-list">${same.map(x => `<li><a href="${P}/${x.id}/">${esc(x.ad)}</a></li>`).join('')}</ul>
   <p><a href="${P}/${LP.islands}/">${esc(T.allIslandsArrow)}</a></p>
+  ${tripsWith(i.id).length ? `<h2>${esc(IL.homeH)}</h2><ul class="isle-list one">${tripsWith(i.id).map(t => `<li><a href="${tUrl(t)}">${esc(IL.trips[t.id].t)}</a></li>`).join('')}</ul>` : ''}
 </aside>
 </div></div>`;
     write(`${i.id}/`, shell(ctx, { title, desc, key: 'island:' + i.id, body, ld: [ld, crumbLd([[T.home, `${P}/`], [GRF[i.g], `${P}/${LP.islands}/`], [i.ad, `${P}/${i.id}/`]])], img: `/og/${i.id}.jpg` }));
@@ -166,6 +171,55 @@ export function pages(S, adj, out, ctx) {
   if (L === 'tr') SITEMAP.push(['ferries', '0.9']);
   n++;
 
+  // --- Öneriler: hazır rotalar, kime hangi ada, mevsimler, ipuçları ---
+  const tripCard = t => `<a class="tcard" href="${tUrl(t)}">${postcard(byId[t.hero], true)}<span class="tc-in"><small>${esc(IL.daysFmt.replace('{n}', t.days))} · ${esc(short(nm(t.stops[0])))}</small><b>${esc(IL.trips[t.id].t)}</b><span>${t.stops.filter((s, k, a) => a.indexOf(s) === k && byId[s]).map(s => esc(byId[s].ad)).join(' · ')}</span></span></a>`;
+  const chipsOf = ids => `<p class="ichips">${ids.filter(x => byId[x]).map(x => `<a href="${P}/${x}/">${esc(byId[x].ad)}</a>`).join('')}</p>`;
+  for (const t of ID.trips) {
+    const c = IL.trips[t.id], legs = t.stops.slice(1).map((b, k) => [t.stops[k], b, findR(t.stops[k], b)]);
+    const visa = t.tr ? (t.multi ? IL.multiVisa : IL.singleVisa) : '';
+    const body = `
+<nav class="crumb band" aria-label="${esc(T.crumb)}"><a href="${P}/">${esc(T.home)}</a> › <a href="${P}/${LP.ideas}/">${esc(IL.h1)}</a> › <span>${esc(c.t)}</span></nav>
+<section class="hero band"><div class="wrap hero-in">
+  <div class="hero-t">
+    <p class="kick">${esc(IL.kick.replace('{n}', t.days))}</p>
+    <h1>${esc(c.t)}</h1>
+    <p class="lead">${esc(c.s)}</p>
+    <div class="facts"><div><b>${esc(IL.total)}</b>${esc(IL.daysFmt.replace('{n}', t.days))}</div><div><b>${esc(IL.startFrom)}</b>${esc(nm(t.stops[0]))}</div></div>
+    <p class="btns"><a class="btn" href="${P}/#r=${t.stops[0]},${t.stops[1]}">${esc(T.planOnMap)}</a></p>
+  </div>
+  <div class="hero-p">${tripMap(t.stops.map(pt), t.stops.map(s => short(nm(s))), t.stops.map(s => TP[s] ? 'tr' : HB[s] ? 'gr' : 'isl'), legs.map(l => l[2] && l[2].k === 'tr' ? 'tr' : 'f'), c.t)}</div>
+</div></section>
+<div class="band"><div class="wrap cols">
+<article class="main">
+  ${visa ? `<p class="note-box">${esc(visa)}</p>` : ''}
+  <section><h2>${esc(IL.planH)}</h2><ol class="days">${c.plan.map(([d, x]) => `<li><b>${esc(d)}</b>${esc(x)}</li>`).join('')}</ol></section>
+  <section><h2>${esc(IL.legsH)}</h2><ul class="cards">${legs.map(([a, b, r]) => `<li><b>${r ? `<a href="${rUrl(r)}">${esc(nm(a))} → ${esc(nm(b))}</a>` : `${esc(nm(a))} → ${esc(nm(b))}`}</b>${r ? esc([r.dur, r.ops].filter(Boolean).join(' · ')) : esc(IL.noLeg)}</li>`).join('')}</ul></section>
+  <section><h2>${esc(IL.stopsH)}</h2>${t.stops.filter((s, k, a) => a.indexOf(s) === k && byId[s]).map(s => byId[s]).map(x => `<section class="guide"><h3>${esc(x.ad)}</h3><div class="g-in"><a href="${P}/${x.id}/" class="g-pc" tabindex="-1" aria-hidden="true">${postcard(x, true)}</a><div><p>${esc(x.sum)}</p><p><a href="${P}/${x.id}/">${esc(T.guideMore)}</a></p></div></div></section>`).join('')}</section>
+  <p class="tiny">${esc(T.directExplain)}</p>
+</article>
+<aside class="side">
+  <h2>${esc(IL.otherTrips)}</h2>
+  <ul class="isle-list one">${ID.trips.filter(x => x !== t).map(x => `<li><a href="${tUrl(x)}">${esc(IL.trips[x.id].t)}</a></li>`).join('')}</ul>
+  <p><a href="${P}/${LP.ideas}/">${esc(IL.allIdeas)}</a></p>
+</aside>
+</div></div>`;
+    write(`${LP.ideas}/${t.id}/`, shell(ctx, { title: IL.tripTitle.replace('{t}', c.t).replace('{n}', t.days), desc: c.s.length > 158 ? c.s.slice(0, 155).replace(/\s\S*$/, '') + '…' : c.s, key: 'trip:' + t.id, body, ld: [crumbLd([[T.home, `${P}/`], [IL.h1, `${P}/${LP.ideas}/`], [c.t, tUrl(t)]])], img: `/og/${t.hero}.jpg` }));
+    if (L === 'tr') SITEMAP.push(['trip:' + t.id, '0.8']);
+    n++;
+  }
+  const ideasBody = `
+<section class="hero band"><div class="wrap"><h1>${esc(IL.h1)}</h1><p class="lead">${esc(IL.intro)}</p>
+<p class="jump"><a href="#rotalar">${esc(IL.tripsH)}</a><a href="#kime">${esc(IL.whoH)}</a><a href="#mevsim">${esc(IL.seasonH)}</a><a href="#ipuclari">${esc(IL.tipsH)}</a></p></div></section>
+<div class="band"><div class="wrap">
+<section id="rotalar"><h2>${esc(IL.tripsH)}</h2><div class="tgrid">${ID.trips.map(tripCard).join('')}</div></section>
+<section id="kime"><h2>${esc(IL.whoH)}</h2><div class="wgrid">${IL.who.map(w => `<div class="wcard"><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p>${chipsOf(w.i)}</div>`).join('')}</div></section>
+<section id="mevsim"><h2>${esc(IL.seasonH)}</h2><div class="wgrid s2">${IL.seasons.map(w => `<div class="wcard"><h3>${esc(w.t)} <small>${esc(w.m)}</small></h3><p>${esc(w.d)}</p>${chipsOf(w.i)}</div>`).join('')}</div></section>
+<section id="ipuclari"><h2>${esc(IL.tipsH)}</h2><div class="faq">${IL.tips.map(q => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join('')}</div></section>
+</div></div>`;
+  write(`${LP.ideas}/`, shell(ctx, { title: IL.title, desc: IL.desc, key: 'ideas', body: ideasBody, ld: [crumbLd([[T.home, `${P}/`], [IL.h1, `${P}/${LP.ideas}/`]])] }));
+  if (L === 'tr') SITEMAP.push(['ideas', '0.9']);
+  n++;
+
   const dirBody = `
 <section class="hero band"><div class="wrap"><h1>${esc(T.dirH1)}</h1><p class="lead">${esc(T.dirIntro)}</p></div></section>
 <div class="band"><div class="wrap">${Object.keys(GR).map(g => { const l = isl.filter(i => i.g === g); return `<section id="${g}"><h2>${esc(GRF[g])} <small>${l.length}</small></h2><ul class="dir">${l.map(i => `<li><a href="${P}/${i.id}/"><b>${esc(i.ad)}</b><span>${esc(i.sum)}</span></a></li>`).join('')}</ul></section>`; }).join('')}</div></div>`;
@@ -190,8 +244,8 @@ export function writeSitemap(root) {
 
 function shell(ctx, { title, desc, key, body, ld, noindex, img }) {
   const { L, T, LP } = ctx, P = LP.prefix;
-  const nav = `<header class="nav"><div class="wrap nav-in"><a class="logo" href="${P}/">${esc(T.site)}</a><nav aria-label="${esc(T.mainMenu)}"><a href="${P}/">${esc(T.navMap)}</a><a href="${P}/${LP.islands}/">${esc(T.navIslands)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/#rota">${esc(T.navPlanner)}</a><a href="${P}/${LP.about}/">${esc(T.navAbout)}</a>${key !== '404' ? langSwitch(ctx, key) : ''}</nav></div></header>`;
-  const foot = `<footer class="foot band"><div class="wrap foot-in"><div><b>${esc(T.site)}</b><br>${esc(T.footTag)}.</div><nav aria-label="${esc(T.footMenu)}"><a href="${P}/${LP.islands}/">${esc(T.navAll)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/${LP.about}/">${esc(T.navAbout)}</a><a href="${P}/${LP.contact}/">${esc(T.navContact)}</a><a href="${P}/${LP.privacy}/">${esc(T.navPrivacy)}</a></nav><div class="tiny">${esc(T.mapCredit)}</div></div></footer>`;
+  const nav = `<header class="nav"><div class="wrap nav-in"><a class="logo" href="${P}/">${esc(T.site)}</a><nav aria-label="${esc(T.mainMenu)}"><a href="${P}/">${esc(T.navMap)}</a><a href="${P}/${LP.islands}/">${esc(T.navIslands)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/${LP.ideas}/">${esc(T.navIdeas)}</a><a href="${P}/#rota">${esc(T.navPlanner)}</a><a href="${P}/${LP.about}/">${esc(T.navAbout)}</a>${key !== '404' ? langSwitch(ctx, key) : ''}</nav></div></header>`;
+  const foot = `<footer class="foot band"><div class="wrap foot-in"><div><b>${esc(T.site)}</b><br>${esc(T.footTag)}.</div><nav aria-label="${esc(T.footMenu)}"><a href="${P}/${LP.islands}/">${esc(T.navAll)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/${LP.ideas}/">${esc(T.navIdeas)}</a><a href="${P}/${LP.about}/">${esc(T.navAbout)}</a><a href="${P}/${LP.contact}/">${esc(T.navContact)}</a><a href="${P}/${LP.privacy}/">${esc(T.navPrivacy)}</a></nav><div class="tiny">${esc(T.mapCredit)}</div></div></footer>`;
   return `<!DOCTYPE html>
 <html lang="${T.htmlLang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -376,6 +430,17 @@ h3{font-size:19px;margin:22px 0 10px}
 .isle-list.one{columns:1}
 .wrap>section:first-child>h2{margin-top:0}.hero .wrap>.lead:last-child{margin-bottom:0}
 .opl{font-size:15px}
+.tgrid,.wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.wgrid.s2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:900px){.tgrid,.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.tgrid,.wgrid,.wgrid.s2{grid-template-columns:minmax(0,1fr)}}
+.tcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.tcard:hover{transform:translateY(-2px);border-color:var(--pink)}.tcard svg{display:block;width:100%;height:auto}
+.tc-in{display:grid;gap:4px;padding:12px 14px 16px}.tc-in small{color:var(--pink);font-weight:700;font-size:13px}.tc-in b{font-size:18px;line-height:1.25}.tc-in span{color:var(--soft);font-size:14px}
+
+.wcard{background:var(--card);border-radius:16px;padding:16px 18px}.wcard h3{margin:0 0 6px}.wcard h3 small{font:600 13px Manrope,sans-serif;color:var(--soft)}.wcard p{margin:0 0 10px}
+.ichips{display:flex;flex-wrap:wrap;gap:6px;margin:0}.ichips a{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;text-decoration:none;color:var(--ink);min-height:36px;display:inline-flex;align-items:center}.ichips a:hover{border-color:var(--pink)}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}.faq summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;font-size:17px}.faq p{margin:0 0 14px;max-width:760px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.jump a{border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;text-decoration:none;color:var(--ink);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.days{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:d}.days li{background:var(--card);border-left:3px solid var(--pink);border-radius:0 12px 12px 0;padding:12px 14px}.days li b{display:block}
+section+section{margin-top:28px}.mmn{fill:#fff!important;stroke:none!important;font-weight:800}
 .more summary{cursor:pointer;font-weight:700;color:var(--link);padding:10px 0}.more .cards{margin-top:4px}.opl a{font-weight:600}
 .blank{background:#fff3b0;color:#5a4a00;padding:1px 6px;border-radius:4px}
 .foot{background:var(--sea);color:#dbe8f8;font-size:15px;margin-top:32px}
@@ -410,4 +475,26 @@ function miniMap(pa, pb, la, lb, k, alt) {
 }
 export function basemap(geo) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 860"><rect width="1000" height="860" fill="#1e62b5"/>${Object.entries(geo.out).map(([k, d]) => `<path d="${d}" fill="${k === 'Greece' ? '#fbf7ef' : '#e9dfcd'}" stroke="#0b3c75" stroke-width=".6"/>`).join('')}</svg>`;
+}
+
+// Çok duraklı rota haritası
+function tripMap(pts, labels, kinds, legk, alt) {
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), w = x1 - x0, h = y1 - y0;
+  const pad = Math.max(45, Math.max(w, h) * .22); x0 -= pad; y0 -= pad; w += 2 * pad; h += 2 * pad;
+  const ar = 600 / 420; if (w / h < ar) { const nw = h * ar; x0 -= (nw - w) / 2; w = nw; } else { const nh = w / ar; y0 -= (nh - h) / 2; h = nh; }
+  const f = w / 600, seen = new Map();
+  const segs = pts.slice(1).map((b, k) => { const a = pts[k]; if (a[0] === b[0] && a[1] === b[1]) return ''; const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, c = .16 * (k % 2 ? -1 : 1);
+    return `<path d="M${a[0]} ${a[1]}Q${mx - (b[1] - a[1]) * c} ${my + (b[0] - a[0]) * c} ${b[0]} ${b[1]}" fill="none" stroke="${legk[k] === 'tr' ? '#5ee08f' : '#ffe05c'}" stroke-width="${3.5 * f}" stroke-linecap="round"${legk[k] === 'tr' ? ` stroke-dasharray="${9 * f} ${6 * f}"` : ''}/>`; }).join('');
+  let num = 0; const dots = pts.map((p, k) => { const key = p.join(); if (seen.has(key)) return ''; seen.set(key, ++num);
+    const col = kinds[k] === 'tr' ? '#17a34a' : kinds[k] === 'gr' ? '#0b3c75' : '#e0357f';
+    return `<circle cx="${p[0]}" cy="${p[1]}" r="${10 * f}" fill="${col}" stroke="#fff" stroke-width="${2.5 * f}"/><text x="${p[0]}" y="${p[1] + 4 * f}" text-anchor="middle" font-size="${11 * f}" class="mmn">${num}</text><text x="${p[0] + 14 * f}" y="${p[1] + 5 * f}" font-size="${15 * f}">${esc(labels[k])}</text>`; }).join('');
+  return `<svg class="mm" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="${esc(alt)}"><image href="/assets/basemap.svg" width="1000" height="860"/>${segs}<g class="mml">${dots}</g></svg>`;
+}
+// Ana sayfadaki öneriler şeridi
+export function ideasTeaser(S, ctx) {
+  const { T, LP } = ctx, IL = ctx.ideas.lang[ctx.L], P = LP.prefix;
+  const byId = Object.fromEntries(S.D.map(a => [a[0], { id: a[0], ad: a[1], gr: a[2], g: a[3], sig: a[4], c: a[6] }]));
+  const nm = id => byId[id] ? byId[id].ad : S.TP[id] ? S.TP[id][0] : S.HB[id][0];
+  return `<section class="band ideas" id="oneriler"><div class="exin"><div class="ih"><h2>${esc(IL.homeH)}</h2><p>${esc(IL.homeIntro)} <a href="${P}/${LP.ideas}/">${esc(IL.allIdeas)}</a></p></div><div class="tgrid">${ctx.ideas.trips.map(t => `<a class="tcard" href="${P}/${LP.ideas}/${t.id}/">${S.postcard(byId[t.hero], true)}<span class="tc-in"><small>${esc(IL.daysFmt.replace('{n}', t.days))} · ${esc(short(nm(t.stops[0])))}</small><b>${esc(IL.trips[t.id].t)}</b></span></a>`).join('')}</div></div></section>`;
 }

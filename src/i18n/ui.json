@@ -144,7 +144,8 @@
   "noMatch": "Eşleşme yok",
   "tagIsl": "ada",
   "tagGr": "Yunanistan",
-  "tagTr": "Türkiye"
+  "tagTr": "Türkiye",
+  "navIdeas": "Öneriler"
  },
  "en": {
   "htmlLang": "en",
@@ -291,7 +292,8 @@
   "noMatch": "No matches",
   "tagIsl": "island",
   "tagGr": "Greece",
-  "tagTr": "Turkey"
+  "tagTr": "Turkey",
+  "navIdeas": "Ideas"
  },
  "el": {
   "htmlLang": "el",
@@ -438,6 +440,7 @@
   "noMatch": "Δεν βρέθηκε",
   "tagIsl": "νησί",
   "tagGr": "Ελλάδα",
-  "tagTr": "Τουρκία"
+  "tagTr": "Τουρκία",
+  "navIdeas": "Προτάσεις"
  }
 }

@@ -55,6 +55,17 @@ h3{font-size:19px;margin:22px 0 10px}
 .isle-list.one{columns:1}
 .wrap>section:first-child>h2{margin-top:0}.hero .wrap>.lead:last-child{margin-bottom:0}
 .opl{font-size:15px}
+.tgrid,.wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.wgrid.s2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:900px){.tgrid,.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.tgrid,.wgrid,.wgrid.s2{grid-template-columns:minmax(0,1fr)}}
+.tcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.tcard:hover{transform:translateY(-2px);border-color:var(--pink)}.tcard svg{display:block;width:100%;height:auto}
+.tc-in{display:grid;gap:4px;padding:12px 14px 16px}.tc-in small{color:var(--pink);font-weight:700;font-size:13px}.tc-in b{font-size:18px;line-height:1.25}.tc-in span{color:var(--soft);font-size:14px}
+
+.wcard{background:var(--card);border-radius:16px;padding:16px 18px}.wcard h3{margin:0 0 6px}.wcard h3 small{font:600 13px Manrope,sans-serif;color:var(--soft)}.wcard p{margin:0 0 10px}
+.ichips{display:flex;flex-wrap:wrap;gap:6px;margin:0}.ichips a{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;text-decoration:none;color:var(--ink);min-height:36px;display:inline-flex;align-items:center}.ichips a:hover{border-color:var(--pink)}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}.faq summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;font-size:17px}.faq p{margin:0 0 14px;max-width:760px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.jump a{border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;text-decoration:none;color:var(--ink);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.days{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:d}.days li{background:var(--card);border-left:3px solid var(--pink);border-radius:0 12px 12px 0;padding:12px 14px}.days li b{display:block}
+section+section{margin-top:28px}.mmn{fill:#fff!important;stroke:none!important;font-weight:800}
 .more summary{cursor:pointer;font-weight:700;color:var(--link);padding:10px 0}.more .cards{margin-top:4px}.opl a{font-weight:600}
 .blank{background:#fff3b0;color:#5a4a00;padding:1px 6px;border-radius:4px}
 .foot{background:var(--sea);color:#dbe8f8;font-size:15px;margin-top:32px}

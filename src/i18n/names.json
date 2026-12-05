@@ -6,7 +6,8 @@
    "about": "hakkinda",
    "contact": "iletisim",
    "privacy": "gizlilik",
-   "ferries": "feribot"
+   "ferries": "feribot",
+   "ideas": "oneriler"
   },
   "en": {
    "prefix": "/en",
@@ -14,7 +15,8 @@
    "about": "about",
    "contact": "contact",
    "privacy": "privacy",
-   "ferries": "ferries"
+   "ferries": "ferries",
+   "ideas": "ideas"
   },
   "el": {
    "prefix": "/el",
@@ -22,7 +24,8 @@
    "about": "schetika",
    "contact": "epikoinonia",
    "privacy": "aporrito",
-   "ferries": "ploia"
+   "ferries": "ploia",
+   "ideas": "protaseis"
   }
  },
  "en": {
