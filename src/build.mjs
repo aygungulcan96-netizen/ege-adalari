@@ -49,7 +49,7 @@ for (const L of LANGS) {
     .replace('__NAMES__', () => js(N)).replace('__CONTENT__', () => js(C))
     .replace('__GEO__', () => geo).replace('__ADJ__', () => adjRaw)
     .replace('__HREFLANG__', () => hreflang(ctx, 'home'))
-    .replace('__LANGSW__', () => langSwitch(ctx, 'home', 'topnav'))
+    .replace('__LANGSW__', () => langSwitch(ctx, 'home'))
     .replace('__ALLISL__', () => Object.entries(GRF).map(([g, n]) => `<b>${esc(n)}:</b> ` + S.D.filter(a => a[3] === g).map(a => `<a href="${LP.prefix}/${a[0]}/">${esc(a[1])}</a>`).join(' ')).join('<br>'))
     .replaceAll('__SITE__', SITE);
   const vars = { ...T, P: LP.prefix, pIslands: LP.islands, pAbout: LP.about, pContact: LP.contact, pPrivacy: LP.privacy };
