@@ -49,7 +49,7 @@ for (const L of LANGS) {
     .replace('__NAMES__', () => js(N)).replace('__CONTENT__', () => js(C))
     .replace('__GEO__', () => geo).replace('__ADJ__', () => adjRaw)
     .replace('__HREFLANG__', () => hreflang(ctx, 'home') + ogImg('/assets/hero-santorini-1600.jpg', [1600, 1067], T.heroAlt))
-    .replace('__IDEAS__', () => ideasTeaser(S, ctx))
+    .replace('__IDEAS__', () => '')
     .replace('__CARDS__', () => Object.entries(S.GR).map(([k]) => { const g = S.D.filter(a => a[3] === k); return `<div class="grp" data-g="${k}"><h3>${esc(GRF[k])} <small>${g.length}</small></h3>${g.map(a => { const i = { id: a[0], ad: a[1], gr: a[2], g: a[3], sig: a[4], c: a[6], sum: a[7] }; return `<article class="card">${S.postcard(i, true)}<a class="cl" href="${LP.prefix}/${i.id}/"><b>${esc(i.ad)}</b><small>${esc(i.gr)}</small><p>${esc(i.sum)}</p></a><button class="row" data-id="${i.id}" type="button">${esc(T.showOnMap)}</button></article>`; }).join('')}</div>`; }).join(''))
     .replace('__LANGSW__', () => langSwitch(ctx, 'home'))
     .replace('__ALLISL__', () => Object.entries(GRF).map(([g, n]) => `<b>${esc(n)}:</b> ` + S.D.filter(a => a[3] === g).map(a => `<a href="${LP.prefix}/${a[0]}/">${esc(a[1])}</a>`).join(' ')).join('<br>'))
