@@ -1,5 +1,5 @@
 // Ege'nin Adaları — ortak veri ve kartpostal çizimi (hem harita sayfası hem ada sayfaları kullanır)
-const GR={kik:'Kiklad',dod:'Onikiada',gir:'Girit',onik:'İyon',kege:'Kuzey Ege',sar:'Sarónik',spo:'Sporad'};
+const GR={kik:'Kiklad',dod:'Onikiada',gir:'Girit',onik:'İyon',kege:'Kuzey Ege',sar:'Saronik',spo:'Sporad'};
 // [id, ad, uluslararası ad, grup, imza, etiket yönü, renkler[gökyüzü, deniz, kara], özet, yapılacaklar, yeme-içme, lezzetler, plajlar, en iyi zaman, ulaşım]
 const D=[
 ['santorini','Santorini','Σαντορίνη · Thira','kik','dome','r',['#ffb58a','#1e62b5','#f4ede2'],'Volkanik kalderanın kenarına tünemiş beyaz köyler, mavi kubbeler ve dünyanın en ünlü gün batımı. Kalabalıktır ama hak eder.',
@@ -338,12 +338,12 @@ D.push(
  [['Pothia limanı','Meze ve balık lokantaları.'],['Vathi','Koy kenarında taverna.'],['Emporios','Kuzeyde sakin köy.']],
  ['Mououri (toprak kapta kuzu)','Kalimnos balı','Fouskes (deniz fışkırtanı)'],
  ['Masouri','Kantouni','Emporios'],'Nisan–Haziran, Eylül–Ekim','İstanköy\'den 35 dk – 1 sa 10 dk; Pire\'den hat var.'],
-['leros','Leros','Λέρος · Leros · İleriye','dod','castle','r',['#ffc79a','#1b6ab6','#e9dfc9'],'İtalyan dönemi art deco kasabası Lakki, yel değirmenli kale ve sakin koylar; kalabalıktan uzak.',
+['leros','Leros','Λέρος · Leros · İleryoz','dod','castle','r',['#ffc79a','#1b6ab6','#e9dfc9'],'İtalyan dönemi art deco kasabası Lakki, yel değirmenli kale ve sakin koylar; kalabalıktan uzak.',
  [['Pandeli Kalesi','Yel değirmenlerinin üstünde Bizans kalesi.'],['Lakki','İtalyan art deco binaları.'],['Savaş müzesi','Merikia\'daki tünellerde.'],['Agia Marina','Kale altında liman köyü.']],
  [['Pandeli','Balıkçı tavernaları.'],['Agia Marina','Liman lokantaları.'],['Alinda','Sahil boyunca.']],
  ['Soumada (badem şurubu)','Pougia','Taze balık'],
  ['Alinda','Dio Liskaria','Vromolithos'],'Mayıs–Ekim','Pire\'den gece feribotu; Patmos ve İstanköy bağlantıları; havalimanı.'],
-['patmos','Patmos','Πάτμος · Patmos · Batnaz','dod','castle','l',['#ffc89c','#1c66b5','#ebe2ce'],'Aziz Yuhanna\'nın Vahiy Mağarası ve kale gibi manastırı (UNESCO); sakin, şık ve manevi bir ada.',
+['patmos','Patmos','Πάτμος · Patmos · Batnoz','dod','castle','l',['#ffc89c','#1c66b5','#ebe2ce'],'Aziz Yuhanna\'nın Vahiy Mağarası ve kale gibi manastırı (UNESCO); sakin, şık ve manevi bir ada.',
  [['Vahiy Mağarası','Aziz Yuhanna\'nın Vahiy\'i yazdığı yer.'],['Aziz Yuhanna Manastırı','Hora\'nın tepesindeki kale-manastır.'],['Hora sokakları','Beyaz konaklar ve küçük meydanlar.'],['Psili Ammos','Kayıkla kumsala.']],
  [['Skala limanı','Lokantalar ve kafeler.'],['Hora','Manastır altındaki tavernalar.'],['Grikos','Koy kenarında balık.']],
  ['Patmos peynirli böreği','Pouggakia','Taze balık'],

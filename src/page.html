@@ -445,7 +445,7 @@ function plan(){syncCB();const a=fromS.value,b=toS.value;
  if(grp&&path.some(n=>!byId[n]||byId[n].g!==grp))filt('');
  const legs=path.slice(1).map((n,k)=>edgeInfo(path[k],n));
  const ferries=legs.filter(l=>l.kind!=='kara').length;
- const head=legs.length===1&&(legs[0].r||legs[0].t)?T.directFerry:T.legsN.replace('{n}',legs.length)+(ferries<legs.length?T.inclRoad:'');
+ const head=legs.length===1&&legs[0].kind!=='kara'?T.directFerry:T.legsN.replace('{n}',legs.length)+(ferries<legs.length?T.inclRoad:'');
  res.innerHTML=`<div class="head">${esc(nm(a))} → ${esc(nm(b))}: ${head}</div>`+legs.map(l=>l.t?`<div class="leg trk"><i>${ICB}</i><div><b>${esc(nm(l.a))} → ${esc(nm(l.b))}</b>${l.t[2]||l.t[3]?`<span>${esc([l.t[2],l.t[3]].filter(Boolean).join(' · '))}</span>`:''}${l.t[4]?`<span>${esc(l.t[4])}</span>`:''}<a href="${l.t[5]}" target="_blank" rel="noopener">${esc(T.sailInfo)}</a>${rLink(l.a,l.b)}${opsLinks(l.t[3]).length?`<span class="opl2">${esc(T.opSites)}: ${opsLinks(l.t[3]).map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(k)}</a>`).join(', ')}</span>`:''}</div></div>`:`<div class="leg${l.kind==='kara'?' land':''}"><i>${l.kind==='kara'?ICR:ICB}</i><div><b>${esc(nm(l.a))} → ${esc(nm(l.b))}</b>${l.r?`<span>${esc(l.r[2])} · ${esc(l.r[3])}</span><span>${esc(l.r[4])}</span><a href="https://www.gtp.gr/ferries/${l.r[5]}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a>${rLink(l.a,l.b)}`:`<span>${esc(l.note)}</span>${l.s?`<a href="https://www.gtp.gr/ferries/${l.s}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a>`:''}`}</div></div>`).join('')+
  (legs.length>2?`<p class="tiny">${esc(T.flyTip)}</p>`:'');
  lastPlan=legs.map(l=>[P(l.a),P(l.b),l.kind==='kara'?'l':l.kind==='tr'?'t':'f']);drawLines(lastPlan);
