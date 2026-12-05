@@ -137,7 +137,8 @@
   "allRoutes": "Bütün feribot hatları →",
   "routePage": "Hat sayfası",
   "mapAlt": "{a} – {b} hattının haritası",
-  "opSites": "Firma siteleri"
+  "opSites": "Firma siteleri",
+  "moreRoutes": "+{n} hat daha"
  },
  "en": {
   "htmlLang": "en",
@@ -277,7 +278,8 @@
   "allRoutes": "All ferry routes →",
   "routePage": "Route page",
   "mapAlt": "Map of the {a} – {b} route",
-  "opSites": "Operator websites"
+  "opSites": "Operator websites",
+  "moreRoutes": "+{n} more routes"
  },
  "el": {
   "htmlLang": "el",
@@ -417,6 +419,7 @@
   "allRoutes": "Όλες οι γραμμές →",
   "routePage": "Σελίδα γραμμής",
   "mapAlt": "Χάρτης της γραμμής {a} – {b}",
-  "opSites": "Ιστότοποι εταιρειών"
+  "opSites": "Ιστότοποι εταιρειών",
+  "moreRoutes": "+{n} ακόμη γραμμές"
  }
 }

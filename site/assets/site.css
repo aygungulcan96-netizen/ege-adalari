@@ -54,7 +54,8 @@ section h2 small{font:600 14px Manrope,sans-serif;color:var(--soft)}
 h3{font-size:19px;margin:22px 0 10px}
 .isle-list.one{columns:1}
 .wrap>section:first-child>h2{margin-top:0}.hero .wrap>.lead:last-child{margin-bottom:0}
-.opl{font-size:15px}.opl a{font-weight:600}
+.opl{font-size:15px}
+.more summary{cursor:pointer;font-weight:700;color:var(--link);padding:10px 0}.more .cards{margin-top:4px}.opl a{font-weight:600}
 .blank{background:#fff3b0;color:#5a4a00;padding:1px 6px;border-radius:4px}
 .foot{background:var(--sea);color:#dbe8f8;font-size:15px;margin-top:32px}
 .foot-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}

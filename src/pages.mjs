@@ -18,6 +18,7 @@ const endsV = s => /[aıoueiöü]$/.test(s.toLocaleLowerCase('tr'));
 const hard = s => /[fstkçşhp]$/.test(s.toLocaleLowerCase('tr'));
 export const loc = s => s + "'" + (hard(s) ? 't' : 'd') + (front(s) ? 'e' : 'a');
 export const dat = s => s + "'" + (endsV(s) ? 'y' : '') + (front(s) ? 'e' : 'a');
+export const durMin = s => { const t = String(s).split('–')[0]; const h = t.match(/(\d+)\s*(sa|h|ώ)/), m = t.match(/(\d+)\s*(dk|min|λ)/); return ((h ? +h[1] * 60 : 0) + (m ? +m[1] : 0)) || 999; };
 export const abl = s => loc(s) + 'n';
 export const short = s => String(s).replace(/\s*\(.*\)\s*$/, '');
 
@@ -88,7 +89,7 @@ export function pages(S, adj, out, ctx) {
   <section><h2>${esc(T.beaches)}</h2><p class="chips">${i.plaj.map(x => `<span>${esc(x)}</span>`).join('')}</p></section>
   ${tr.length ? `<section><h2>${esc(h2tr)}</h2><ul class="cards tr">${tr.map(t => `<li><b><a href="${rUrl(findR(t[0], i.id))}">${esc(TP[t[0]][0])} → ${esc(i.ad)}</a></b>${[t[2], t[3], t[4]].filter(Boolean).map(esc).join(' · ')}<br><a href="${t[5]}" rel="noopener" target="_blank">${esc(T.sailInfo)}</a>${opsLinks(t[3]).map(([k, u]) => ` · <a href="${u}" rel="noopener" target="_blank">${esc(k)} ↗</a>`).join('')}</li>`).join('')}</ul><p class="tiny">${esc(T.visaNote)}</p></section>` : ''}
   <section><h2>${esc(T.ferriesOther)}</h2>
-    ${dr.length ? `<ul class="cards">${dr.map(([o, r]) => `<li><b><a href="${rUrl(findR(i.id, o))}">${esc(i.ad)} → ${esc(byId[o].ad)}</a></b>${esc(r[2])} · ${esc(r[3])} · ${esc(r[4])}<br><a href="https://www.gtp.gr/ferries/${r[5]}" rel="noopener" target="_blank">${esc(T.seeTimetable)}</a></li>`).join('')}</ul>` : ''}
+    ${dr.length ? (() => { const ds = [...dr].sort((x, y) => durMin(x[1][2]) - durMin(y[1][2])), li = ([o, r]) => `<li><b><a href="${rUrl(findR(i.id, o))}">${esc(i.ad)} → ${esc(byId[o].ad)}</a></b>${esc(r[2])} · ${esc(r[3])} · ${esc(r[4])}<br><a href="https://www.gtp.gr/ferries/${r[5]}" rel="noopener" target="_blank">${esc(T.seeTimetable)}</a></li>`; return `<ul class="cards">${ds.slice(0, 6).map(li).join('')}</ul>${ds.length > 6 ? `<details class="more"><summary>${esc(T.moreRoutes.replace('{n}', ds.length - 6))}</summary><ul class="cards">${ds.slice(6).map(li).join('')}</ul></details>` : ''}`; })() : ''}
     ${ex.length ? `<p><b>${esc(T.alsoIslands)}</b> ${ex.map(([o]) => `<a href="${P}/${o}/">${esc(byId[o].ad)}</a>`).join(', ')}.</p>` : ''}
     ${PR.some(r => r[0] === i.id) ? `<h3>${esc(T.mainlandFerries)}</h3><ul class="cards">${PR.filter(r => r[0] === i.id).map(r => `<li><b><a href="${rUrl(findR(r[1], i.id))}">${esc(HB[r[1]][0])} → ${esc(i.ad)}</a></b>${esc(r[2])} · ${esc(r[3])} · ${esc(r[4])}</li>`).join('')}</ul>` : ''}
     ${hb.length > PR.filter(r => r[0] === i.id).length ? `<p><b>${esc(T.fromMainland)}</b> ${hb.slice(PR.filter(r => r[0] === i.id).length).map(esc).join('; ')}.</p>` : ''}
@@ -374,7 +375,8 @@ section h2 small{font:600 14px Manrope,sans-serif;color:var(--soft)}
 h3{font-size:19px;margin:22px 0 10px}
 .isle-list.one{columns:1}
 .wrap>section:first-child>h2{margin-top:0}.hero .wrap>.lead:last-child{margin-bottom:0}
-.opl{font-size:15px}.opl a{font-weight:600}
+.opl{font-size:15px}
+.more summary{cursor:pointer;font-weight:700;color:var(--link);padding:10px 0}.more .cards{margin-top:4px}.opl a{font-weight:600}
 .blank{background:#fff3b0;color:#5a4a00;padding:1px 6px;border-radius:4px}
 .foot{background:var(--sea);color:#dbe8f8;font-size:15px;margin-top:32px}
 .foot-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
