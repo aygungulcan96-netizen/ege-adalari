@@ -30,19 +30,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 
 <style>
-.top{background:var(--sea);color:#fff;padding-bottom:0}
+.top{position:relative;isolation:isolate;overflow:hidden;background:#0b3c75;color:#fff;padding-bottom:0;min-height:clamp(420px,62vh,620px);display:flex;flex-direction:column}
+.hbg,.hbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 45%;z-index:-2}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,28,60,.86) 0%,rgba(6,28,60,.62) 42%,rgba(6,28,60,.12) 75%,rgba(6,28,60,0) 100%),linear-gradient(0deg,rgba(6,28,60,.75) 0%,rgba(6,28,60,0) 38%),linear-gradient(180deg,rgba(6,28,60,.55) 0%,rgba(6,28,60,0) 22%)}
+.top>*:not(.hbg){width:100%}.top .in{margin-top:auto!important}
+.top h1{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.top .credit{max-width:1320px;margin:0 auto;padding-bottom:10px;font-size:12px;color:#ffffffb3;text-align:right;width:100%}.credit a{color:#ffffffd9}
+@media(max-width:700px){.top::before{background:linear-gradient(0deg,rgba(6,28,60,.9) 0%,rgba(6,28,60,.55) 55%,rgba(6,28,60,.35) 100%)}.hbg img{object-position:58% 40%}.top .credit{text-align:left}}
 .top .in{max-width:1320px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
-.top h1{font-size:clamp(34px,5vw,52px)}
+.top h1{font-size:clamp(40px,6vw,68px)}
 .topnav{max-width:1320px;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:flex-end}
 .topnav a{color:#dbe8f8;text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}.topnav a:hover{color:#fff}
-.topnav{align-items:center}.langs{display:inline-flex;gap:2px;border:1px solid #ffffff55;border-radius:99px;padding:2px}.langs a,.langs b{font-size:13px!important;padding:6px 10px!important;border-radius:99px;line-height:1}.langs b{background:#fff;color:var(--sea)}
+.topnav{align-items:center}.topnav .langs{margin-left:auto}.langs{display:inline-flex;gap:2px;border:1px solid #ffffff55;border-radius:99px;padding:2px}.langs a,.langs b{font-size:13px!important;padding:6px 10px!important;border-radius:99px;line-height:1}.langs b{background:#fff;color:var(--sea)}
 :lang(el) h1,:lang(el) h2,:lang(el) h3{font-family:Georgia,'Times New Roman',serif}
-.top p{margin:6px 0 0;max-width:60ch;color:#dbe8f8}
+.top p{margin:6px 0 0;max-width:56ch;color:#eef4fb;font-size:17px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;max-width:1320px;margin:18px auto 0;padding-bottom:18px}
 .chip{border:1.5px solid #ffffff66;background:transparent;color:#fff;border-radius:99px;padding:9px 16px;min-height:44px;font-weight:600;font-size:14px}
 .chip[aria-pressed=true]{background:#fff;color:var(--sea);border-color:#fff}
 </style>
 <header class="band top">
+  <picture class="hbg"><source type="image/webp" srcset="/assets/hero-santorini-900.webp 900w, /assets/hero-santorini-1600.webp 1600w, /assets/hero-santorini-2400.webp 2400w" sizes="100vw"><img src="/assets/hero-santorini-1600.jpg" alt="{{heroAlt}}" width="1600" height="1077" fetchpriority="high" decoding="async"></picture>
   <nav class="topnav" aria-label="{{mainMenu}}"><a href="{{P}}/{{pIslands}}/">{{navAll}}</a><a href="#rota">{{navPlanner}}</a><a href="{{P}}/{{pAbout}}/">{{navAbout}}</a><a href="{{P}}/{{pContact}}/">{{navContact}}</a>__LANGSW__</nav>
   <div class="in">
     <div>
@@ -51,6 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
   </div>
   <div class="chips" id="chips" role="group" aria-label="{{chipsLabel}}"></div>
+  <p class="credit">{{photoBy}} <a href="https://unsplash.com/photos/BXudbb6OJGA" target="_blank" rel="noopener">Wojciech Wyszkowski / Unsplash</a></p>
 </header>
 
 <style>

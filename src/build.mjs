@@ -35,6 +35,7 @@ for (const L of ['en', 'el']) {
 // --- Üretim ---
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
+fs.cpSync(d + 'static', out, { recursive: true });
 let total = 0;
 for (const L of LANGS) {
   const T = UI[L], N = L === 'tr' ? null : NAMES[L], C = L === 'tr' ? null : CONTENT[L];
