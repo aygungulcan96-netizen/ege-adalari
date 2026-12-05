@@ -94,7 +94,18 @@
    "tilos": "Tilos",
    "nisiros": "Nisyros",
    "halki": "Halki",
-   "meis": "Kastellorizo"
+   "meis": "Kastellorizo",
+   "skopelos": "Skopelos",
+   "alonisos": "Alonissos",
+   "skiros": "Skyros",
+   "poros": "Poros",
+   "spetses": "Spetses",
+   "ikarya": "Ikaria",
+   "limni": "Lemnos",
+   "semadirek": "Samothrace",
+   "itaka": "Ithaca",
+   "paksos": "Paxos",
+   "kitira": "Kythira"
   },
   "ports": {
    "akcay": "Akçay",
@@ -118,7 +129,11 @@
    "kyllini": "Kyllini",
    "igoumenitsa": "Igoumenitsa",
    "volos": "Volos",
-   "keramoti": "Keramoti"
+   "keramoti": "Keramoti",
+   "kimi": "Kymi",
+   "dedeagac": "Alexandroupoli",
+   "kavala": "Kavala",
+   "neapoli": "Neapoli"
   },
   "dur": [
    [
@@ -310,7 +325,23 @@
    "Yaz sezonu, haftalık; 2027 tarifesi henüz açıklanmadı": "Summer season, weekly; 2027 timetable not yet announced",
    "Yaz sezonu; 2027 tarifesi henüz açıklanmadı": "Summer season; 2027 timetable not yet announced",
    "Yaz sezonu; doğrulanmış tarife yok, gitmeden kontrol edin": "Summer season; no confirmed timetable, check before you go",
-   "Yıl boyu; kışın da günde 1–2 sefer": "All year; 1–2 a day even in winter"
+   "Yıl boyu; kışın da günde 1–2 sefer": "All year; 1–2 a day even in winter",
+   "Tüm yıl; kışın günde ~1, geçen yaz günde 4–6": "All year; ~1 a day in winter, 4–6 a day last summer",
+   "Tüm yıl; kışın günde ~1, geçen yaz günde 4–5": "All year; ~1 a day in winter, 4–5 a day last summer",
+   "Tüm yıl; yazın günde 6–7, kışın ~3": "All year; 6–7 a day in summer, ~3 in winter",
+   "Kışın günde ~1; yaz tarifesi henüz yayımlanmadı": "~1 a day in winter; summer timetable not yet published",
+   "Kışın günde 1–2; yaz tarifesi henüz yayımlanmadı": "1–2 a day in winter; summer timetable not yet published",
+   "Tüm yıl; yazın günde ~2, kışın ~1": "All year; ~2 a day in summer, ~1 in winter",
+   "Tüm yıl; yazın günde ~5, kışın ~2": "All year; ~5 a day in summer, ~2 in winter",
+   "Tüm yıl; kışın haftada ~7, geçen yaz haftada 8–11": "All year; ~7 a week in winter, 8–11 a week last summer",
+   "Karayolu, yaklaşık 2,5 saat": "By road, about 2.5 hours",
+   "Karayolu, yaklaşık 5 saat": "By road, about 5 hours",
+   "Karayolu uzun; Dedeağaç'a uçak daha pratik": "A long drive; flying to Alexandroupoli is easier",
+   "Karayolu, yaklaşık 1 saat": "By road, about 1 hour",
+   "Kavala'dan feribot": "Ferry from Kavala",
+   "Lavrio'dan feribot (Agios Efstratios üzerinden)": "Ferry from Lavrio (via Agios Efstratios)",
+   "Igoumenitsa'dan feribot": "Ferry from Igoumenitsa",
+   "Neapoli'den feribot (Diakofti limanı)": "Ferry from Neapoli (Diakofti port)"
   },
   "lang": "en"
  },
@@ -383,7 +414,18 @@
    "tilos": "Τήλος",
    "nisiros": "Νίσυρος",
    "halki": "Χάλκη",
-   "meis": "Καστελλόριζο"
+   "meis": "Καστελλόριζο",
+   "skopelos": "Σκόπελος",
+   "alonisos": "Αλόννησος",
+   "skiros": "Σκύρος",
+   "poros": "Πόρος",
+   "spetses": "Σπέτσες",
+   "ikarya": "Ικαρία",
+   "limni": "Λήμνος",
+   "semadirek": "Σαμοθράκη",
+   "itaka": "Ιθάκη",
+   "paksos": "Παξοί",
+   "kitira": "Κύθηρα"
   },
   "ports": {
    "akcay": "Ακτσάι",
@@ -407,7 +449,11 @@
    "kyllini": "Κυλλήνη",
    "igoumenitsa": "Ηγουμενίτσα",
    "volos": "Βόλος",
-   "keramoti": "Κεραμωτή"
+   "keramoti": "Κεραμωτή",
+   "kimi": "Κύμη",
+   "dedeagac": "Αλεξανδρούπολη",
+   "kavala": "Καβάλα",
+   "neapoli": "Νεάπολη"
   },
   "dur": [
    [
@@ -539,7 +585,7 @@
    "Keramoti'den kısa feribot (Kavala'dan Prinos'a da)": "Σύντομο πλοίο από την Κεραμωτή (και Καβάλα–Πρίνος)",
    "Karayolu, yaklaşık 4 saat": "Οδικώς, περίπου 4 ώρες",
    "Karayolu ya da Atina–Korfu uçağı": "Οδικώς ή πτήση Αθήνα–Κέρκυρα",
-   "Karayolu uzun; Kavala'ya uçak daha pratik": "Μεγάλη οδική διαδρομή· η πτήση προς Καβάλα είναι πιο πρακτική",
+   "Karayolu uzun; Kavala'ya uçak daha pratik": "Μεγάλη οδική απόσταση· η πτήση για Καβάλα είναι πιο πρακτική",
    "Atina çevresinde, karayolu ~45 dk": "Κοντά στην Αθήνα, περίπου 45 λ. οδικώς",
    "Atina çevresinde, karayolu ~1 saat": "Κοντά στην Αθήνα, περίπου 1 ώρα οδικώς",
    "Karystia, Hellenic Seaways · 1 sa · tüm yıl, haftada 2–15": "Karystia, Hellenic Seaways · 1 ώ. · όλο τον χρόνο, 2–15 την εβδομάδα",
@@ -619,7 +665,23 @@
    "Yaz sezonu, haftalık; 2027 tarifesi henüz açıklanmadı": "Θερινή περίοδος, εβδομαδιαία· το πρόγραμμα του 2027 δεν έχει ακόμη ανακοινωθεί",
    "Yaz sezonu; 2027 tarifesi henüz açıklanmadı": "Θερινή περίοδος· το πρόγραμμα του 2027 δεν έχει ακόμη ανακοινωθεί",
    "Yaz sezonu; doğrulanmış tarife yok, gitmeden kontrol edin": "Θερινή περίοδος· χωρίς επιβεβαιωμένο πρόγραμμα, ελέγξτε πριν ταξιδέψετε",
-   "Yıl boyu; kışın da günde 1–2 sefer": "Όλο τον χρόνο· 1–2 την ημέρα ακόμη και τον χειμώνα"
+   "Yıl boyu; kışın da günde 1–2 sefer": "Όλο τον χρόνο· 1–2 την ημέρα ακόμη και τον χειμώνα",
+   "Tüm yıl; kışın günde ~1, geçen yaz günde 4–6": "Όλο τον χρόνο· ~1 την ημέρα τον χειμώνα, 4–6 την ημέρα το περασμένο καλοκαίρι",
+   "Tüm yıl; kışın günde ~1, geçen yaz günde 4–5": "Όλο τον χρόνο· ~1 την ημέρα τον χειμώνα, 4–5 την ημέρα το περασμένο καλοκαίρι",
+   "Tüm yıl; yazın günde 6–7, kışın ~3": "Όλο τον χρόνο· 6–7 την ημέρα το καλοκαίρι, ~3 τον χειμώνα",
+   "Kışın günde ~1; yaz tarifesi henüz yayımlanmadı": "~1 την ημέρα τον χειμώνα· το θερινό πρόγραμμα δεν έχει ακόμη δημοσιευθεί",
+   "Kışın günde 1–2; yaz tarifesi henüz yayımlanmadı": "1–2 την ημέρα τον χειμώνα· το θερινό πρόγραμμα δεν έχει ακόμη δημοσιευθεί",
+   "Tüm yıl; yazın günde ~2, kışın ~1": "Όλο τον χρόνο· ~2 την ημέρα το καλοκαίρι, ~1 τον χειμώνα",
+   "Tüm yıl; yazın günde ~5, kışın ~2": "Όλο τον χρόνο· ~5 την ημέρα το καλοκαίρι, ~2 τον χειμώνα",
+   "Tüm yıl; kışın haftada ~7, geçen yaz haftada 8–11": "Όλο τον χρόνο· ~7 την εβδομάδα τον χειμώνα, 8–11 την εβδομάδα το περασμένο καλοκαίρι",
+   "Karayolu, yaklaşık 2,5 saat": "Οδικώς, περίπου 2,5 ώρες",
+   "Karayolu, yaklaşık 5 saat": "Οδικώς, περίπου 5 ώρες",
+   "Karayolu uzun; Dedeağaç'a uçak daha pratik": "Μεγάλη οδική απόσταση· η πτήση για Αλεξανδρούπολη είναι πιο πρακτική",
+   "Karayolu, yaklaşık 1 saat": "Οδικώς, περίπου 1 ώρα",
+   "Kavala'dan feribot": "Πλοίο από Καβάλα",
+   "Lavrio'dan feribot (Agios Efstratios üzerinden)": "Πλοίο από Λαύριο (μέσω Αγίου Ευστρατίου)",
+   "Igoumenitsa'dan feribot": "Πλοίο από Ηγουμενίτσα",
+   "Neapoli'den feribot (Diakofti limanı)": "Πλοίο από Νεάπολη (λιμάνι Διακοφτίου)"
   },
   "lang": "el"
  }

@@ -1526,6 +1526,10 @@
    [
     "Klissidi",
     "A beach taverna by the harbour."
+   ],
+   [
+    "Agios Nikolaos harbour",
+    "Fresh fish while you wait for the ferry."
    ]
   ],
   "lez": [
@@ -1540,7 +1544,7 @@
   ],
   "zaman": "June–September",
   "ul": "1 h 20 min from Santorini; a long route from Piraeus.",
-  "h": "o0kzd1"
+  "h": "1afrxjn"
  },
  "amorgos": {
   "sum": "The island of The Big Blue: Hozoviotissa Monastery clinging to the cliff, deep blue sea and some of the best walking in the Aegean.",
@@ -1604,6 +1608,10 @@
    [
     "Livadi",
     "A long walk to a deserted cove."
+   ],
+   [
+    "Fokospilia",
+    "A seal cave and cove reached by boat."
    ]
   ],
   "ye": [
@@ -1614,6 +1622,10 @@
    [
     "Mersini",
     "A village taverna by the spring."
+   ],
+   [
+    "Kalotaritissa",
+    "Food and coffee in the small northern village."
    ]
   ],
   "lez": [
@@ -1628,7 +1640,7 @@
   ],
   "zaman": "June–September",
   "ul": "1–3.5 hours from Naxos (Small Cyclades Lines, Blue Star).",
-  "h": "x4kfu7"
+  "h": "g5qgft"
  },
  "kufonisia": {
   "sum": "Star of the Small Cyclades: turquoise coves, a flat island to explore by bike and a coastal footpath.",
@@ -1692,6 +1704,10 @@
    [
     "Tsigouri",
     "The easiest beach to reach."
+   ],
+   [
+    "Panagia Akathi",
+    "The white church in the middle of the island and the view from the path."
    ]
   ],
   "ye": [
@@ -1702,6 +1718,10 @@
    [
     "Chora",
     "Tavernas on the village square."
+   ],
+   [
+    "Messaria",
+    "Village bakery and meze."
    ]
   ],
   "lez": [
@@ -1716,7 +1736,7 @@
   ],
   "zaman": "June–September",
   "ul": "1 h 20 min – 1 h 45 min from Naxos.",
-  "h": "3ry0t3"
+  "h": "9s88zj"
  },
  "iraklia": {
   "sum": "The largest of the Small Cyclades: the stalactite cave of Agios Ioannis and goat paths.",
@@ -1732,6 +1752,10 @@
    [
     "Alimia bay",
     "A wartime seaplane wreck under the water."
+   ],
+   [
+    "Papas peak",
+    "A short walk to the island's summit with views over the Small Cyclades."
    ]
   ],
   "ye": [
@@ -1742,6 +1766,10 @@
    [
     "Panagia",
     "A village taverna."
+   ],
+   [
+    "Livadi",
+    "A taverna overlooking the beach."
    ]
   ],
   "lez": [
@@ -1756,7 +1784,7 @@
   ],
   "zaman": "June–September",
   "ul": "1–1.5 hours from Naxos.",
-  "h": "1uklzaq"
+  "h": "kquq7a"
  },
  "kalimnos": {
   "sum": "The island of sponge divers and a world-famous rock-climbing destination, with colourful Pothia harbour.",
@@ -1916,6 +1944,10 @@
    [
     "Aspronisia",
     "A caique trip around the islets."
+   ],
+   [
+    "Panagia tou Charou",
+    "The small church that is the island's emblem."
    ]
   ],
   "ye": [
@@ -1926,6 +1958,10 @@
    [
     "Katsadia",
     "A beach taverna."
+   ],
+   [
+    "Platis Gialos",
+    "A taverna at the head of the shallow bay."
    ]
   ],
   "lez": [
@@ -1940,7 +1976,7 @@
   ],
   "zaman": "June–September",
   "ul": "20–40 minutes from Patmos; links to Leros and Kos.",
-  "h": "1q6gbko"
+  "h": "sx6zan"
  },
  "agathonisi": {
   "sum": "A far-flung island of a few hundred people near the Didim coast; for those who want to switch off completely.",
@@ -1956,12 +1992,24 @@
    [
     "Footpaths",
     "Short walks between the hamlets."
+   ],
+   [
+    "Katholiko",
+    "A small village in the east with ancient remains."
    ]
   ],
   "ye": [
    [
     "Agios Georgios harbour",
     "A handful of family tavernas."
+   ],
+   [
+    "Megalo Chorio",
+    "Kafeneio and home cooking in the hilltop village."
+   ],
+   [
+    "Tsangari",
+    "Summer taverna on the cove."
    ]
   ],
   "lez": [
@@ -1976,7 +2024,7 @@
   ],
   "zaman": "June–September",
   "ul": "1–1.5 hours from Patmos; link to Samos (Pythagorio).",
-  "h": "12rgfsi"
+  "h": "73qkb1"
  },
  "astipalea": {
   "sum": "A butterfly-shaped island whose hilltop Venetian castle and windmills make it look Cycladic, though it belongs to the Dodecanese.",
@@ -2088,6 +2136,10 @@
    [
     "Agios Mamas",
     "A clifftop chapel."
+   ],
+   [
+    "Agia Marina",
+    "A village known for its cave and its festival."
    ]
   ],
   "ye": [
@@ -2098,6 +2150,10 @@
    [
     "Emporios",
     "A small harbour restaurant."
+   ],
+   [
+    "Panagia",
+    "Meze at the village kafeneio."
    ]
   ],
   "lez": [
@@ -2112,7 +2168,7 @@
   ],
   "zaman": "June–September",
   "ul": "1 h 15 min from Karpathos; links to Rhodes and Crete.",
-  "h": "17qpz38"
+  "h": "189l3g3"
  },
  "simi": {
   "sum": "Across from Datça, with one of the most photogenic harbours in the Aegean, lined with colourful neoclassical mansions.",
@@ -2190,6 +2246,10 @@
    [
     "Megalo Chorio",
     "A village taverna."
+   ],
+   [
+    "Eristos",
+    "Beach taverna."
    ]
   ],
   "lez": [
@@ -2204,7 +2264,7 @@
   ],
   "zaman": "April–June, September–October",
   "ul": "2–4 hours from Rhodes.",
-  "h": "16jiuh0"
+  "h": "1ouvqzr"
  },
  "nisiros": {
   "sum": "An island where you can walk inside an active volcanic crater; colourful Mandraki village.",
@@ -2268,12 +2328,24 @@
    [
     "Alimia",
     "By caique to an uninhabited island."
+   ],
+   [
+    "Island walk",
+    "A path to Kania bay and the Agios Ioannis monastery."
    ]
   ],
   "ye": [
    [
     "Emporio harbour",
     "Harbour tavernas."
+   ],
+   [
+    "Pondamos",
+    "Beachside taverna."
+   ],
+   [
+    "Emporio square",
+    "Cafés and sweet shops by the clock tower."
    ]
   ],
   "lez": [
@@ -2288,7 +2360,7 @@
   ],
   "zaman": "May–October",
   "ul": "1–2 hours from Rhodes; boats also from Kamiros Skala.",
-  "h": "17ahxv1"
+  "h": "1i1xzxi"
  },
  "meis": {
   "sum": "Right across from Kaş: a colourful harbour, the Blue Cave and the easternmost point of Greece.",
@@ -2304,12 +2376,24 @@
    [
     "The harbour",
     "A stroll among the colourful houses."
+   ],
+   [
+    "Paleokastro",
+    "A walk to the ancient fort and views over Kaş."
    ]
   ],
   "ye": [
    [
     "Harbour tavernas",
     "Fish and meze."
+   ],
+   [
+    "Mandraki",
+    "Taverna on the cove behind the castle."
+   ],
+   [
+    "Harbour square",
+    "Cafés and sweet shops."
    ]
   ],
   "lez": [
@@ -2324,6 +2408,534 @@
   ],
   "zaman": "May–October",
   "ul": "Short boat from Kaş; 3.5–5 hours from Rhodes.",
-  "h": "1w2iwrx"
+  "h": "12sbhko"
+ },
+ "skopelos": {
+  "sum": "A green island covered in pine forest, with the Agios Ioannis chapel from Mamma Mia! and a white Chora spilling down to the harbour. Quieter than Skiathos.",
+  "yap": [
+   [
+    "Agios Ioannis Kastri",
+    "Climb 200 steps to the clifftop chapel where the Mamma Mia! wedding was filmed."
+   ],
+   [
+    "Chora (Skopelos town)",
+    "White houses rising from the harbour like an amphitheatre, with more than a hundred churches."
+   ],
+   [
+    "Monastery walk",
+    "A path through pine forest to the monasteries on Mount Palouki."
+   ],
+   [
+    "Glossa",
+    "The second port village in the north, with sunset views."
+   ]
+  ],
+  "ye": [
+   [
+    "Skopelos harbour",
+    "Ouzeries and tavernas along the waterfront."
+   ],
+   [
+    "Glossa",
+    "Local tavernas on the village square."
+   ],
+   [
+    "Agnontas",
+    "Fish tavernas on the bay."
+   ]
+  ],
+  "lez": [
+   "Skopelos cheese pie",
+   "Plum spoon sweet",
+   "Honeyed almonds"
+  ],
+  "plaj": [
+   "Kastani",
+   "Milia",
+   "Panormos"
+  ],
+  "zaman": "June and September",
+  "ul": "Ferries from Volos and Skiathos; the nearest airport is on Skiathos.",
+  "h": "1hik5dd"
+ },
+ "alonisos": {
+  "sum": "A quiet island in the middle of Europe's largest marine park: Mediterranean monk seals, clear coves and an old hilltop Chora.",
+  "yap": [
+   [
+    "National Marine Park boat trip",
+    "Around Kyra Panagia and Piperi; with luck, a Mediterranean monk seal."
+   ],
+   [
+    "Old Chora",
+    "The stone hilltop village and its views over the island."
+   ],
+   [
+    "Shipwreck information centre",
+    "Presenting the ancient Peristera wreck."
+   ],
+   [
+    "Footpaths",
+    "Waymarked trails linking villages and coves."
+   ]
+  ],
+  "ye": [
+   [
+    "Patitiri harbour",
+    "Fish and meze restaurants."
+   ],
+   [
+    "Old Chora",
+    "Village tavernas with a view."
+   ],
+   [
+    "Steni Vala",
+    "Fishermen's tavernas on a small bay."
+   ]
+  ],
+  "lez": [
+   "Alonissos cheese pie",
+   "Fresh tuna",
+   "Thyme honey"
+  ],
+  "plaj": [
+   "Agios Dimitrios",
+   "Leftos Gialos",
+   "Milia"
+  ],
+  "zaman": "June to September",
+  "ul": "Ferries from Volos and Skiathos; 25–30 min to Skopelos.",
+  "h": "9ee08b"
+ },
+ "skiros": {
+  "sum": "The largest and simplest of the Sporades: a Chora on a rocky hill, half-wild Skyros ponies and distinctive local crafts.",
+  "yap": [
+   [
+    "Chora and the Byzantine castle",
+    "The white village climbing the hill and the Agios Georgios monastery."
+   ],
+   [
+    "Rupert Brooke memorial",
+    "The English poet's grave on the island and his statue in the square."
+   ],
+   [
+    "Skyros ponies",
+    "Meet the small horses unique to the island."
+   ],
+   [
+    "Faltaits Museum",
+    "Wood carving and a traditional Skyros house."
+   ]
+  ],
+  "ye": [
+   [
+    "Chora main street",
+    "Ouzeries and cafés."
+   ],
+   [
+    "Linaria",
+    "Harbour tavernas."
+   ],
+   [
+    "Molos",
+    "Beach tavernas."
+   ]
+  ],
+  "lez": [
+   "Goat stew",
+   "Skyros cheese",
+   "Lobster pasta"
+  ],
+  "plaj": [
+   "Atsitsa",
+   "Agios Petros",
+   "Molos"
+  ],
+  "zaman": "June and September",
+  "ul": "Ferry from Kymi (1 h 40 min); flights from Athens.",
+  "h": "ntcjv2"
+ },
+ "poros": {
+  "sum": "An hour from Athens and just 200 metres from the Peloponnese: a green, relaxed weekend island known for its clock tower.",
+  "yap": [
+   [
+    "Clock tower",
+    "Climb to the town's landmark for the view."
+   ],
+   [
+    "Zoodochos Pigi Monastery",
+    "An 18th-century monastery in the pine forest."
+   ],
+   [
+    "Temple of Poseidon",
+    "Remains of the ancient sanctuary in the middle of the island."
+   ],
+   [
+    "Over to Galatas",
+    "A few minutes by water taxi to the mainland; lemon groves."
+   ]
+  ],
+  "ye": [
+   [
+    "Along the harbour",
+    "Fish tavernas and cafés."
+   ],
+   [
+    "Askeli",
+    "Beach tavernas."
+   ],
+   [
+    "Galatas",
+    "Local restaurants across the strait."
+   ]
+  ],
+  "lez": [
+   "Fresh fish",
+   "Lemon spoon sweet",
+   "Almond biscuits"
+  ],
+  "plaj": [
+   "Askeli",
+   "Love Bay",
+   "Neorio"
+  ],
+  "zaman": "May to October",
+  "ul": "About 1 hour by ferry from Piraeus; connections to Hydra and Spetses.",
+  "h": "130x7rl"
+ },
+ "spetses": {
+  "sum": "An elegant island with almost no cars, explored by horse carriage and bicycle; captains' mansions and the story of Bouboulina.",
+  "yap": [
+   [
+    "Bouboulina Museum",
+    "The mansion of the heroine of the 1821 revolution."
+   ],
+   [
+    "Old harbour",
+    "Wooden boatyards and an evening stroll."
+   ],
+   [
+    "Round-the-island bike ride",
+    "About 25 km along the coast road."
+   ],
+   [
+    "Armata festival",
+    "A re-enacted sea battle and fireworks in September."
+   ]
+  ],
+  "ye": [
+   [
+    "Dapia",
+    "Cafés and tavernas on the main harbour."
+   ],
+   [
+    "Old harbour",
+    "Fish restaurants for dinner."
+   ],
+   [
+    "Agioi Anargyroi",
+    "Beach taverna."
+   ]
+  ],
+  "lez": [
+   "Baked fish Spetses style",
+   "Amygdalota",
+   "Seafood"
+  ],
+  "plaj": [
+   "Agioi Anargyroi",
+   "Zogeria",
+   "Agia Paraskevi"
+  ],
+  "zaman": "May–June, September",
+  "ul": "About 2 hours by ferry from Piraeus; 30 min to Hydra.",
+  "h": "1dqrr57"
+ },
+ "ikarya": {
+  "sum": "The island of long life: village festivals that go on late into the night, hot springs and a wild coastline.",
+  "yap": [
+   [
+    "Panigyria",
+    "Traditional village festivals with music and dancing all summer."
+   ],
+   [
+    "Seychelles beach",
+    "A turquoise cove among the rocks."
+   ],
+   [
+    "Christos Raches",
+    "A mountain village that wakes up at night and sleeps by day."
+   ],
+   [
+    "Therma",
+    "Hot springs and natural pools."
+   ]
+  ],
+  "ye": [
+   [
+    "Armenistis",
+    "Tavernas facing the sunset."
+   ],
+   [
+    "Christos Raches",
+    "Meze on the village square."
+   ],
+   [
+    "Evdilos",
+    "Harbour tavernas."
+   ]
+  ],
+  "lez": [
+   "Soufiko (vegetable stew)",
+   "Ikarian wine",
+   "Thyme honey"
+  ],
+  "plaj": [
+   "Seychelles",
+   "Nas",
+   "Messakti"
+  ],
+  "zaman": "July–August for festivals; June and September",
+  "ul": "Ferries from Piraeus (Evdilos and Agios Kirykos); 1 h 20 min – 3 h to Samos.",
+  "h": "1k31piy"
+ },
+ "limni": {
+  "sum": "A flat, volcanic island facing the Dardanelles: sand dunes, Myrina beneath its castle and ancient Poliochni.",
+  "yap": [
+   [
+    "Myrina castle",
+    "The castle above town, with deer roaming free."
+   ],
+   [
+    "Ammothines dunes",
+    "Desert-like sand dunes at Gomati."
+   ],
+   [
+    "Poliochni",
+    "An ancient town counted among the oldest settlements in Europe."
+   ],
+   [
+    "Kabeirion",
+    "Sanctuary of the mysterious Kabeiroi cult."
+   ]
+  ],
+  "ye": [
+   [
+    "Myrina harbour",
+    "Fish and meze restaurants."
+   ],
+   [
+    "Romeikos Gialos",
+    "Cafés with castle views."
+   ],
+   [
+    "Kontias",
+    "Village tavernas."
+   ]
+  ],
+  "lez": [
+   "Kalathaki cheese",
+   "Muscat wine",
+   "Flomaria pasta"
+  ],
+  "plaj": [
+   "Platy",
+   "Keros",
+   "Gomati"
+  ],
+  "zaman": "June to September",
+  "ul": "Ferries from Kavala and Lavrio; flights from Athens.",
+  "h": "1rt0aod"
+ },
+ "semadirek": {
+  "sum": "A wild island whose mountains rise straight out of the sea, with waterfalls and plane trees; where the Winged Victory of Samothrace was found.",
+  "yap": [
+   [
+    "Sanctuary of the Great Gods",
+    "The ancient sanctuary where the Winged Victory (Nike) was found."
+   ],
+   [
+    "Fonias waterfalls",
+    "A forest walk to natural pools."
+   ],
+   [
+    "Chora",
+    "A traditional village on the hillside."
+   ],
+   [
+    "Mount Saos",
+    "A tough climb to a summit of more than 1,600 metres."
+   ]
+  ],
+  "ye": [
+   [
+    "Therma",
+    "Tavernas under the plane trees."
+   ],
+   [
+    "Chora",
+    "Goat dishes on the village square."
+   ],
+   [
+    "Kamariotissa",
+    "Harbour restaurants."
+   ]
+  ],
+  "lez": [
+   "Roast goat",
+   "Loukoumades",
+   "Mountain tea"
+  ],
+  "plaj": [
+   "Pachia Ammos",
+   "Kipos",
+   "Vatos"
+  ],
+  "zaman": "June to September",
+  "ul": "Ferry from Alexandroupoli, 1 h 45 min.",
+  "h": "1n3gvzc"
+ },
+ "itaka": {
+  "sum": "Odysseus's homeland: olive-covered hills, small fishing harbours and clear coves far from the crowds.",
+  "yap": [
+   [
+    "Vathy",
+    "The capital, built around a natural harbour."
+   ],
+   [
+    "Kioni and Frikes",
+    "Picturesque fishing villages."
+   ],
+   [
+    "In Homer's footsteps",
+    "The Arethusa spring and the remains of the \"School of Homer\"."
+   ],
+   [
+    "Anogi",
+    "A mountain village with a Byzantine church among giant boulders."
+   ]
+  ],
+  "ye": [
+   [
+    "Vathy harbour",
+    "Waterfront tavernas."
+   ],
+   [
+    "Kioni",
+    "Harbour tavernas."
+   ],
+   [
+    "Frikes",
+    "Fish restaurants."
+   ]
+  ],
+  "lez": [
+   "Rovani (rice sweet)",
+   "Savoro (marinated fish)",
+   "Ithacan wine"
+  ],
+  "plaj": [
+   "Gidaki",
+   "Filiatro",
+   "Agios Ioannis"
+  ],
+  "zaman": "May–June, September",
+  "ul": "Ferries from Kefalonia (Sami); also from Astakos and Patras.",
+  "h": "1ogogzz"
+ },
+ "paksos": {
+  "sum": "A small, olive-covered island south of Corfu: the colourful harbour of Gaios and sea caves along the west coast.",
+  "yap": [
+   [
+    "Gaios",
+    "Venetian-era houses facing the harbour."
+   ],
+   [
+    "West coast caves",
+    "By boat to the Ortholithos rock and the blue caves."
+   ],
+   [
+    "Antipaxos",
+    "Day trip to the neighbouring island and its turquoise coves."
+   ],
+   [
+    "Lakka and Longos",
+    "Quiet harbour villages in the north."
+   ]
+  ],
+  "ye": [
+   [
+    "Gaios",
+    "Tavernas on the harbour."
+   ],
+   [
+    "Lakka",
+    "Restaurants overlooking the bay."
+   ],
+   [
+    "Longos",
+    "Waterside fish tavernas."
+   ]
+  ],
+  "lez": [
+   "Paxos olive oil",
+   "Fresh fish",
+   "Sardines"
+  ],
+  "plaj": [
+   "Voutoumi (Antipaxos)",
+   "Monodendri",
+   "Kipiadi"
+  ],
+  "zaman": "June and September",
+  "ul": "Ferries from Corfu; also from Igoumenitsa.",
+  "h": "sw6xwn"
+ },
+ "kitira": {
+  "sum": "South of the Peloponnese, the island where Aphrodite was said to be born: a hilltop castle at Chora, waterfalls and quiet coves. Administratively part of Attica, historically one of the Ionian islands.",
+  "yap": [
+   [
+    "Chora castle",
+    "The Venetian castle and views over Kapsali bay."
+   ],
+   [
+    "Mylopotamos and Fonissa waterfall",
+    "Watermills and a natural pool."
+   ],
+   [
+    "Agia Sofia cave",
+    "A cave church with frescoes."
+   ],
+   [
+    "Avlemonas",
+    "A white fishing village with a small Venetian fort."
+   ]
+  ],
+  "ye": [
+   [
+    "Kapsali",
+    "Tavernas overlooking the bay."
+   ],
+   [
+    "Chora",
+    "Restaurants below the castle."
+   ],
+   [
+    "Avlemonas",
+    "Fish tavernas."
+   ]
+  ],
+  "lez": [
+   "Kythira honey",
+   "Rozolio liqueur",
+   "Fatourada liqueur"
+  ],
+  "plaj": [
+   "Kaladi",
+   "Kapsali",
+   "Melidoni"
+  ],
+  "zaman": "June and September",
+  "ul": "Ferries from Neapoli (Diakofti port); also from Kissamos on Crete; flights from Athens.",
+  "h": "11yuir8"
  }
 }
