@@ -15,6 +15,7 @@ Site üç dilde yayınlanır: Türkçe (ana dil, `/`), İngilizce (`/en/`), Yuna
 Uyarı listesi boş değilken yayınlama: çevirisi eski kalan sayfalar İngilizce ve Yunanca sürümde eski bilgiyi gösterir.
 
 ## Notlar
+- Öneriler bölümü (`/oneriler/`, en: `/en/ideas/`, el: `/el/protaseis/`) `src/i18n/ideas.json` dosyasından üretilir: rotaların durakları `trips` altında, metinler `lang.tr/en/el` altında. Bu dosyada çeviri uyarısı yok; bir dili değiştirirsen diğer ikisini de aynı anda güncelle. Kapıda vize bilgisi (ipuçları) her yıl Mart sonunda kontrol edilmeli.
 - Feribot hattı sayfaları (`/feribot/<kalkış>-<varış>/`, en: `/en/ferries/`, el: `/el/ploia/`) `R`, `PR` ve `TRR` listelerinden otomatik üretilir; yeni hat eklemek için yalnızca veriye satır ekle.
 - Türk feribot firmalarının resmî siteleri `src/data.js` içindeki `OPU` listesinde.
 - Paylaşım görselleri `src/static/og/<ada>.jpg`; yeni ada eklenirse görseli de üret.
