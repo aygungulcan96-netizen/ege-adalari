@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ege'nin Adaları</title>
+<title>Yunan adaları haritası: Kiklad, Onikiada ve feribot rotaları | Ege'nin Adaları</title>
+<meta name="description" content="Ege'nin 50 Yunan adası tek haritada: ne yapılır, nerede yenir, plajlar, adalar arası feribotlar ve Türkiye limanlarından ulaşım.">
+<link rel="canonical" href="__SITE__/">
+<meta property="og:title" content="Ege'nin Adaları: Yunan adaları haritası"><meta property="og:type" content="website"><meta property="og:url" content="__SITE__/"><meta property="og:locale" content="tr_TR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -29,12 +32,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top{background:var(--sea);color:#fff;padding-bottom:0}
 .top .in{max-width:1320px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
 .top h1{font-size:clamp(34px,5vw,52px)}
+.topnav{max-width:1320px;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:flex-end}
+.topnav a{color:#dbe8f8;text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}.topnav a:hover{color:#fff}
 .top p{margin:6px 0 0;max-width:60ch;color:#dbe8f8}
 .chips{display:flex;flex-wrap:wrap;gap:8px;max-width:1320px;margin:18px auto 0;padding-bottom:18px}
 .chip{border:1.5px solid #ffffff66;background:transparent;color:#fff;border-radius:99px;padding:9px 16px;min-height:44px;font-weight:600;font-size:14px}
 .chip[aria-pressed=true]{background:#fff;color:var(--sea);border-color:#fff}
 </style>
 <header class="band top">
+  <nav class="topnav" aria-label="Ana menü"><a href="/adalar/">Bütün adalar</a><a href="#rota">Rota planlayıcı</a><a href="/hakkinda/">Hakkında</a><a href="/iletisim/">İletişim</a></nav>
   <div class="in">
     <div>
       <h1>Ege'nin adaları</h1>
@@ -112,6 +118,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sb{padding:22px clamp(18px,4vw,32px) 40px}
 .sb .kick{color:var(--pink);font-weight:700;font-size:14px}
 .sb h2{font-size:clamp(34px,6vw,46px);margin:4px 0 2px}
+.pagelink{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--pink)}
 .sb .gr{color:var(--soft);font-size:15px}
 .sb .sum{font-size:17px;margin:14px 0 6px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
@@ -180,353 +187,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <style>
 .foot{background:var(--sea);color:#dbe8f8;font-size:14px;margin-top:20px}
+.foot a{color:#fff}.foot .allisl{margin:14px auto;font-size:13px;line-height:1.9;display:block}.foot .allisl a{color:#dbe8f8;margin-right:12px;white-space:nowrap}
 .foot .in{max-width:1320px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 </style>
-<footer class="band foot"><div class="in"><span>Ege'nin adaları · kişisel gezi rehberi</span><span>Harita verisi: Natural Earth</span></div></footer>
+<footer class="band foot"><div class="in"><span><b>Ege'nin adaları</b> · Türkiye'den Yunan adalarına bağımsız gezi rehberi</span><span><a href="/adalar/">Bütün adalar</a> · <a href="/hakkinda/">Hakkında</a> · <a href="/iletisim/">İletişim</a> · <a href="/gizlilik/">Gizlilik ve çerezler</a></span></div>
+<div class="in allisl">__ALLISL__</div>
+<div class="in"><span>Harita verisi: Natural Earth · Feribot verisi: gtp.gr ve feribot şirketleri</span></div></footer>
 
 <script id="geo" type="application/json">__GEO__</script>
 <script id="adj" type="application/json">__ADJ__</script>
 <script>
 {
 const G=JSON.parse(document.getElementById('geo').textContent);
-const GR={kik:'Kiklad',dod:'Onikiada',gir:'Girit',onik:'İyon',kege:'Kuzey Ege',sar:'Sarónik',spo:'Sporad'};
-// [id, ad, uluslararası ad, grup, imza, etiket yönü, renkler[gökyüzü, deniz, kara], özet, yapılacaklar, yeme-içme, lezzetler, plajlar, en iyi zaman, ulaşım]
-const D=[
-['santorini','Santorini','Σαντορίνη · Thira','kik','dome','r',['#ffb58a','#1e62b5','#f4ede2'],'Volkanik kalderanın kenarına tünemiş beyaz köyler, mavi kubbeler ve dünyanın en ünlü gün batımı. Kalabalıktır ama hak eder.',
- [['Fira–Oia yürüyüşü','Kaldera kenarı boyunca yaklaşık 10 km; sabah erken başlayın.'],['Oia\'da gün batımı','Kale kalıntısı en kalabalık nokta; Imerovigli\'deki Skaros Kayası daha sakin.'],['Akrotiri antik kenti','Kül altında kalmış Tunç Çağı kasabası, "Ege\'nin Pompeii\'si".'],['Kaldera tekne turu','Nea Kameni volkanında yürüyüş ve sıcak su kaynaklarında yüzme.'],['Şarap tadımı','Asirtiko üzümü ve sepet biçimli asmalar; Santo Wines ya da Venetsanos.']],
- [['Ammoudi Koyu','Oia\'nın altındaki balık tavernaları; Sunset Ammoudi ve Katina klasik.'],['Metaxi Mas, Exo Gonia','Köy içinde Girit esintili meze; rezervasyon şart.'],['Pyrgos köyü','Kalabalıktan uzak tavernalar ve kale tepesinden manzara.']],
- ['Fava','Domatokeftedes (domates köftesi)','Beyaz patlıcan','Vinsanto tatlı şarabı'],
- ['Kırmızı Plaj','Perissa (siyah kum)','Vlychada'],'Mayıs–Haziran, Eylül–Ekim','Atina\'dan uçak ya da Pire\'den 5–8 saatlik feribot.'],
-['mikonos','Mikonos','Μύκονος · Mykonos','kik','mill','r',['#ffd27a','#1a6fc4','#f7f2e8'],'Yel değirmenleri, Küçük Venedik\'in denize sarkan balkonları ve sabaha kadar süren gece hayatı. Pahalı ama enerjisi eşsiz.',
- [['Kato Mili yel değirmenleri','Gün batımında Küçük Venedik\'ten yürüyerek.'],['Hora sokakları','Labirent gibi beyaz sokaklarda kaybolun; Paraportiani Kilisesi.'],['Delos adası','30 dakikalık tekneyle UNESCO listesindeki antik kutsal ada.'],['Plaj kulüpleri','Psarou ve Paradise\'ta günbatımı partileri.']],
- [['Kiki\'s Tavern, Agios Sostis','Elektriksiz, tabelasız ızgara taverna; sıra beklenir.'],['Niko\'s Taverna, Hora','Limandaki köklü balık tavernası.'],['Fokos Taverna','Adanın kuzeyinde, sakin koyda ev yemekleri.']],
- ['Kopanisti peyniri','Louza (kurutulmuş domuz filetosu)','Amygdalota (badem kurabiyesi)'],
- ['Agios Sostis','Psarou','Fokos'],'Haziran ve Eylül','Atina\'dan uçak; Pire veya Rafina\'dan feribot (2,5–5 saat).'],
-['girit','Girit','Κρήτη · Kriti','gir','castle','r',['#ffc48f','#1b67b8','#e8dcc4'],'Yunanistan\'ın en büyük adası tek başına bir ülke gibi: Minos sarayları, Venedik limanları, dağ köyleri ve kıyı boyunca bitmeyen plajlar.',
- [['Knossos Sarayı','Minos uygarlığının merkezi; ardından Heraklion Arkeoloji Müzesi.'],['Hanya eski limanı','Venedik deniz feneri ve Osmanlı Küçük Hasan Paşa Camii.'],['Samaria Kanyonu','16 km\'lik yürüyüş, Mayıs–Ekim arası açık.'],['Balos ve Gramvousa','Kissamos\'tan tekneyle lagün ve Venedik kalesi.'],['Rethimno','Fortezza kalesi ve minareli eski şehir.']],
- [['Hanya eski şehir','Tamam (eski hamam binasında) ve liman arkası tavernalar.'],['Peskesi, Heraklion','Unutulmuş Girit tariflerini yaşatan mutfak.'],['Dağ köyleri','Anogia\'da kuzu ve Archanes\'te köy tavernaları.']],
- ['Dakos','Kalitsounia (peynirli börek)','Antikristo kuzu','Raki (tsikoudia)'],
- ['Elafonisi (pembe kum)','Balos Lagünü','Vai palmiye plajı'],'Nisan–Haziran, Eylül–Ekim','Heraklion ve Hanya havalimanları; Pire\'den gece feribotu.'],
-['rodos','Rodos','Ρόδος · Rhodes','dod','castle','r',['#ffb27f','#1b62b2','#efe4d1'],'Şövalyeler sokağı, surlarla çevrili UNESCO eski şehri ve Lindos\'un beyaz evleri. Türkiye\'ye en yakın büyük ada.',
- [['Rodos eski şehri','Şövalyeler Sokağı ve Büyük Üstat Sarayı; Süleymaniye Camii.'],['Lindos Akropolü','Atena tapınağı ve aşağıda Aziz Pavlus Koyu.'],['Kelebekler Vadisi','Yaz aylarında binlerce kelebek, gölgeli patika.'],['Symi günübirlik','Renkli limanıyla komşu adaya tekne turu.']],
- [['Eski şehir arka sokakları','Ana meydandan uzaklaştıkça fiyat düşer, kalite artar.'],['Mavrikos, Lindos','Köyün meydanındaki köklü aile restoranı.'],['Koukos, Rodos şehri','Avlulu, çok katlı meyhane-kafe.']],
- ['Pitaroudia (nohut köftesi)','Melekouni (susamlı bal)','Souma (yerel rakı)'],
- ['Tsambika','Anthony Quinn Koyu','Prasonisi (rüzgâr sörfü)'],'Mayıs–Haziran, Eylül–Ekim','Marmaris\'ten 1 saat, Fethiye ve Bodrum\'dan feribot; Atina\'dan uçak.'],
-['korfu','Korfu','Κέρκυρα · Kerkyra','onik','castle','r',['#ffd39a','#16808f','#dbe7c9'],'Yemyeşil, Venedik ve İngiliz izleriyle dolu, İtalya\'ya bakan zarif bir ada. Eski şehri UNESCO listesinde.',
- [['Korfu eski şehri','Liston kemerleri, iki Venedik kalesi ve kriket sahası.'],['Achilleion Sarayı','İmparatoriçe Sisi\'nin yazlık sarayı.'],['Paleokastritsa','Manastır, mağaralar ve tekneyle koy gezisi.'],['Kuzeydoğu kıyısı','Agni, Kalami gibi balıkçı köyleri arasında yürüyüş.']],
- [['Agni Koyu','Su kenarında üç köklü taverna yan yana.'],['Etrusco, Kato Korakiana','Adanın en ünlü fine-dining adreslerinden.'],['Eski şehir','Liston\'un arka sokaklarında sofrito ve pastitsada.']],
- ['Sofrito','Pastitsada','Bourdeto (acılı balık)','Kumkuat likörü'],
- ['Paleokastritsa','Glyfada','Porto Timoni'],'Mayıs–Haziran, Eylül','Doğrudan uçuşlar; İtalya ve Igoumenitsa\'dan feribot.'],
-['kos','İstanköy','Κως · Kos','dod','castle','l',['#ffc08a','#1c6fbf','#eee5d3'],'Bisikletle gezilen düz yollar, Hipokrat\'ın adası ve Bodrum\'un tam karşısı. Uzun kumsallar ve sakin köyler.',
- [['Asklepion','Hipokrat\'ın tıp okulu kalıntıları, tepeden Bodrum manzarası.'],['Şövalyeler Kalesi','Liman girişindeki Neratzia kalesi.'],['Zia köyü','Dikeos dağı yamacında gün batımı.'],['Bisiklet turu','Şehir ve kıyı boyunca bisiklet yolları.']],
- [['Zia köyü tavernaları','Gün batımı manzaralı teraslar.'],['Kefalos','Kastri adacığına bakan balıkçılar.'],['Kos şehri eski bölüm','Hipokrat çınarı çevresindeki meyhaneler.']],
- ['Krasotiri (şarapta olgunlaşmış peynir)','Pougia (tatlı börek)','Taze balık'],
- ['Paradise Beach','Agios Stefanos','Tigaki'],'Mayıs–Ekim','Bodrum ve Turgutreis\'ten 30–60 dakikalık feribot.'],
-['zakintos','Zakintos','Ζάκυνθος · Zakynthos','onik','wreck','r',['#ffcf8a','#1497b5','#f2ead8'],'Batık gemili Navagio koyu, mavi mağaralar ve caretta carettalar. Turkuaz suyun en yoğun olduğu yer.',
- [['Navagio (Batık Koyu)','Denizden tekneyle; tepeden seyir noktası da var.'],['Mavi Mağaralar','Skinari burnundan küçük teknelerle.'],['Caretta gözlemi','Laganas körfezindeki koruma alanında, kurallara uyarak.'],['Keri deniz feneri','Batıdaki falezlerde gün batımı.']],
- [['Zakintos şehri','Solomos Meydanı çevresinde Venedik etkili mutfak.'],['Keri feneri kafeleri','Gün batımında manzara.'],['Kambi köyü','Falez tepesindeki tavernalar.']],
- ['Sartsa (sığır güveci)','Ladotiri peyniri','Mandolato (nugat)'],
- ['Navagio','Porto Limnionas','Gerakas'],'Mayıs–Haziran, Eylül','Doğrudan uçuşlar; Kyllini limanından 1 saatlik feribot.'],
-['kefalonya','Kefalonya','Κεφαλονιά · Kefalonia','onik','cliff','l',['#ffd7a6','#1590b8','#e9e1cd'],'İyon\'un en büyüğü: dramatik kıyılar, yeraltı gölleri ve sakin balıkçı köyleri. Kalabalıktan kaçanlar için.',
- [['Melissani Mağarası','Tavanı çökmüş mağarada öğle ışığında kayık turu.'],['Myrtos seyir noktası','Adanın simgesi olan koyun tepeden görünüşü.'],['Fiskardo ve Assos','Depremden kurtulmuş renkli köyler.'],['Robola şarabı','Omala vadisindeki kooperatifte tadım.']],
- [['Tassia, Fiskardo','Limanın en bilinen balık restoranı.'],['Assos','Küçük koydaki aile tavernaları.'],['Argostoli limanı','Balıkçı teknelerinin yanında taze balık.']],
- ['Kefalonya et turtası','Bakaliaros (morina)','Robola şarabı'],
- ['Myrtos','Antisamos','Xi (kırmızı kum)'],'Haziran ve Eylül','Doğrudan uçuşlar; Kyllini\'den feribot.'],
-['naxos','Naksos','Νάξος · Naxos','kik','temple','r',['#ffc896','#1d65b8','#efe3cc'],'Kikladlar\'ın en yeşil ve en büyüğü: dev mermer kapı, dağ köyleri ve upuzun kumsallar. Ailelere ve yemek severlere ideal.',
- [['Portara','Apollon Tapınağı\'nın dev mermer kapısında gün batımı.'],['Hora ve Kastro','Venedik kalesi içindeki sokaklar.'],['Dağ köyleri','Halki\'de kitron likörü, Apiranthos\'ta mermer sokaklar.'],['Zas Dağı','Kikladlar\'ın en yüksek zirvesine yürüyüş.']],
- [['Axiotissa, Kastraki','Yerel ürünlerle çiftlik usulü taverna.'],['Halki köyü','Vallindras kitron imalathanesi ve köy kafeleri.'],['Hora limanı','Balık tavernaları dizisi.']],
- ['Graviera peyniri','Naksos patatesi','Kitron likörü'],
- ['Plaka','Agios Prokopios','Mikri Vigla'],'Mayıs–Ekim','Pire\'den 4–6 saat feribot; küçük havalimanı.'],
-['paros','Paros','Πάρος · Paros','kik','boat','l',['#ffbf9b','#1f6cc0','#f6efe2'],'Mikonos\'un daha rahat kardeşi: Naoussa\'nın şirin limanı, mermer patikalar ve Antiparos\'a kısa tekne yolu.',
- [['Naoussa limanı','Balıkçı tekneleri arasında akşam yemeği.'],['Lefkes–Prodromos Bizans yolu','Mermer döşeli eski patika.'],['Antiparos','10 dakikalık feribotla mağara ve küçük köy.'],['Panagia Ekatontapiliani','Adanın 4. yüzyıl kökenli kilisesi.']],
- [['Naoussa limanı','Ahtapot ızgara ve uzo meyhaneleri.'],['Lefkes köyü','Dağ meydanında kahve ve taverna.'],['Parikia sahili','Gün batımı barları.']],
- ['Gouna (kurutulmuş uskumru)','Ahtapot ızgara','Souma'],
- ['Kolymbithres','Golden Beach','Santa Maria'],'Haziran ve Eylül','Pire\'den 3–5 saat feribot; küçük havalimanı.'],
-['lefkada','Lefkada','Λευκάδα · Lefkada','onik','cliff','r',['#ffd9a0','#13a0c0','#ece5d4'],'Köprüyle anakaraya bağlı ada; bembeyaz falezlerin dibinde Yunanistan\'ın en turkuaz plajları.',
- [['Porto Katsiki','Falez dibindeki koy; merdivenle iniliyor.'],['Tekne turu','Nidri\'den Skorpios, Meganisi ve mağaralara.'],['Rüzgâr sörfü','Vasiliki körfezi öğleden sonra rüzgârıyla ünlü.'],['Dimosari şelalesi','Nidri yakınında kısa yürüyüş.']],
- [['Agios Nikitas','Küçük köyde deniz kenarı tavernalar.'],['Lefkada şehri','Kanal boyunca meyhaneler.'],['Karya köyü','Dağ meydanında kuzu ve pane.']],
- ['Sofigadoura (et yahnisi)','Lefkada salamı','Mercimek (Eglouvi)'],
- ['Porto Katsiki','Egremni','Kathisma'],'Haziran ve Eylül','Preveze (Aktion) havalimanı, ardından köprü.'],
-['milos','Milos','Μήλος · Milos','kik','cliff','l',['#ffc39a','#1b78c2','#f2ece2'],'Ay yüzeyini andıran beyaz kayalar, renkli kayıkhaneler ve 70\'ten fazla plaj. Venüs heykeli burada bulundu.',
- [['Sarakiniko','Bembeyaz volkanik kayalar; gün doğumunda gidin.'],['Kleftiko tekne turu','Korsan mağaraları ve kaya kemerleri.'],['Klima köyü','Renkli kapılı balıkçı kayıkhaneleri.'],['Plaka\'da gün batımı','Kale tepesinden adanın üzerinden.']],
- [['Medusa, Mandrakia','Kayıkhanelerin yanında balık tavernası.'],['O! Hamos, Papikinou','Çiftlik ürünleriyle sevilen taverna.'],['Plaka','Akşam yürüyüşü ve meyhaneler.']],
- ['Pitarakia (peynirli börek)','Ladenia (pide)','Karpouzopita (karpuzlu tatlı)'],
- ['Sarakiniko','Firiplaka','Tsigrado'],'Haziran ve Eylül','Pire\'den 3–7 saat feribot; Atina\'dan küçük uçak.'],
-['ios','İos','Ίος · Ios','kik','dome','l',['#ffb08f','#1e66bc','#f4efe5'],'Gençlerin parti adası olarak bilinir ama sakin koyları, Homeros\'un mezarı ve beyaz Hora\'sı da var.',
- [['Hora','Tepedeki beyaz köy ve yel değirmenleri.'],['Homeros\'un mezarı','Kuzey ucunda efsanevi mezar alanı.'],['Skarkos','Tunç Çağı yerleşimi kalıntıları.'],['Gece hayatı','Hora\'nın dar sokaklarındaki barlar.']],
- [['Hora','Gece yarısına kadar açık tavernalar.'],['Mylopotas','Plaj kenarında öğle yemeği.'],['Manganari','Uzak koyda sakin taverna.']],
- ['Mizithra peyniri','Tsimetia (dolma çiçeği)','Kalogeraki peyniri'],
- ['Mylopotas','Manganari','Agia Theodoti'],'Haziran ve Eylül','Pire\'den 4–8 saat feribot; Santorini\'den kısa hat.'],
-['thasos','Taşoz','Θάσος · Thassos','kege','olive','r',['#ffd69e','#1b7aa8','#cfe0bc'],'Çam ormanlarıyla kaplı, zümrüt yeşili bir ada; mermer ocakları, dağ köyleri ve sakin plajlar.',
- [['Limenas antik kenti','Agora ve tiyatro, şehrin içinde.'],['Giola lagünü','Kayalar arasında doğal havuz.'],['Theologos köyü','Taş evli eski başkent.'],['Aliki','Antik mermer ocakları ve iki koy.']],
- [['Theologos','Kuzu çevirme yapan köy tavernaları.'],['Panagia köyü','Dere kenarında taverna ve bal.'],['Limenas limanı','Balık ve meze.']],
- ['Thasos balı','Siyah zeytin','Ceviz tatlısı'],
- ['Golden Beach','Paradise Beach','Marble Beach'],'Haziran–Eylül','Kavala ya da Keramoti\'den kısa feribot.'],
-['skiathos','İskiatos','Σκιάθος · Skiathos','spo','boat','l',['#ffd0a0','#168fb0','#cfe2c0'],'Çam ağaçlarının kumsala kadar indiği, 60\'ı aşkın plajlı küçük ve canlı ada. Mamma Mia\'nın çekildiği bölgede.',
- [['Bourtzi','Limandaki çamlı yarımadada gün batımı.'],['Lalaria tekne turu','Beyaz çakıllı koy ve mağaralar.'],['Kastro','Eski başkentin kalıntılarına yürüyüş.'],['Skopelos günübirlik','Komşu adaya kısa tekne yolu.']],
- [['Eski liman','Balıkçı tavernaları dizisi.'],['Papadiamantis sokağı','Kafe ve meze yerleri.'],['Koukounaries','Plaj kenarı tavernalar.']],
- ['Skopelos peynirli böreği','Erik tatlısı','Taze balık'],
- ['Koukounaries','Lalaria','Banana Beach'],'Haziran ve Eylül','Doğrudan uçuşlar; Volos\'tan feribot.'],
-['midilli','Midilli','Λέσβος · Lesvos','kege','castle','l',['#ffcd96','#1b6fb0','#dfe3c4'],'Ayvalık\'ın karşısında, zeytinlikler ve taş köylerle dolu büyük ada. Uzo, sardalya ve Molivos kalesi.',
- [['Molivos (Mithymna)','Bizans-Ceneviz kalesi ve taş sokaklar.'],['Taşlaşmış orman','Sigri\'deki milyonlarca yıllık fosil orman.'],['Plomari','Uzo imalathaneleri ve müzesi.'],['Ayasos','Dağ köyünde çömlekçiler.']],
- [['Skala Sikaminias','Küçük limanda balık tavernaları.'],['Molivos limanı','Gün batımı ve meze.'],['Kalloni','Ünlü sardalyanın yeri.']],
- ['Kalloni sardalyası','Ladotiri peyniri','Plomari uzosu'],
- ['Vatera','Petra','Tsonia'],'Mayıs–Ekim','Ayvalık ve Dikili\'den kısa feribot; Atina\'dan uçak.'],
-['sakiz','Sakız','Χίος · Chios','kege','temple','l',['#ffc792','#1c6db5','#e6dcc5'],'Çeşme\'nin hemen karşısı: sakız ağaçları, desenli duvarlı köyler ve Bizans mozaikleri. Hafta sonu kaçamağı için ideal.',
- [['Pirgi','Siyah-beyaz geometrik desenli (xysta) evler.'],['Mesta','Labirent gibi Ortaçağ köyü.'],['Nea Moni','UNESCO listesindeki Bizans manastırı ve mozaikleri.'],['Sakız Müzesi','Damla sakızının hikâyesi.']],
- [['Mesta meydanı','Kilise önünde köy tavernaları.'],['Kampos','Narenciye bahçeli konaklarda kahve.'],['Sakız limanı','Meyhaneler ve tatlıcılar.']],
- ['Damla sakızlı tatlılar','Mastiha likörü','Kampos mandalinası'],
- ['Mavra Volia (siyah çakıl)','Karfas','Agia Dynami'],'Nisan–Haziran, Eylül–Ekim','Çeşme\'den yaklaşık 30–45 dakikalık feribot.'],
-['sisam','Sisam','Σάμος · Samos','kege','temple','r',['#ffcb8e','#1a73b0','#d6e3c2'],'Pisagor\'un doğduğu yeşil ve dağlık ada; muskat şarabı, antik tüneller ve şelaleler. Kuşadası\'ndan kısa yol.',
- [['Pisagorio','UNESCO listesindeki liman kasabası.'],['Eupalinos Tüneli','Antik çağın mühendislik harikası.'],['Heraion','Hera Tapınağı kalıntıları.'],['Potami şelaleleri','Karlovasi yakınında yürüyüş ve yüzme.']],
- [['Kokkari','Balıkçı köyünde deniz kenarı tavernalar.'],['Pisagorio limanı','Meze ve balık.'],['Manolates köyü','Dağ köyünde taverna.']],
- ['Samos muskat şarabı','Revithada (nohut)','Sisam zeytinyağı'],
- ['Tsamadou','Psili Ammos','Potami'],'Mayıs–Haziran, Eylül–Ekim','Kuşadası\'ndan feribot; Atina\'dan uçak.'],
-['hydra','Hidra','Ύδρα · Hydra','sar','boat','l',['#ffc8a2','#1b6ab9','#e8e0d0'],'Arabanın yasak olduğu, eşek ve deniz taksileriyle gezilen taş konaklı zarif ada. Atina\'dan 2 saat.',
- [['Liman ve konaklar','Kaptan köşkleri ve Kunduriotis Müzesi.'],['Kamini\'ye kıyı yürüyüşü','Balıkçı köyüne 20 dakika.'],['Profitis Ilias Manastırı','Tepeye eşek yolu yürüyüşü.'],['Kayalardan yüzme','Hydronetta ve Spilia kayalıkları.']],
- [['Kamini','Gün batımında liman tavernası.'],['Vlychos','Sakin koyda balık.'],['Hydra limanı','Kafeler ve meze.']],
- ['Amygdalota (badem tatlısı)','Taze balık','Ahtapot'],
- ['Vlychos','Bisti','Agios Nikolaos'],'Nisan–Haziran, Eylül–Ekim','Pire\'den hızlı feribotla 1,5–2 saat.'],
-['egina','Egina','Αίγινα · Aegina','sar','temple','l',['#ffd09a','#1d6bb5','#e4dcc6'],'Atina\'ya en yakın ada: fıstık bahçeleri, iyi korunmuş bir tapınak ve hafta sonu balık sofraları.',
- [['Afaia Tapınağı','Akropol, Sounion ile üçgen oluşturan Dor tapınağı.'],['Agios Nektarios','Önemli bir hac manastırı.'],['Paleochora','Kilise dolu terk edilmiş Ortaçağ kenti.'],['Fıstık bahçeleri','Ünlü Egina fıstığı.']],
- [['Perdika','Balıkçı köyünde deniz kenarı tavernalar.'],['Egina limanı','Balık hali önündeki ouzeriler.'],['Agia Marina','Plaj kenarı yemek.']],
- ['Egina fıstığı','Fıstık ezmesi','Taze balık'],
- ['Agia Marina','Marathonas','Moni adası'],'Nisan–Ekim','Pire\'den 40–75 dakika feribot.']
-];
-// Doğrudan feribot hatları (gtp.gr, 4 Aralık 2026): [ada, ada, süre, şirketler, sezon, gtp sayfası]
-const R=[
-['santorini','mikonos','2 sa – 2 sa 50 dk','Seajets','Nisan–Ekim; yazın günde ~3','santoriniport/tourlosport'],
-['santorini','naxos','1 sa 10 dk – 2 sa 45 dk','Seajets, Blue Star','Tüm yıl; kışın seyrek, yazın günde 4–5','santoriniport/naxosport'],
-['santorini','paros','1 sa 45 dk – 4 sa 5 dk','Seajets, Blue Star','Tüm yıl; yazın günde ~6','santoriniport/parosport'],
-['santorini','ios','35 dk – 1 sa 50 dk','Seajets, Fast Ferries, Blue Star, Maistros, Small Cyclades','Tüm yıl; yazın günde 4–5','santoriniport/iosport'],
-['santorini','milos','1 sa 50 dk – 5 sa 5 dk','Seajets, Fast Ferries','Tüm yıl; kışın haftada ~1, yazın haftada 7–8','santoriniport/milosport'],
-['santorini','girit','1 sa 35 dk – 4 sa 30 dk (Kandiye)','Seajets, Blue Star','Tüm yıl; kışın haftada 2–4, yazın 7–8. Geçen yaz Resmo\'ya da 2 sa 20 dk (Seajets)','santoriniport/heraklioport'],
-['santorini','rodos','12 sa 30 dk – 17 sa 40 dk','Blue Star','Kış tarifesi (Kasım–Şubat), haftada 2–3; yaz henüz belli değil','santoriniport/rhodesport'],
-['mikonos','naxos','35 dk – 1 sa 25 dk','Seajets','Mart–Ekim; yazın günde ~3','tourlosport/naxosport'],
-['mikonos','paros','35–45 dk','Seajets','Mart–Ekim; yazın günde ~3','tourlosport/parosport'],
-['mikonos','ios','1 sa 20 dk – 3 sa 15 dk','Seajets','Nisan–Ekim; yazın günde 2','tourlosport/iosport'],
-['mikonos','milos','4 sa 15 dk – 5 sa 15 dk','Seajets','Mart–Ekim; yazın haftada ~7','tourlosport/milosport'],
-['mikonos','girit','4 sa 45 dk – 5 sa (Kandiye)','Seajets','Nisan–Ekim; günde 1','tourlosport/heraklioport'],
-['mikonos','sisam','4 sa 55 dk – 5 sa 40 dk','Blue Star','Kış tarifesi, haftada 2–3; yaz henüz belli değil','tourlosport/vathysamosport'],
-['mikonos','sakiz','8 sa 45 dk – 8 sa 55 dk','Blue Star','Kışın haftada ~2, akşam kalkışlı','tourlosport/chiosport'],
-['mikonos','midilli','11 sa 20 dk – 11 sa 40 dk','Blue Star','Kışın haftada ~1','tourlosport/mytiliniport'],
-['naxos','paros','25 dk – 1 sa 10 dk','Seajets, Blue Star, Hellenic Seaways','Tüm yıl; kışın günde ~2, yazın 4–5','naxosport/parosport'],
-['naxos','ios','36 dk – 3 sa 50 dk','Seajets, Blue Star, Hellenic Seaways','Tüm yıl; yazın günde ~3','naxosport/iosport'],
-['naxos','milos','3 sa 30 dk – 6 sa 15 dk','Seajets, Hellenic Seaways','Tüm yıl; kışın haftada ~1, yazın ~7','naxosport/milosport'],
-['naxos','girit','3 sa 20 dk (Kandiye)','Seajets','Nisan–Ekim; günde 1','naxosport/heraklioport'],
-['naxos','sisam','yaklaşık 6 sa','Blue Star','Çok seyrek; gitmeden kontrol edin','naxosport/vathysamosport'],
-['paros','ios','2 sa 30 dk – 8 sa 10 dk','Blue Star, Hellenic Seaways','Kışın haftada ~6; yaz 2027 Temmuz–Eylül Blue Star (2 sa 50 dk)','parosport/iosport'],
-['paros','milos','4 sa 15 dk – 8 sa 5 dk','Hellenic Seaways, Seajets','Tüm yıl; kışın haftada ~3, geçen yaz haftada 10–17','parosport/milosport'],
-['paros','girit','yaklaşık 4 sa (Kandiye)','Seajets','Nisan–Ekim; günde 1','parosport/heraklioport'],
-['milos','ios','2 sa 35 dk – 4 sa 15 dk','Seajets, Fast Ferries, Hellenic Seaways','Tüm yıl; kışın haftada ~2, yazın ~8','milosport/iosport'],
-['milos','girit','5 sa (Kandiye) · 4 sa 5 dk (Hanya)','Minoan Lines; Hanya hattı Blue Star','Kandiye tüm yıl, gece kalkışlı; Hanya kış tarifesinde','milosport/heraklioport'],
-['rodos','kos','2 sa 5 dk – 5 sa 50 dk','Dodekanisos Seaways, Blue Star, Hellenic Seaways','Tüm yıl; günde 1–3','rhodesport/kosport'],
-['rodos','girit','11–12 sa (Kandiye)','Blue Star','Kış tarifesi, haftada 2 (Kerpe ve Sitia durakları)','rhodesport/heraklioport'],
-['rodos','sisam','8 sa 20 dk','Hellenic Seaways','Kışın haftada 1; geçen yaz haftada ~3','rhodesport/vathysamosport'],
-['kos','sisam','3 sa 50 dk – 4 sa 55 dk (Pisagorio)','Dodekanisos Seaways','Mart–Eylül, haftada ~4; kışın Vathi\'ye Hellenic Seaways','kosport/pythagorioport'],
-['sakiz','midilli','2 sa 15 dk – 3 sa','Blue Star, Hellenic Seaways','Tüm yıl; günde ~1','chiosport/mytiliniport'],
-['sakiz','sisam','2 sa 35 dk – 2 sa 45 dk','Blue Star','Kışın haftada ~1; yaz henüz belli değil','chiosport/vathysamosport'],
-['midilli','sisam','5 sa 10 dk – 5 sa 25 dk','Blue Star','Kışın haftada ~2; geçen yaz haftada 2–3','mytiliniport/vathysamosport'],
-['lefkada','kefalonya','yaklaşık 1 sa (Vasiliki – Fiskardo)','West Ferry, Ionion Lines','Geçen yaz Nisan–Ekim; yazın günde 5–7','vassilikiport/fiskardoport'],
-['hydra','egina','40 dk – 1 sa 15 dk (Agia Marina)','Magic Sea Ferries','Geçen yaz Nisan–Ekim; yalnız yolcu','hydraport/agiamarinaaeginaport']
-];
-// Anakara limanları ve bağlantılar
-const HB={pire:['Pire (Atina)',[415,459]],rafina:['Rafina',[450,449]],lavrio:['Lavrio',[454,486]],kyllini:['Kyllini',[182,459]],igoumenitsa:['Igoumenitsa',[100,272]],volos:['Volos',[350,289]],keramoti:['Keramoti',[514,106]]};
-const HE=[
-...['santorini','mikonos','naxos','paros','milos','ios','girit','rodos','kos','midilli','sakiz','sisam','hydra','egina'].map(i=>[i,'pire','feribot','Pire\'den düzenli feribot']),
-['zakintos','kyllini','feribot','Levante Ferries · 1 sa – 1 sa 15 dk · tüm yıl, günde 3–7'],
-['kefalonya','kyllini','feribot','Levante Ferries · Poros limanına 1 sa 15 dk – 1 sa 30 dk · tüm yıl, günde 3–4'],
-['korfu','igoumenitsa','feribot','Igoumenitsa\'dan sık ve kısa feribot'],
-['skiathos','volos','feribot','Volos\'tan feribot (Selanik\'ten de hat var)'],
-['thasos','keramoti','feribot','Keramoti\'den kısa feribot (Kavala\'dan Prinos\'a da)'],
-['kyllini','pire','kara','Karayolu, yaklaşık 4 saat'],['igoumenitsa','pire','kara','Karayolu ya da Atina–Korfu uçağı'],['volos','pire','kara','Karayolu, yaklaşık 4 saat'],['keramoti','pire','kara','Karayolu uzun; Kavala\'ya uçak daha pratik'],
-['rafina','pire','kara','Atina çevresinde, karayolu ~45 dk'],['lavrio','pire','kara','Atina çevresinde, karayolu ~1 saat'],['kea','lavrio','feribot','Karystia, Hellenic Seaways · 1 sa · tüm yıl, haftada 2–15'],['andros','rafina','feribot','Rafina\'dan düzenli feribot (Gavrio)'],['lefkada','pire','kara','Lefkada köprüyle anakaraya bağlı; Atina\'dan karayolu ~5 saat'],['lefkada','kyllini','kara','Karayolu (Rio–Antirio köprüsü)'],['lefkada','igoumenitsa','kara','Karayolu, yaklaşık 2 saat']
-];
-const MAJOR=new Set(D.map(a=>a[0]));
-D.push(
-['andros','Andros','Άνδρος · Andros','kik','olive','r',['#ffd2a0','#1d6db8','#d3e2bd'],'Kikladlar\'ın en kuzeydeki ve en yeşil adası: kaynak suları, işaretli yürüyüş yolları ve denizci aileleriyle zenginleşmiş zarif Hora.',
- [['Andros Routes patikaları','Ödüllü, işaretli yürüyüş ağı; Pithara şelaleleri en sevilen bölüm.'],['Hora','Goulandris Çağdaş Sanat Müzesi ve taş köprülü Venedik kalesi.'],['Menites ve Apikia','Kaynak sularıyla ünlü dağ köyleri.'],['Batsi','Adanın en canlı liman köyü.']],
- [['Batsi limanı','Akşamları kalabalık balık tavernaları.'],['Menites','Çeşme başında köy tavernaları.'],['Hora','Kaptan konakları arasında meze.']],
- ['Froutalia (sucuklu omlet)','Kalsounia','Amygdalota'],
- ['Tis Grias to Pidima','Achla','Vitali'],'Mayıs–Haziran, Eylül–Ekim','Rafina\'dan feribot (Gavrio limanı).'],
-['tinos','Tinos','Τήνος · Tinos','kik','dome','r',['#ffc79a','#1c68b8','#efe7d6'],'Hac kilisesi, binden fazla güvercinlik ve mermer ustalarının köyleri. Yunanistan\'ın en iyi köy mutfaklarından birine sahip.',
- [['Panagia Evangelistria','Yunanistan\'ın en önemli hac kiliselerinden.'],['Pyrgos','Mermer zanaat müzesi ve atölyeler.'],['Volax','Dev granit kayalar arasında sepet örücüleri köyü.'],['Güvercinlikler','Tarampados vadisinde işlemeli taş kuleler.']],
- [['Pyrgos meydanı','Çınar altında kafe ve galaktoboureko.'],['Ktikados köyü','Vadiye bakan köy tavernaları.'],['Tinos limanı','Meyhaneler ve tatlıcılar.']],
- ['Enginar','Louza','Kariki peyniri'],
- ['Kolymbithra','Agios Sostis','Agios Ioannis Porto'],'Mayıs–Ekim','Pire ve Rafina\'dan feribot; Mikonos\'a 15–35 dakika.'],
-['siros','Siros','Σύρος · Syros','kik','temple','l',['#ffc48e','#1d65b5','#ece1cb'],'Kikladlar\'ın başkenti: neoklasik Ermoupoli, tepede Katolik Ano Siros. Turistten çok yerel hayatın döndüğü, yıl boyu canlı bir ada.',
- [['Miaouli Meydanı','Mermer belediye sarayı ve kafeler.'],['Apollon Tiyatrosu','"Küçük La Scala" olarak bilinen opera binası.'],['Ano Siros','Ortaçağ Katolik mahallesinde merdivenli sokaklar.'],['Vaporia','Kaptan konaklarının önünde kayalardan yüzme.']],
- [['Ermoupoli limanı','Balık ve meze lokantaları.'],['Ano Siros','Manzaralı köy tavernaları.'],['Kini','Gün batımında sahil tavernaları.']],
- ['Siros lokumu','Halvadopita','San Mihali peyniri'],
- ['Galissas','Kini','Agathopes'],'Nisan–Ekim; kışın da canlı','Pire\'den feribot; Mikonos\'a 25 dk – 1 sa 20 dk.'],
-['kea','Kea','Κέα · Tzia','kik','olive','l',['#ffd3a2','#1c6ab5','#d4e1c0'],'Atina\'ya en yakın Kiklad: Lavrio\'dan bir saat. Meşe ormanları, antik patikalar ve Atinalıların hafta sonu kaçamağı.',
- [['Kea Aslanı','Ioulida yakınında kayaya oyulmuş antik aslan.'],['Ioulida (Hora)','Amfitiyatro gibi yamaca yayılmış köy.'],['Karthaia','Antik kente uzun yürüyüş.'],['Britannic batığı','Deneyimli dalgıçlar için ünlü batık.']],
- [['Vourkari','Yat limanında balık restoranları.'],['Ioulida','Köy meydanında taverna.'],['Korissia','Liman lokantaları.']],
- ['Paspalas (domuz konfitü)','Kea balı','Pasteli'],
- ['Koundouros','Otzias','Spathi'],'Mayıs–Ekim','Lavrio\'dan 1 saatlik feribot (Korissia).'],
-['kitnos','Kitnos','Κύθνος · Kythnos','kik','boat','l',['#ffcf9c','#1b6ab6','#e7dfcc'],'Termal kaynaklarıyla bilinen sakin ada; iki koyu birleştiren Kolona kum dili ile ünlü.',
- [['Kolona','İki tarafı deniz olan kum dili.'],['Loutra','Kaplıcalar ve sıcak su kaynağı.'],['Katafiki Mağarası','Dryopida köyünde eski maden mağarası.'],['Hora–Dryopida','Beyaz köyler arasında eski taş yol.']],
- [['Merihas limanı','Balık tavernaları.'],['Loutra','Deniz kenarında taverna.'],['Hora','Sokak arası küçük lokantalar.']],
- ['Sitaka','Kitnos balı','Thermiotiko peyniri'],
- ['Kolona','Apokrousi','Episkopi'],'Haziran–Eylül','Pire veya Lavrio\'dan feribot.'],
-['serifos','Serifos','Σέριφος · Serifos','kik','cliff','l',['#ffc6a0','#1c69b9','#efe7d8'],'Kayalık bir tepeye tırmanan beyaz Hora, terk edilmiş maden kalıntıları ve vahşi kumsallar; kalabalıksız Kiklad.',
- [['Hora\'ya tırmanış','Livadi\'den taş merdivenlerle.'],['Megalo Livadi','Maden dönemi binaları ve iskele kalıntıları.'],['Taksiarhes Manastırı','Kale gibi 16. yüzyıl manastırı.'],['Hora\'da gün batımı','Kale tepesinden.']],
- [['Livadi sahili','Kumsal boyunca tavernalar.'],['Hora meydanı','Akşam yemeği ve kahve.'],['Megalo Livadi','Koy kenarında balık.']],
- ['Marathotiganites (rezene köftesi)','Kapari','Taze balık'],
- ['Psili Ammos','Ganema','Kalo Ampeli'],'Haziran ve Eylül','Pire\'den feribot; Sifnos\'a 20–50 dakika.'],
-['sifnos','Sifnos','Σίφνος · Sifnos','kik','dome','l',['#ffc08f','#1d66b7','#f2ebdf'],'Kikladlar\'ın gurme adası: toprak kaplarda pişen yemekler, çömlek atölyeleri ve köyleri birleştiren patikalar.',
- [['Kastro','Antik akropol üzerindeki ortaçağ köyü.'],['Chrysopigi Manastırı','Denize uzanan kayanın üzerindeki kilise.'],['Çömlekçiler','Kamares ve Platis Gialos atölyeleri.'],['Sifnos Trails','İşaretli yürüyüş ağı.']],
- [['Cheronissos','Balıkçı koyunda taverna.'],['Artemonas','Badem tatlıcıları ve pastaneler.'],['Apollonia','Akşamları canlı ara sokaklar.']],
- ['Revithada (toprak kapta nohut)','Mastelo (kuzu)','Manoura peyniri'],
- ['Vathi','Platis Gialos','Faros'],'Mayıs–Haziran, Eylül','Pire\'den feribot; Milos ve Serifos\'a kısa hatlar.'],
-['kimolos','Kimolos','Κίμωλος · Kimolos','kik','cliff','r',['#ffcba3','#1a74c0','#f3eee4'],'Milos\'un sessiz komşusu: kil kayalar, beyaz kumlu koylar ve 16. yüzyıldan kalma kale köyü.',
- [['Kastro','Surların içinde yaşayan köy.'],['Skiadi','Mantar biçimli kayaya yürüyüş.'],['Prassa','Kaolin kumlu turkuaz plaj.'],['Polyaigos','Issız komşu adaya tekne turu.']],
- [['Psathi limanı','Feribot iskelesinde taverna.'],['Hora','Köy meydanında meze.'],['Goupa','Kayıkhanelerin yanında balık.']],
- ['Ladenia','Kimolos peyniri','Taze balık'],
- ['Prassa','Aliki','Bonatsa'],'Haziran–Eylül','Milos\'tan kısa feribot; Pire\'den hat var.'],
-['antiparos','Antiparos','Αντίπαρος · Antiparos','kik','boat','b',['#ffbf98','#1e6cc0','#f5eee1'],'Paros\'tan 10 dakika: bohem havası, dev sarkıtlı mağarası ve tekneyle gidilen antik kutsal alanı.',
- [['Antiparos Mağarası','Yüzlerce basamakla inilen sarkıt mağarası.'],['Despotiko','Apollon kutsal alanı kazısına tekne.'],['Kastro','Ana caddenin sonunda Venedik kalesi.'],['Soros\'ta gün batımı','Batı kıyısında.']],
- [['Ana cadde','Kafe ve taverna dizisi.'],['Agios Georgios','Despotiko\'ya bakan balıkçılar.'],['Soros','Plaj tavernası.']],
- ['Ahtapot','Taze balık','Paros şarabı'],
- ['Soros','Psaraliki','Apantima'],'Haziran–Eylül','Paros Pounta\'dan araba vapuru, Parikia\'dan 30 dk.'],
-['sikinos','Sikinos','Σίκινος · Sikinos','kik','mill','b',['#ffcc9c','#1c6ab6','#eee6d4'],'Kikladlar\'ın en sakinlerinden: iki köy, bağlar ve tek otobüs hattı. Tam bir kafa dinleme adası.',
- [['Kastro ve Hora','Yel değirmenli sırttaki köyler.'],['Episkopi','Roma dönemi mezar-tapınak.'],['Zoodochos Pigi','Kale manastırı.'],['Bağlar','Adanın şaraphanesinde tadım.']],
- [['Kastro meydanı','Akşam tavernaları.'],['Alopronia','Liman lokantaları.'],['Manalis şaraphanesi','Manzaralı tadım.']],
- ['Sikinos şarabı','Keçi peyniri','Kapari'],
- ['Agios Georgios','Agios Nikolaos','Dialiskari'],'Haziran–Eylül','Ios\'tan 25–30 dakika; Pire\'den uzun hat.'],
-['folegandros','Folegandros','Φολέγανδρος · Folegandros','kik','dome','l',['#ffb994','#1d65ba','#f2ebe0'],'Uçurum kenarına kurulmuş Hora ile Kikladlar\'ın en romantik köylerinden biri; küçük, sakin ve zarif.',
- [['Hora meydanları','Gece gündüz canlı üç meydan.'],['Panagia patikası','Zikzak yolla kiliseye; gün batımında.'],['Chrysospilia','Tekneyle mağara gezisi.'],['Ano Meria','Çiftlik köyü ve halk müzesi.']],
- [['Hora','Meydanlarda akşam yemeği.'],['Ano Meria','Matsata makarnası yapan tavernalar.'],['Karavostasis','Limanda balık.']],
- ['Matsata','Souroto peyniri','Karpouzenia'],
- ['Katergo','Agali','Agios Nikolaos'],'Haziran ve Eylül','Pire\'den feribot; Santorini\'ye 45 dk – 3 sa.'],
-['anafi','Anafi','Ανάφη · Anafi','kik','cliff','r',['#ffc29d','#1b68b7','#ede5d4'],'Santorini\'nin doğusunda uzak ve sade; dev Kalamos kayası ve el değmemiş koylar.',
- [['Kalamos kayası','Tepedeki manastıra yürüyüş.'],['Hora','Rüzgâr değirmenli küçük köy.'],['Roukounas','Adanın en güzel kumsalı.'],['Katalymatsa','Antik kent kalıntıları.']],
- [['Hora meydanı','Birkaç aile tavernası.'],['Klissidi','Liman yanında plaj tavernası.']],
- ['Keçi peyniri','Kapari','Taze balık'],
- ['Roukounas','Klissidi','Agioi Anargyri'],'Haziran–Eylül','Santorini\'den 1 sa 20 dk; Pire\'den uzun hat.'],
-['amorgos','Amorgos','Αμοργός · Amorgos','kik','cliff','r',['#ffc596','#1a63b6','#ebe2cf'],'"Le Grand Bleu"nün adası: uçuruma yapışmış Hozoviotissa Manastırı, derin mavi deniz ve Ege\'nin en iyi yürüyüşleri.',
- [['Hozoviotissa Manastırı','11. yüzyıldan, kayaya gömülü.'],['Hora','Kale kayasının etrafında beyaz köy.'],['Langada ve Tholaria','Aegiali üzerindeki köyler.'],['Eski yol','Hora–Aegiali arası uzun patika.']],
- [['Langada ve Tholaria','Manzaralı köy tavernaları.'],['Hora','Akşamları meyhaneler.'],['Katapola','Liman lokantaları.']],
- ['Psimeni raki (ballı)','Patatato (keçi yahnisi)','Xerotigana'],
- ['Agia Anna','Mouros','Levrossos'],'Mayıs–Haziran, Eylül','Naxos\'tan 3–6 saat; Pire\'den Katapola ve Aegiali\'ye.'],
-['donusa','Donusa','Δονούσα · Donousa','kik','boat','r',['#ffd0a2','#1777c4','#eee7d6'],'Küçük Kikladlar\'ın en uzak adası; birkaç yüz kişi, berrak koylar ve tam bir sessizlik.',
- [['Kedros koyu','Kıyıda batık gemi.'],['Mersini','Yürüyüşle köy ve Fokospilia.'],['Livadi','Uzun yürüyüşle ıssız koy.']],
- [['Stavros limanı','Birkaç taverna ve fırın.'],['Mersini','Kaynak başında köy tavernası.']],
- ['Taze balık','Kapari','Keçi peyniri'],
- ['Kedros','Livadi','Fokospilia'],'Haziran–Eylül','Naxos\'tan 1–3,5 saat (Small Cyclades Lines, Blue Star).'],
-['kufonisia','Kufonisia','Κουφονήσια · Koufonisia','kik','boat','r',['#ffc89e','#13a3c6','#f4eee2'],'Küçük Kikladlar\'ın yıldızı: turkuaz koylar, bisikletle gezilen düz ada ve sahil patikası.',
- [['Pori koyu','Adanın en güzel kumsalı.'],['Kıyı patikası','Platia Pounta, Pisina ve Pori boyunca.'],['Kato Koufonisi','Kayıkla ıssız komşu ada.'],['Hora\'da gün batımı','Yel değirmeninin yanında.']],
- [['Hora limanı','Balık tavernaları.'],['Kato Koufonisi','Kilise yanında tek taverna.'],['Pori','Plaj üstünde.']],
- ['Taze balık','Kakavia','Lokumlu tatlılar'],
- ['Pori','Italida','Fanos'],'Haziran ve Eylül','Naxos\'tan 2 sa 15 dk; Pire\'den hızlı feribot.'],
-['sinusa','Sinusa','Σχοινούσα · Schinoussa','kik','olive','b',['#ffcf9f','#1876c2','#e5dec9'],'Küçük ve sakin: tepedeki köyden patikalarla inilen boş koylar.',
- [['Hora','Tepedeki köy ve kilise.'],['Patikalar','Adanın her koyuna yürüyüş.'],['Tsigouri','En kolay ulaşılan plaj.']],
- [['Mersini limanı','Balıkçı tavernası.'],['Hora','Köy meydanı tavernaları.']],
- ['Taze balık','Fava','Keçi peyniri'],
- ['Tsigouri','Livadi','Psili Ammos'],'Haziran–Eylül','Naxos\'tan 1 sa 20 dk – 1 sa 45 dk.'],
-['iraklia','İraklia','Ηρακλειά · Iraklia','kik','olive','l',['#ffcfa0','#1874c0','#e3dcc7'],'Küçük Kikladlar\'ın en büyüğü; sarkıtlı Agios Ioannis mağarası ve keçi patikaları.',
- [['Agios Ioannis Mağarası','Feneriyle girilen sarkıt mağarası.'],['Panagia köyü','Adanın iç kesimindeki köy.'],['Alimia koyu','Su altında savaş uçağı batığı.']],
- [['Agios Georgios limanı','Taverna ve kafeler.'],['Panagia','Köy tavernası.']],
- ['Taze balık','Fava','Kapari'],
- ['Livadi','Tourkopigado','Alimia'],'Haziran–Eylül','Naxos\'tan 1–1,5 saat.'],
-['kalimnos','Kalimnos','Κάλυμνος · Kalymnos','dod','cliff','l',['#ffc996','#1b6db8','#e6dbc5'],'Sünger dalgıçlarının adası ve dünyaca ünlü bir kaya tırmanışı merkezi; renkli Pothia limanı.',
- [['Kaya tırmanışı','Masouri ve Arginonta\'da yüzlerce rota.'],['Sünger atölyeleri','Pothia\'da sünger işleme ve deniz müzesi.'],['Telendos','Karşıdaki adacığa kayıkla.'],['Vathi fiyordu','Narenciye bahçeli dar koy.']],
- [['Pothia limanı','Meze ve balık lokantaları.'],['Vathi','Koy kenarında taverna.'],['Emporios','Kuzeyde sakin köy.']],
- ['Mououri (toprak kapta kuzu)','Kalimnos balı','Fouskes (deniz fışkırtanı)'],
- ['Masouri','Kantouni','Emporios'],'Nisan–Haziran, Eylül–Ekim','İstanköy\'den 35 dk – 1 sa 10 dk; Pire\'den hat var.'],
-['leros','Leros','Λέρος · Leros · İleriye','dod','castle','r',['#ffc79a','#1b6ab6','#e9dfc9'],'İtalyan dönemi art deco kasabası Lakki, yel değirmenli kale ve sakin koylar; kalabalıktan uzak.',
- [['Pandeli Kalesi','Yel değirmenlerinin üstünde Bizans kalesi.'],['Lakki','İtalyan art deco binaları.'],['Savaş müzesi','Merikia\'daki tünellerde.'],['Agia Marina','Kale altında liman köyü.']],
- [['Pandeli','Balıkçı tavernaları.'],['Agia Marina','Liman lokantaları.'],['Alinda','Sahil boyunca.']],
- ['Soumada (badem şurubu)','Pougia','Taze balık'],
- ['Alinda','Dio Liskaria','Vromolithos'],'Mayıs–Ekim','Pire\'den gece feribotu; Patmos ve İstanköy bağlantıları; havalimanı.'],
-['patmos','Patmos','Πάτμος · Patmos · Batnaz','dod','castle','l',['#ffc89c','#1c66b5','#ebe2ce'],'Aziz Yuhanna\'nın Vahiy Mağarası ve kale gibi manastırı (UNESCO); sakin, şık ve manevi bir ada.',
- [['Vahiy Mağarası','Aziz Yuhanna\'nın Vahiy\'i yazdığı yer.'],['Aziz Yuhanna Manastırı','Hora\'nın tepesindeki kale-manastır.'],['Hora sokakları','Beyaz konaklar ve küçük meydanlar.'],['Psili Ammos','Kayıkla kumsala.']],
- [['Skala limanı','Lokantalar ve kafeler.'],['Hora','Manastır altındaki tavernalar.'],['Grikos','Koy kenarında balık.']],
- ['Patmos peynirli böreği','Pouggakia','Taze balık'],
- ['Psili Ammos','Lambi','Agriolivado'],'Mayıs–Haziran, Eylül–Ekim','İstanköy\'den 1,5–4 saat; Pire\'den hat var.'],
-['lipsi','Lipsi','Λειψοί · Lipsi','dod','boat','t',['#ffcc9e','#1775c0','#e8e1cd'],'Patmos\'un küçük ve huzurlu komşusu; tek köy, mavi kubbeli kilise ve beyaz kumsallar.',
- [['Liman köyü','Mavi kubbeli Agios Ioannis kilisesi.'],['Platis Gialos','Sığ ve çocuklu ailelere uygun koy.'],['Aspronisia','Kayıkla adacıklar turu.']],
- [['Liman tavernaları','Ahtapot ve balık.'],['Katsadia','Plaj tavernası.']],
- ['Lipsi şarabı','Keçi peyniri','Ahtapot'],
- ['Platis Gialos','Katsadia','Tourkomnima'],'Haziran–Eylül','Patmos\'tan 20–40 dakika; Leros ve İstanköy bağlantıları.'],
-['agathonisi','Agathonisi','Αγαθονήσι · Agathonisi','dod','boat','r',['#ffd0a0','#1776c2','#e2dcc6'],'Didim kıyısına yakın, birkaç yüz kişilik uç ada; tamamen dinlenmek isteyenler için.',
- [['Agios Georgios','Küçük liman köyü.'],['Kastraki','Bizans dönemi kalıntıları.'],['Patikalar','Köyler arası kısa yürüyüşler.']],
- [['Agios Georgios limanı','Birkaç aile tavernası.']],
- ['Taze balık','Keçi peyniri','Bal'],
- ['Spilia','Tsangari','Agios Georgios'],'Haziran–Eylül','Patmos\'tan 1–1,5 saat; Sisam (Pisagorio) bağlantısı.'],
-['astipalea','Astipalea','Αστυπάλαια · Astypalea · İstanbulya','dod','mill','l',['#ffc296','#1a66b8','#efe6d5'],'Kelebek biçimli ada; tepedeki Venedik kalesi ve yel değirmenleriyle Kiklad görünümlü bir Onikiada adası.',
- [['Hora ve Kale','Querini Kalesi ve yel değirmenleri.'],['Livadi','Narenciye bahçeli koy.'],['Kaminakia','Güneyde ıssız koy.'],['Vathi','Kuzeyde doğal liman.']],
- [['Hora','Kale altında tavernalar.'],['Maltezana','Balıkçı köyü.'],['Kaminakia','Plaj tavernası.']],
- ['Pouggia','Astipalea safranı ve balı','Lambrokouloura'],
- ['Kaminakia','Agios Konstantinos','Livadi'],'Haziran ve Eylül','Naxos\'tan 4–4,5 saat; Pire ve Kalimnos bağlantısı; havalimanı.'],
-['karpathos','Karpatos','Κάρπαθος · Karpathos · Kerpe','dod','mill','r',['#ffc48f','#1b69b4','#e3dac4'],'Rodos ile Girit arasında dağlık, rüzgârlı ve özgün; kadınların geleneksel kıyafetleri sürdürdüğü Olympos köyü.',
- [['Olympos','Yel değirmenli sırtta asırlık köy.'],['Apella','Adanın en ünlü plajı.'],['Saria','Diafani\'den tekneyle.'],['Rüzgâr sörfü','Afiartis körfezi.']],
- [['Pigadia limanı','Lokantalar ve kafeler.'],['Olympos','Köy fırını ve tavernalar.'],['Arkasa','Sahil tavernaları.']],
- ['Makarounes','Kerpe pidesi','Manouli peyniri'],
- ['Apella','Kyra Panagia','Achata'],'Haziran–Eylül','Rodos\'tan 4–5 saat; Pire ve Girit bağlantısı; havalimanı.'],
-['kasos','Kasos','Κάσος · Kasos','dod','boat','l',['#ffcda0','#1a6db6','#e4dbc5'],'Kerpe\'nin güneyinde, turizmin pek uğramadığı sakin denizci adası.',
- [['Fry','Küçük liman ve Bouka koyu.'],['Armathia','Beyaz kumlu adacığa kayıkla.'],['Agios Mamas','Uçurum kenarı kilisesi.']],
- [['Fry limanı','Balık tavernaları.'],['Emporios','Küçük liman lokantası.']],
- ['Taze balık','Keçi peyniri','Kasos pidesi'],
- ['Helatros','Armathia','Antiperatos'],'Haziran–Eylül','Kerpe\'den 1 sa 15 dk; Rodos ve Girit bağlantısı.'],
-['simi','Simi','Σύμη · Symi · Sömbeki','dod','castle','r',['#ffbf92','#1c69b8','#f0d9b5'],'Datça\'nın karşısında, renkli neoklasik konaklarıyla Ege\'nin en fotojenik limanlarından biri.',
- [['Gialos limanı','Kaptan konakları ve Kali Strata merdivenleri.'],['Panormitis Manastırı','Güneydeki koyda büyük manastır.'],['Tekne turu','Agios Georgios Dysalona gibi koylar.'],['Horio','Yukarı köy ve kale kalıntıları.']],
- [['Gialos limanı','Balık lokantaları.'],['Pedi koyu','Sakin balıkçılar.'],['Marathounda','Koy kenarında taverna.']],
- ['Simi karidesi','Taze balık','Ballı tatlılar'],
- ['Nanou','Agios Nikolaos','Marathounda'],'Mayıs–Haziran, Eylül–Ekim','Rodos\'tan 45 dk – 1 sa 25 dk.'],
-['tilos','Tilos','Τήλος · Tilos','dod','olive','b',['#ffcd9c','#1b6db5','#d9e2bf'],'Yürüyüş ve kuş gözlemi cenneti; doğa koruma politikalarıyla bilinen küçük ada.',
- [['Mikro Horio','Terk edilmiş köyde yürüyüş.'],['Agios Pantelemonas','Dağ yamacında manastır.'],['Cüce fil fosilleri','Harkadio mağarası buluntuları.'],['Patikalar','Adanın her yanına işaretli yollar.']],
- [['Livadia limanı','Sahil tavernaları.'],['Megalo Horio','Köy tavernası.']],
- ['Keçi yahnisi','Tilos balı','Taze balık'],
- ['Eristos','Livadia','Plaka'],'Nisan–Haziran, Eylül–Ekim','Rodos\'tan 2–4 saat.'],
-['nisiros','Nisiros','Νίσυρος · Nisyros · İncirli','dod','cliff','l',['#ffc392','#1b69b5','#dfd3bb'],'Aktif bir volkan krateri içinde yürüyebileceğiniz ada; renkli Mandraki köyü.',
- [['Stefanos krateri','Kükürtlü krater tabanında yürüyüş.'],['Nikia ve Emporios','Kraterin kenarındaki köyler.'],['Paleokastro','Dev antik surlar.'],['Panagia Spiliani','Mandraki üstünde manastır.']],
- [['Mandraki','Deniz kenarı tavernaları.'],['Nikia meydanı','Kratere bakan kafe.'],['Pali','Balıkçı limanı.']],
- ['Soumada','Pitia (nohut köftesi)','Kapamas'],
- ['Lies','Pachia Ammos','Pali'],'Mayıs–Ekim','İstanköy\'den 45 dk – 1,5 saat.'],
-['halki','Halki','Χάλκη · Chalki · Herke','dod','castle','b',['#ffc69b','#1b6cb8','#efdcbc'],'Rodos\'un batısında tek limanlı küçük ada; renkli konaklar ve şövalye kalesi.',
- [['Emporio limanı','Pastel konaklar.'],['Horio ve kale','Terk edilmiş köy ve şövalye kalesi.'],['Alimia','Kayıkla ıssız adaya.']],
- [['Emporio limanı','Liman tavernaları.']],
- ['Taze balık','Keçi peyniri','Bal'],
- ['Pondamos','Ftenagia','Kania'],'Mayıs–Ekim','Rodos\'tan 1–2 saat; Kamiros Skala\'dan da tekne.'],
-['meis','Meis','Καστελλόριζο · Kastellorizo','dod','castle','l',['#ffc190','#1b6ab9','#ecd8b8'],'Kaş\'ın tam karşısı: renkli liman, Mavi Mağara ve Yunanistan\'ın en doğu ucu.',
- [['Mavi Mağara','Tekneyle girilen ışıltılı deniz mağarası.'],['Kırmızı Kale','Kale ve Likya kaya mezarı.'],['Liman','Renkli evler arasında yürüyüş.']],
- [['Liman tavernaları','Balık ve meze.']],
- ['Taze balık','Strifti (tatlı)','Meze'],
- ['Liman kayalıkları','Agios Stefanos','Ro adacığı'],'Mayıs–Ekim','Kaş\'tan kısa tekne; Rodos\'tan 3,5–5 saat.']
-);
-R.push(
-['andros','tinos','1 sa 35 dk – 2 sa 5 dk','Hellenic Seaways, Golden Star, Fast Ferries, Seajets','Kış tarifesinde haftada ~20','gavrioport/tinosport'],
-['tinos','mikonos','15–35 dk','Seajets, Blue Star, Fast Ferries, Golden Star','Kasım–Ocak ve Haziran–Eylül tarifeleri yayımlandı','tinosport/tourlosport'],
-['siros','mikonos','25 dk – 1 sa 20 dk','Seajets, Blue Star','Kışın günde ~1, yazın ~4','syrosport/tourlosport'],
-['kitnos','serifos','40 dk – 1 sa 10 dk','Magic Sea Ferries, Seajets','Yaz (Mayıs sonu–Eylül), günde 1–2','kythnosport/serifosport'],
-['serifos','sifnos','20–50 dk','Seajets, Fast Ferries, Magic Sea, Hellenic Seaways','Tüm yıl; kışın günde <1, yazın ~4','serifosport/sifnosport'],
-['sifnos','milos','40 dk – 2 sa 10 dk','Seajets, Fast Ferries, Hellenic Seaways','Tüm yıl; yazın günde ~2','sifnosport/milosport'],
-['kimolos','milos','25 dk – 1 sa','Seajets, Hellenic Seaways','Kışın haftada ~3, yazın ~7; Pollonia\'dan da hat var','kimolosport/milosport'],
-['antiparos','paros','30 dk (Parikia)','Antiparos–Paros Lines','Geçen yaz Mayıs–Ekim, günde 4–9; Pounta\'dan araba vapuru','parosport/antiparosport'],
-['ios','sikinos','25–30 dk','Fast Ferries, Maistros, Hellenic Seaways','Haftada 2–6','iosport/sikinosport'],
-['folegandros','santorini','45 dk – 3 sa','Fast Ferries, Seajets, Maistros','Tüm yıl; haftada 3–10','folegandrosport/santoriniport'],
-['anafi','santorini','1 sa 20 dk – 1 sa 30 dk','Maistros, Blue Star','Kış tarifesinde haftada ~5','anafiport/santoriniport'],
-['amorgos','naxos','3 – 6 sa (Katapola)','Blue Star, Small Cyclades Lines','Tüm yıl; günde 1–2','katapolaport/naxosport'],
-['donusa','naxos','1 sa 5 dk – 3 sa 40 dk','Blue Star, Small Cyclades Lines','Haftada 3–7','donoussaport/naxosport'],
-['kufonisia','naxos','2 sa 15 dk – 2 sa 25 dk','Small Cyclades Lines, Blue Star','Tüm yıl; haftada ~6','koufonissiport/naxosport'],
-['sinusa','naxos','1 sa 20 dk – 1 sa 45 dk','Blue Star, Small Cyclades Lines','Tüm yıl; günde 1–2','schinoussaport/naxosport'],
-['iraklia','naxos','1 – 1 sa 30 dk','Blue Star, Small Cyclades Lines','Tüm yıl; günde 1–2','herakliaport/naxosport'],
-['kalimnos','kos','35 dk – 1 sa 10 dk','Dodekanisos Seaways, Blue Star, ANEM, SAOS','Günde 1–2','kalymnosport/kosport'],
-['leros','patmos','50 dk – 1 sa 25 dk','Blue Star','Kasım–Ocak ve Haziran–Eylül; haftada 0–4','lerosport/patmosport'],
-['patmos','kos','1 sa 30 dk – 4 sa','Dodekanisos Seaways, Blue Star','Her ay; yazın günde 2','patmosport/kosport'],
-['lipsi','patmos','20–40 dk','Dodekanisos Seaways, Blue Star, Leros Seaways, SAOS','En yoğun Mart–Eylül; haftada 1–8','lipsiport/patmosport'],
-['agathonisi','patmos','55 dk – 1 sa 45 dk','Leros Seaways, SAOS, Dodekanisos Seaways','Mart–Eylül ve kış başı; haftada ~4','agathonissiport/patmosport'],
-['astipalea','naxos','4 – 4 sa 35 dk','Blue Star','Haftada 1–4','astypaleaport/naxosport'],
-['karpathos','rodos','3 sa 50 dk – 5 sa','Blue Star','Kış tarifesinde haftada ~3','karpathosport/rhodesport'],
-['kasos','karpathos','1 sa 15 dk','Manousos Shipping, Blue Star','Kış tarifesinde günde 1–2','kassosport/karpathosport'],
-['simi','rodos','45 dk – 1 sa 25 dk','Dodekanisos Seaways, Blue Star','Kışın günde 1–2, yazın 3–4','symiport/rhodesport'],
-['tilos','rodos','1 sa 50 dk – 3 sa 50 dk','Dodekanisos Seaways, Blue Star, SAOS','Haftada 2–4','tilosport/rhodesport'],
-['nisiros','kos','45 dk – 1 sa 30 dk','Dodekanisos Seaways, Blue Star, ANEM','Haftada 2–8','nissyrosport/kosport'],
-['halki','rodos','1 sa 10 dk – 2 sa 10 dk','Dodekanisos Seaways, Blue Star','Haftada 2–4','chalkiport/rhodesport'],
-['meis','rodos','3 sa 20 dk – 5 sa','SAOS, Blue Star, Dodekanisos Seaways','Haftada ~5; 2027\'de Mayıs–Eylül','kastelorizoport/rhodesport']
-);
-
+__DATA__
 const ADJ=JSON.parse(document.getElementById('adj').textContent);
 const isl=D.map(a=>({id:a[0],ad:a[1],gr:a[2],g:a[3],sig:a[4],lab:a[5],c:a[6],sum:a[7],yap:a[8],ye:a[9],lez:a[10],plaj:a[11],zaman:a[12],ul:a[13]}));
 const byId=Object.fromEntries(isl.map(i=>[i.id,i]));
@@ -538,29 +211,6 @@ for(const [a,b,s] of ADJ){const ha=!!HB[a],hb=!!HB[b];
 function extra(id){return XR.filter(r=>r[0]===id||r[1]===id).map(r=>[r[0]===id?r[1]:r[0],r[2]])}
 let lastPlan=[];
 const ICB='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 15h18l-3 4H6z"/><path d="M7 15V9h10v6M10 9V6h4v3"/></svg>',ICR='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="4" y="6" width="16" height="10" rx="2"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/><path d="M4 11h16"/></svg>';
-// Türkiye limanları ve adalara doğrudan hatlar
-const TP={akcay:['Akçay',[714,262],'r'],ayvalik:['Ayvalık',[700,294],'r'],dikili:['Dikili',[719,324],'r'],aliaga:['Aliağa',[726,356],'r'],cesme:['Çeşme',[664,414],'b'],kusadasi:['Kuşadası',[753,468],'r'],didim:['Didim',[753,527],'r'],turgutreis:['Turgutreis',[753,570],'b'],bodrum:['Bodrum',[769,566],'r'],datca:['Datça',[793,602],'r'],marmaris:['Marmaris',[848,587],'r'],fethiye:['Fethiye',[926,614],'r'],kas:['Kaş',[976,663],'t']};
-const BFA='https://www.feribotseferleri.com.tr/duyurular/bodrum-ferryboat-genisletilmis-ege-hat-agi-2026';
-const TRR=[
-['ayvalik','midilli','yaklaşık 40 dk','Ertürk Lines','2026 yaz sezonunda sefer var','https://www.gtp.gr/ferries/ayvalikport/mytiliniport'],
-['dikili','midilli','30–40 dk','İDO','Mevsimlik, genelde Mayıs–Eylül; haftada 7\'ye kadar','https://www.ferryhopper.com/tr/ferry-routes/direct/dikili-mytilene'],
-['aliaga','midilli','1 sa 50 dk','Turyol Jalem','2026 yazında her gün, 31 Ekim\'e kadar; kış tarifesi açıklanmadı','https://www.feribotseferleri.com.tr/seferler/aliaga-midilli'],
-['akcay','midilli','yaklaşık 2 sa (tahmini)','BADO','17 Temmuz 2026\'da başlayan yeni hat','https://www.feribotseferleri.com.tr/seferler/midilli-akcay'],
-['cesme','sakiz','25–40 dk','Ertürk Lines ve diğer firmalar','2026 yaz sezonunda sefer var','https://www.gtp.gr/ferries/cesmeport/chiosport'],
-['kusadasi','sisam','','','Vathi ve Pisagorio limanlarına','https://www.gtp.gr/ferries/kusadasiport/vathysamosport'],
-['didim','leros','','Exas Shipping','Mevsimlik','https://www.ferryhopper.com/tr/ferry-routes/direct/didim-leros'],
-['didim','kos','','','Mevsimlik','https://www.turna.com/feribot-bileti/didim'],
-['bodrum','kos','yaklaşık 35 dk','','','https://www.gtp.gr/ferries/bodrumport/kosport'],
-['bodrum','leros','','','','https://www.gtp.gr/ferries/bodrumport/agiamarinalerosport'],
-['turgutreis','kos','yaklaşık 30 dk','Bodrum Ferryboat','Yaz sezonu',BFA],
-['turgutreis','kalimnos','yaklaşık 1 sa','Bodrum Ferryboat','Yaz sezonu','https://www.feribotseferleri.com.tr/seferler/turgutreis-kalimnos'],
-['turgutreis','leros','','Bodrum Ferryboat','2026 yazında açılan yeni hat',BFA],
-['turgutreis','patmos','','Bodrum Ferryboat','2026 yazında açılan yeni hat',BFA],
-['datca','simi','45 dk','Mavi Transfer','2026\'da 1 Haziran–31 Ekim arası, haftada birkaç gün','https://www.feribotseferleri.com.tr/seferler/datca-simi'],
-['marmaris','rodos','','','','https://www.gtp.gr/ferries/marmarisport/rhodesport'],
-['fethiye','rodos','','','','https://www.gtp.gr/ferries/fethiyeport/rhodesport'],
-['kas','meis','15–30 dk','Meis Express, İDO','Yıl boyu; kışın seferler azalabilir','https://www.ferryhopper.com/tr/ferry-routes/direct/kas-kastellorizo']
-];
 function trOf(id){return TRR.filter(t=>t[1]===id)}
 const nm=id=>byId[id]?byId[id].ad:TP[id]?TP[id][0]:HB[id][0];
 const P=id=>byId[id]?G.pts[id]:TP[id]?TP[id][1]:HB[id][1];
@@ -580,34 +230,7 @@ function edgeInfo(a,b){const r=R.find(r=>(r[0]===a&&r[1]===b)||(r[0]===b&&r[1]==
  const e=HE.find(e=>(e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a));return{a,b,kind:e[2],note:e[3],s:e[4]}}
 function drawLines(ls){const g=document.getElementById('rt');if(!g)return;
  g.innerHTML=ls.map(([[x1,y1],[x2,y2],k])=>{const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,c=.18;return `<path class="${k==='l'?'land':k==='t'?'trl':''}" d="M${x1} ${y1}Q${mx-dy*c} ${my+dx*c} ${x2} ${y2}"/>`}).join('')}
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
 
-// Kartpostal çizimi
-function house(x,y,w,h,c){return `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="#fff"/><rect x="${x}" y="${y-h}" width="${w}" height="4" fill="#00000010"/><rect x="${x+w*.35}" y="${y-h*.55}" width="${w*.3}" height="${h*.55}" fill="${c}"/>`}
-function sigArt(s,c){
- const B='#1f5fbf';
- if(s==='dome')return `<rect x="380" y="150" width="80" height="70" fill="#fff"/><path d="M380 150a40 40 0 0 1 80 0z" fill="${B}"/><rect x="417" y="96" width="6" height="18" fill="#fff"/><rect x="411" y="102" width="18" height="5" fill="#fff"/><rect x="408" y="180" width="24" height="40" fill="${B}"/>`;
- if(s==='mill')return `<rect x="395" y="130" width="50" height="90" rx="4" fill="#fff"/><path d="M395 130q25-30 50 0z" fill="#8a5a3c"/><g transform="translate(420 128)" stroke="#5b4636" stroke-width="3"><g class="spin"><line x1="-60" y1="-10" x2="60" y2="10"/><line x1="-10" y1="60" x2="10" y2="-60"/><path d="M0 0L55 0L52 -18z M0 0L0 55L18 52z M0 0L-55 0L-52 18z M0 0L0 -55L-18 -52z" fill="#fff" stroke-width="1"/></g></g>`;
- if(s==='castle')return `<path d="M340 220V140h14v-12h12v12h14v-12h12v12h14v-12h12v12h14v-12h12v12h14V220z" fill="#e5d3b3"/><path d="M340 220V140h14v-12h12v12" fill="#00000012"/><rect x="398" y="180" width="26" height="40" rx="13" fill="#6b5a44"/>`;
- if(s==='cliff')return `<path d="M600 230V90q-40 10-60 40t-30 100z" fill="#fff"/><path d="M600 230V120q-25 20-35 60l-10 50z" fill="#e7ecef"/><path d="M600 90q-40 10-60 40" stroke="#7da35a" stroke-width="10" fill="none"/>`;
- if(s==='wreck')return `<path d="M0 120q90-50 140 30l20 80H0z" fill="#e9ddc5"/><path d="M600 120q-90-50-140 30l-20 80h160z" fill="#e9ddc5"/><path d="M240 238l120-10 10 18-130 4z" fill="#7a5638"/><path d="M262 233l6-34 4 33" stroke="#7a5638" stroke-width="4"/>`;
- if(s==='temple')return `<path d="M330 150l80-28 80 28z" fill="#efe6d4"/><rect x="330" y="150" width="160" height="10" fill="#e2d6bf"/>${[0,1,2,3,4,5].map(i=>`<rect x="${338+i*28}" y="160" width="12" height="56" fill="#f3ecdd"/>`).join('')}<rect x="326" y="216" width="168" height="8" fill="#d9ccb2"/>`;
- if(s==='olive')return [60,140,470,540].map((x,i)=>`<rect x="${x-3}" y="180" width="6" height="40" fill="#6b5233"/><circle cx="${x}" cy="${170-i%2*10}" r="${26+i%2*6}" fill="#4f7a3a"/><circle cx="${x+10}" cy="${160-i%2*10}" r="14" fill="#6a9a4c"/>`).join('');
- if(s==='boat')return `<g class="bob"><path d="M330 246h110l-16 18h-82z" fill="#d9472b"/><path d="M330 246h110" stroke="#fff" stroke-width="4"/><path d="M385 246V196l34 44z" fill="#fff"/><line x1="385" y1="246" x2="385" y2="192" stroke="#5b4636" stroke-width="3"/></g>`;
- return '';
-}
-function postcard(i,small){
- const [sky,sea,land]=i.c, id='g'+i.id+(small?'s':'');
- const hs=[[110,26,30],[140,30,38],[176,24,28],[204,30,34],[238,26,30],[268,32,40]].map(([x,w,h])=>house(x,214,w,h,'#2d66b3')).join('');
- return `<svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb8ee"/><stop offset="1" stop-color="${sky}"/></linearGradient><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sea}"/><stop offset="1" stop-color="#0b3c75"/></linearGradient></defs>
- <rect width="600" height="340" fill="url(#${id}a)"/><circle cx="500" cy="80" r="34" fill="#fff4cf"/><circle cx="500" cy="80" r="52" fill="#fff4cf" opacity=".25"/>
- <path d="M0 200q120-70 240-40t200-30 160 20V240H0z" fill="#9fb7cc" opacity=".55"/>
- <rect y="230" width="600" height="110" fill="url(#${id}b)"/>
- <path d="M0 244q150-6 300 0t300 0" stroke="#ffffff55" stroke-width="2" fill="none"/><path d="M40 280q140-6 280 0t260 0" stroke="#ffffff33" stroke-width="2" fill="none"/>
- <path d="M0 236q60-80 150-70t160 10q60 4 90 60z" fill="${land}"/><path d="M0 236q60-40 150-34t160 10q60 4 90 24z" fill="#00000010"/>
- ${hs}${sigArt(i.sig,i.c)}
-</svg>`;
-}
 
 // Harita
 const map=document.getElementById('map');
@@ -685,7 +308,7 @@ function open(id,push=true){const i=byId[id];if(!i)return;cur=id;
  const idx=isl.indexOf(i);
  const q=encodeURIComponent(i.gr.split(' · ').pop()+' Greece');
  sheet.innerHTML=`<div class="pc">${postcard(i)}<button class="x" aria-label="Kapat">×</button><button class="nav p" aria-label="Önceki ada">‹</button><button class="nav n" aria-label="Sonraki ada">›</button></div>
- <div class="sb"><div class="kick">${GR[i.g]} adaları · ${idx+1}/${isl.length}</div><h2 id="sh-t">${esc(i.ad)}</h2><div class="gr">${esc(i.gr)}</div>
+ <div class="sb"><div class="kick">${GR[i.g]} adaları · ${idx+1}/${isl.length}</div><h2 id="sh-t">${esc(i.ad)}</h2><div class="gr">${esc(i.gr)}</div><p><a class="pagelink" href="/${i.id}/">${esc(i.ad)} rehber sayfasını aç →</a></p>
  <p class="sum">${esc(i.sum)}</p>
  <div class="facts"><div><b>En iyi zaman</b>${esc(i.zaman)}</div><div><b>Nasıl gidilir</b>${esc(i.ul)}</div></div>
  <section class="sec"><h3>Neler yapılır</h3><ul>${i.yap.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ul></section>
