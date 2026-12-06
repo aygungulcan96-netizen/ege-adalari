@@ -4,6 +4,30 @@ import fs from 'fs';
 // Yayın adresi. Alan adı alınınca SITE = 'https://alanadi.com' yap; BASE kendiliğinden '' olur.
 export const SITE = 'https://egeninadalari.com';
 export const BASE = new URL(SITE).pathname.replace(/\/$/, '');
+// Web3Forms erişim anahtarı (alıcı e-posta adresi sitede görünmez; anahtar herkese açık olabilir)
+export const FORM_KEY = '';
+
+const FL = {
+  tr: { name: 'Adınız soyadınız', email: 'E-posta adresiniz', topic: 'Konu', topics: ['Hata ya da eskimiş bilgi', 'Öneri (ada, mekân, rota)', 'İş birliği ya da reklam', 'Diğer'], msg: 'Mesajınız', consent: 'Mesajıma yanıt verilebilmesi için adımın ve e-posta adresimin işlenmesine izin veriyorum. <a href="{privacy}">Gizlilik politikası</a>', send: 'Gönder', sending: 'Gönderiliyor…', ok: 'Teşekkürler, mesajınız bize ulaştı. Gerekirse e-postayla dönüş yapacağız.', err: 'Mesaj gönderilemedi. Lütfen biraz sonra tekrar deneyin.', off: 'İletişim formu çok yakında burada olacak.' },
+  en: { name: 'Your name', email: 'Your email', topic: 'Subject', topics: ['A mistake or out-of-date detail', 'A suggestion (island, place, route)', 'Partnership or advertising', 'Other'], msg: 'Your message', consent: 'I agree that my name and email may be processed so that you can reply to my message. <a href="{privacy}">Privacy policy</a>', send: 'Send', sending: 'Sending…', ok: 'Thank you, your message has reached us. We will reply by email if needed.', err: 'Your message could not be sent. Please try again in a moment.', off: 'A contact form will be here very soon.' },
+  el: { name: 'Ονοματεπώνυμο', email: 'Το email σας', topic: 'Θέμα', topics: ['Λάθος ή παρωχημένη πληροφορία', 'Πρόταση (νησί, μέρος, διαδρομή)', 'Συνεργασία ή διαφήμιση', 'Άλλο'], msg: 'Το μήνυμά σας', consent: 'Συμφωνώ να υποβληθούν σε επεξεργασία το όνομα και το email μου ώστε να μπορείτε να απαντήσετε στο μήνυμά μου. <a href="{privacy}">Πολιτική απορρήτου</a>', send: 'Αποστολή', sending: 'Αποστολή…', ok: 'Ευχαριστούμε, το μήνυμά σας μάς έφτασε. Αν χρειαστεί, θα σας απαντήσουμε με email.', err: 'Το μήνυμα δεν στάλθηκε. Δοκιμάστε ξανά σε λίγο.', off: 'Η φόρμα επικοινωνίας θα είναι σύντομα εδώ.' },
+};
+export function contactForm(L, privacyHref) {
+  const F = FL[L];
+  if (!FORM_KEY) return `<p class="tiny">${F.off}</p>`;
+  const opts = F.topics.map(t => `<option>${t}</option>`).join('');
+  return `<form class="cform" id="cform" novalidate>
+<input type="hidden" name="access_key" value="${FORM_KEY}"><input type="hidden" name="from_name" value="egeninadalari.com (${L})">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>${F.name}<input name="name" required maxlength="120" autocomplete="name"></label>
+<label>${F.email}<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+<label>${F.topic}<select name="subject">${opts}</select></label>
+<label>${F.msg}<textarea name="message" required rows="6" maxlength="5000"></textarea></label>
+<label class="ck"><input type="checkbox" name="consent" required> <span>${F.consent.replace('{privacy}', privacyHref)}</span></label>
+<button type="submit">${F.send}</button><p class="cmsg" role="status" aria-live="polite"></p>
+</form>
+<script>(()=>{const f=document.getElementById('cform'),m=f.querySelector('.cmsg'),b=f.querySelector('button');f.addEventListener('submit',async e=>{e.preventDefault();if(!f.reportValidity())return;if(f.botcheck.checked)return;const d=Object.fromEntries(new FormData(f));delete d.consent;d.subject='[Ege\\'nin Adaları] '+d.subject;b.disabled=true;b.textContent=${JSON.stringify(F.sending)};m.className='cmsg';try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});const j=await r.json();if(!j.success)throw 0;f.reset();m.textContent=${JSON.stringify(F.ok)};m.classList.add('ok')}catch(_){m.textContent=${JSON.stringify(F.err)};m.classList.add('err')}b.disabled=false;b.textContent=${JSON.stringify(F.send)}})})()</script>`;
+}
 export const LANGS = ['tr', 'en', 'el'];
 const LABEL = { tr: 'TR', en: 'EN', el: 'ΕΛ' };
 const UPDATED = { tr: '5 Aralık 2026', en: '5 December 2026', el: '5 Δεκεμβρίου 2026' };
@@ -281,18 +305,18 @@ const LEGAL = {
 <p>Bu sitede ücretli içerik ya da sponsorlu sıralama yoktur. İleride sitede reklam ya da ortaklık (affiliate) bağlantıları yer alırsa, bunlar açıkça belirtilecek ve önerilerimizi etkilemeyecektir.</p>
 <p class="tiny">Son güncelleme: ${u}</p>` },
     contact: { title: 'İletişim', desc: 'Ege\'nin Adaları ile iletişim: hata bildirimi, öneri ve iş birlikleri.', html: `
-<p>Bir hata, eskimiş bir feribot bilgisi ya da eklenmesini istediğiniz bir ada veya mekân mı var? Bize yazın.</p>
-<p class="contact"><b>E-posta:</b> <span class="blank">[iletişim e-postası eklenecek]</span></p>
-<p>İş birliği ve reklam teklifleri için de aynı adresi kullanabilirsiniz.</p>` },
+<p>Bir hata, eskimiş bir feribot bilgisi ya da eklenmesini istediğiniz bir ada veya mekân mı var? Aşağıdaki formdan bize yazın. İş birliği ve reklam teklifleri için de aynı formu kullanabilirsiniz.</p>
+${contactForm('tr', `${P}/${LP.privacy}/`)}` },
     privacy: { title: 'Gizlilik ve çerez politikası', desc: 'Ege\'nin Adaları hangi verileri işler, hangi çerezleri kullanır ve haklarınız nelerdir.', html: `
 <p class="tiny">Yürürlük tarihi: ${u}</p>
 <p>Bu politika, Ege'nin Adaları sitesini ziyaret ettiğinizde hangi kişisel verilerin işlendiğini ve haklarınızı açıklar. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) esas alınmıştır.</p>
 <h2>Veri sorumlusu</h2>
-<p>Site sahibi: <span class="blank">[ad soyad veya şirket unvanı eklenecek]</span><br>İletişim: <span class="blank">[iletişim e-postası eklenecek]</span></p>
+<p>Site sahibi: <span class="blank">[ad soyad veya şirket unvanı eklenecek]</span><br>İletişim: <a href="${P}/${LP.contact}/">iletişim formu</a></p>
 <h2>Hangi veriler işleniyor?</h2>
-<p>Sitede üyelik, form ya da yorum alanı yoktur; sizden ad, e-posta gibi bilgiler istemeyiz. Ancak her web sitesinde olduğu gibi şu teknik veriler işlenir:</p>
+<p>Sitede üyelik ya da yorum alanı yoktur. Her web sitesinde olduğu gibi şu veriler işlenir:</p>
 <ul>
-<li><b>Barındırma kayıtları:</b> Site Netlify tarafından barındırılır. Netlify, güvenlik ve hizmetin çalışması için IP adresi, tarayıcı bilgisi ve ziyaret zamanı gibi sunucu kayıtlarını tutar.</li>
+<li><b>İletişim formu:</b> Formu doldurursanız adınız, e-posta adresiniz ve mesajınız, yalnızca mesajınıza yanıt verebilmek amacıyla ve onayınıza dayanarak işlenir. Form, Web3Forms hizmeti aracılığıyla site sahibine e-postayla iletilir; sitede saklanmaz. Mesajlar, yazışma tamamlandıktan sonra en geç bir yıl içinde silinir.</li>
+<li><b>Barındırma kayıtları:</b> Site GitHub Pages (GitHub, Inc.) üzerinde yayınlanır. GitHub, güvenlik ve hizmetin çalışması için IP adresi gibi sunucu kayıtlarını tutar.</li>
 <li><b>Yazı tipleri:</b> Sayfalardaki yazı tipleri Google Fonts üzerinden yüklenir; bu sırada IP adresiniz Google'a iletilir.</li>
 <li><b>Tarayıcıda saklanan ayarlar:</b> Site, çerez yerleştirmez. Harita ve rota planlayıcı tamamen tarayıcınızda çalışır.</li>
 </ul>
@@ -301,7 +325,7 @@ const LEGAL = {
 <h2>Dış bağlantılar</h2>
 <p>Sitede feribot şirketlerine, bilet sitelerine ve fotoğraf arşivlerine bağlantılar vardır. Bu sitelerin kendi gizlilik politikaları geçerlidir.</p>
 <h2>Haklarınız</h2>
-<p>KVKK'nın 11. maddesi ve GDPR kapsamında; verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme ve işlemeye itiraz etme haklarına sahipsiniz. Talepleriniz için yukarıdaki iletişim adresine yazabilirsiniz.</p>
+<p>KVKK'nın 11. maddesi ve GDPR kapsamında; verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme ve işlemeye itiraz etme haklarına sahipsiniz. Talepleriniz için <a href="${P}/${LP.contact}/">iletişim formunu</a> kullanabilirsiniz.</p>
 <h2>Değişiklikler</h2>
 <p>Bu politika gerektiğinde güncellenir; güncel hâli her zaman bu sayfadadır.</p>` }
   }),
@@ -315,18 +339,18 @@ const LEGAL = {
 <p>There is no paid content or sponsored ranking on this site. If advertising or affiliate links are added in future, they will be clearly marked and will not influence our recommendations.</p>
 <p class="tiny">Last updated: ${u}</p>` },
     contact: { title: 'Contact', desc: 'Contact Aegean Islands: corrections, suggestions and partnerships.', html: `
-<p>Found a mistake, an out-of-date ferry detail, or an island or place you would like us to add? Write to us.</p>
-<p class="contact"><b>Email:</b> <span class="blank">[contact email to be added]</span></p>
-<p>Use the same address for partnership and advertising enquiries.</p>` },
+<p>Found a mistake, an out-of-date ferry detail, or an island or place you would like us to add? Write to us using the form below. You can use the same form for partnership and advertising enquiries.</p>
+${contactForm('en', `${P}/${LP.privacy}/`)}` },
     privacy: { title: 'Privacy and cookie policy', desc: 'What data Aegean Islands processes, which cookies it uses and your rights.', html: `
 <p class="tiny">Effective date: ${u}</p>
 <p>This policy explains what personal data is processed when you visit Aegean Islands, and your rights. It is based on the EU General Data Protection Regulation (GDPR) and Turkey's Personal Data Protection Law No. 6698 (KVKK).</p>
 <h2>Data controller</h2>
-<p>Site owner: <span class="blank">[name or company to be added]</span><br>Contact: <span class="blank">[contact email to be added]</span></p>
+<p>Site owner: <span class="blank">[name or company to be added]</span><br>Contact: <a href="${P}/${LP.contact}/">contact form</a></p>
 <h2>What data is processed?</h2>
-<p>The site has no accounts, forms or comments; we do not ask for your name or email. As with any website, however, the following technical data is processed:</p>
+<p>The site has no accounts or comments. As with any website, the following data is processed:</p>
 <ul>
-<li><b>Hosting logs:</b> The site is hosted by Netlify, which keeps server logs such as IP address, browser details and time of visit for security and to run the service.</li>
+<li><b>Contact form:</b> If you fill in the form, your name, email and message are processed only so that we can reply, based on your consent. The form is delivered to the site owner by email through the Web3Forms service and is not stored on the site. Messages are deleted at the latest one year after the conversation ends.</li>
+<li><b>Hosting logs:</b> The site is published on GitHub Pages (GitHub, Inc.), which keeps server logs such as IP address for security and to run the service.</li>
 <li><b>Fonts:</b> Fonts are loaded from Google Fonts, which means your IP address is sent to Google.</li>
 <li><b>Browser storage:</b> The site sets no cookies. The map and route planner run entirely in your browser.</li>
 </ul>
@@ -335,7 +359,7 @@ const LEGAL = {
 <h2>External links</h2>
 <p>The site links to ferry operators, ticketing sites and photo archives. Their own privacy policies apply.</p>
 <h2>Your rights</h2>
-<p>Under the GDPR and KVKK you have the right to know whether your data is processed, to request information, to ask for it to be corrected or erased, and to object to processing. Write to the contact address above.</p>
+<p>Under the GDPR and KVKK you have the right to know whether your data is processed, to request information, to ask for it to be corrected or erased, and to object to processing. Use the <a href="${P}/${LP.contact}/">contact form</a>.</p>
 <h2>Changes</h2>
 <p>This policy is updated when needed; the current version is always on this page.</p>` }
   }),
@@ -349,18 +373,18 @@ const LEGAL = {
 <p>Ο ιστότοπος δεν έχει πληρωμένο περιεχόμενο ούτε χορηγούμενες κατατάξεις. Αν στο μέλλον προστεθούν διαφημίσεις ή συνεργατικοί σύνδεσμοι (affiliate), θα επισημαίνονται με σαφήνεια και δεν θα επηρεάζουν τις προτάσεις μας.</p>
 <p class="tiny">Τελευταία ενημέρωση: ${u}</p>` },
     contact: { title: 'Επικοινωνία', desc: 'Επικοινωνία με τα Νησιά του Αιγαίου: διορθώσεις, προτάσεις και συνεργασίες.', html: `
-<p>Βρήκατε κάποιο λάθος, ένα παρωχημένο δρομολόγιο ή ένα νησί ή μέρος που θέλετε να προσθέσουμε; Γράψτε μας.</p>
-<p class="contact"><b>Email:</b> <span class="blank">[θα προστεθεί email επικοινωνίας]</span></p>
-<p>Για συνεργασίες και διαφήμιση χρησιμοποιήστε την ίδια διεύθυνση.</p>` },
+<p>Βρήκατε κάποιο λάθος, ένα παρωχημένο δρομολόγιο ή ένα νησί ή μέρος που θέλετε να προσθέσουμε; Γράψτε μας μέσω της παρακάτω φόρμας. Χρησιμοποιήστε την ίδια φόρμα και για συνεργασίες ή διαφήμιση.</p>
+${contactForm('el', `${P}/${LP.privacy}/`)}` },
     privacy: { title: 'Πολιτική απορρήτου και cookies', desc: 'Ποια δεδομένα επεξεργάζονται τα Νησιά του Αιγαίου, ποια cookies χρησιμοποιούνται και ποια είναι τα δικαιώματά σας.', html: `
 <p class="tiny">Ημερομηνία ισχύος: ${u}</p>
 <p>Η πολιτική αυτή εξηγεί ποια προσωπικά δεδομένα υποβάλλονται σε επεξεργασία όταν επισκέπτεστε τα Νησιά του Αιγαίου και ποια είναι τα δικαιώματά σας. Βασίζεται στον Γενικό Κανονισμό Προστασίας Δεδομένων της ΕΕ (ΓΚΠΔ/GDPR) και στον τουρκικό νόμο 6698 για την προστασία προσωπικών δεδομένων (KVKK).</p>
 <h2>Υπεύθυνος επεξεργασίας</h2>
-<p>Ιδιοκτήτης: <span class="blank">[θα προστεθεί όνομα ή επωνυμία]</span><br>Επικοινωνία: <span class="blank">[θα προστεθεί email επικοινωνίας]</span></p>
+<p>Ιδιοκτήτης: <span class="blank">[θα προστεθεί όνομα ή επωνυμία]</span><br>Επικοινωνία: <a href="${P}/${LP.contact}/">φόρμα επικοινωνίας</a></p>
 <h2>Ποια δεδομένα υποβάλλονται σε επεξεργασία;</h2>
-<p>Ο ιστότοπος δεν έχει λογαριασμούς, φόρμες ή σχόλια· δεν ζητάμε όνομα ή email. Όπως σε κάθε ιστότοπο, ωστόσο, υποβάλλονται σε επεξεργασία τα εξής τεχνικά δεδομένα:</p>
+<p>Ο ιστότοπος δεν έχει λογαριασμούς ή σχόλια. Όπως σε κάθε ιστότοπο, υποβάλλονται σε επεξεργασία τα εξής δεδομένα:</p>
 <ul>
-<li><b>Αρχεία φιλοξενίας:</b> Ο ιστότοπος φιλοξενείται από τη Netlify, η οποία τηρεί αρχεία καταγραφής διακομιστή, όπως διεύθυνση IP, στοιχεία προγράμματος περιήγησης και ώρα επίσκεψης, για λόγους ασφάλειας και λειτουργίας.</li>
+<li><b>Φόρμα επικοινωνίας:</b> Αν συμπληρώσετε τη φόρμα, το όνομα, το email και το μήνυμά σας υποβάλλονται σε επεξεργασία μόνο για να σας απαντήσουμε, με βάση τη συγκατάθεσή σας. Η φόρμα αποστέλλεται στον ιδιοκτήτη του ιστότοπου με email μέσω της υπηρεσίας Web3Forms και δεν αποθηκεύεται στον ιστότοπο. Τα μηνύματα διαγράφονται το αργότερο ένα έτος μετά το τέλος της επικοινωνίας.</li>
+<li><b>Αρχεία φιλοξενίας:</b> Ο ιστότοπος δημοσιεύεται στο GitHub Pages (GitHub, Inc.), το οποίο τηρεί αρχεία καταγραφής διακομιστή, όπως διεύθυνση IP, για λόγους ασφάλειας και λειτουργίας.</li>
 <li><b>Γραμματοσειρές:</b> Οι γραμματοσειρές φορτώνονται από το Google Fonts, οπότε η διεύθυνση IP σας αποστέλλεται στη Google.</li>
 <li><b>Αποθήκευση στο πρόγραμμα περιήγησης:</b> Ο ιστότοπος δεν τοποθετεί cookies. Ο χάρτης και ο σχεδιασμός διαδρομής λειτουργούν εξ ολοκλήρου στον υπολογιστή σας.</li>
 </ul>
@@ -369,7 +393,7 @@ const LEGAL = {
 <h2>Εξωτερικοί σύνδεσμοι</h2>
 <p>Ο ιστότοπος παραπέμπει σε ακτοπλοϊκές εταιρείες, ιστότοπους εισιτηρίων και αρχεία φωτογραφιών. Ισχύουν οι δικές τους πολιτικές απορρήτου.</p>
 <h2>Τα δικαιώματά σας</h2>
-<p>Σύμφωνα με τον ΓΚΠΔ και τον KVKK έχετε δικαίωμα να μάθετε αν υποβάλλονται σε επεξεργασία δεδομένα σας, να ζητήσετε πληροφορίες, διόρθωση ή διαγραφή και να αντιταχθείτε στην επεξεργασία. Γράψτε στη διεύθυνση επικοινωνίας παραπάνω.</p>
+<p>Σύμφωνα με τον ΓΚΠΔ και τον KVKK έχετε δικαίωμα να μάθετε αν υποβάλλονται σε επεξεργασία δεδομένα σας, να ζητήσετε πληροφορίες, διόρθωση ή διαγραφή και να αντιταχθείτε στην επεξεργασία. Χρησιμοποιήστε τη <a href="${P}/${LP.contact}/">φόρμα επικοινωνίας</a>.</p>
 <h2>Αλλαγές</h2>
 <p>Η πολιτική ενημερώνεται όταν χρειάζεται· η τρέχουσα έκδοση βρίσκεται πάντα σε αυτή τη σελίδα.</p>` }
   })
@@ -445,6 +469,7 @@ h3{font-size:19px;margin:22px 0 10px}
 section+section{margin-top:28px}.mmn{fill:#fff!important;stroke:none!important;font-weight:800}
 .more summary{cursor:pointer;font-weight:700;color:var(--link);padding:10px 0}.more .cards{margin-top:4px}.opl a{font-weight:600}
 .blank{background:#fff3b0;color:#5a4a00;padding:1px 6px;border-radius:4px}
+.cform{display:grid;gap:14px;max-width:560px;margin:18px 0 8px}.cform label{display:grid;gap:6px;font-weight:600;font-size:.95rem}.cform input,.cform select,.cform textarea{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #c9d3e3;border-radius:10px;background:#fff;color:inherit}.cform textarea{resize:vertical}.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid #2f7fd8;outline-offset:1px}.cform .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem}.cform .ck input{margin-top:2px;width:18px;height:18px;padding:0;flex:none;accent-color:#1f5fae}.cform button{justify-self:start;font:inherit;font-weight:700;background:#1f5fae;color:#fff;border:0;border-radius:999px;padding:11px 26px;cursor:pointer}.cform button:disabled{opacity:.6}.cform .hp{position:absolute;left:-9999px}.cmsg{margin:0}.cmsg.ok{color:#1b7a3a}.cmsg.err{color:#b3261e}
 .foot{background:var(--sea);color:#dbe8f8;font-size:15px;margin-top:32px}
 .foot-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .foot a{color:#fff;margin-right:16px;display:inline-block;padding:4px 0}.foot .tiny{color:#b9cde6}
