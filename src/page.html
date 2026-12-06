@@ -2,6 +2,7 @@
 <html lang="{{htmlLang}}">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{metaDesc}}">
@@ -65,7 +66,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 .main{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(340px,1fr);gap:24px;align-items:start}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
-.mapbox{background:var(--sea);border-radius:18px;overflow:hidden;position:relative;box-shadow:0 18px 40px -24px #0a2a5a}
+.mapbox{overscroll-behavior:contain;background:var(--sea);border-radius:18px;overflow:hidden;position:relative;box-shadow:0 18px 40px -24px #0a2a5a}
 .mapbox svg{display:block;width:100%;height:auto}
 .land{fill:var(--land);stroke:#0b3c75;stroke-width:.6}
 .land.tr{fill:var(--land2)}
@@ -372,7 +373,8 @@ document.getElementById('zout').onclick=()=>zoomAt(1/1.5);
 document.getElementById('zreset').onclick=()=>filt('');
 zr.oninput=()=>zoomAt((+zr.value)/(1000/VB[2]));
 const toUser=(e)=>{const r=map.getBoundingClientRect();return[VB[0]+(e.clientX-r.left)/r.width*VB[2],VB[1]+(e.clientY-r.top)/r.height*VB[3]]};
-document.querySelector('.mapbox').addEventListener('wheel',e=>{e.preventDefault();const [x,y]=toUser(e);zoomAt(Math.exp(-e.deltaY*.0018),x,y)},{passive:false});
+let wLock=0,wY=0;addEventListener('scroll',()=>{if(performance.now()<wLock&&Math.abs(scrollY-wY)>1)scrollTo(scrollX,wY)},{passive:true});
+document.querySelector('.mapbox').addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();const n=performance.now();if(n>wLock)wY=scrollY;wLock=n+450;const [x,y]=toUser(e);zoomAt(Math.exp(-e.deltaY*.0018),x,y)},{passive:false});
 const ptrs=new Map();let moved=false,pinch0=0;
 map.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y)}});
 map.addEventListener('pointermove',e=>{const p0=ptrs.get(e.pointerId);if(!p0)return;
