@@ -1024,11 +1024,12 @@ function hubOf(id){const h=HE.find(e=>e[0]===id&&e[2]==='feribot');return h?HB[h
 function nbrs(id){const o=[];for(const r of R){if(r[0]===id)o.push([r[1],1]);if(r[1]===id)o.push([r[0],1])}
  for(const r of PR){if(r[0]===id)o.push([r[1],1]);if(r[1]===id)o.push([r[0],1])}
  for(const t of TRR){if(t[0]===id)o.push([t[1],1]);if(t[1]===id)o.push([t[0],1])}
- for(const r of XR){if(r[0]===id)o.push([r[1],1.05]);if(r[1]===id)o.push([r[0],1.05])}
+ for(const r of XR){if(r[0]===id)o.push([r[1],1.2]);if(r[1]===id)o.push([r[0],1.2])}
  for(const e of HE){const w=e[2]==='kara'?1.6:1.1;if(e[0]===id)o.push([e[1],w]);if(e[1]===id)o.push([e[0],w])}return o}
+const km=(a,b)=>{const p=P(a),q=P(b);return p&&q?Math.hypot(p[0]-q[0],p[1]-q[1])*KMU:0};
 function route(a,b){const dist={[a]:0},prev={},q=new Set([a]);
  while(q.size){let u=null;for(const n of q)if(u===null||dist[n]<dist[u])u=n;q.delete(u);if(u===b)break;
-  for(const [v,w] of nbrs(u)){const d=dist[u]+w;if(dist[v]===undefined||d<dist[v]){dist[v]=d;prev[v]=u;q.add(v)}}}
+  for(const [v,w] of nbrs(u)){const d=dist[u]+w+km(u,v)/400;if(dist[v]===undefined||d<dist[v]){dist[v]=d;prev[v]=u;q.add(v)}}}
  if(dist[b]===undefined)return null;const p=[b];while(p[0]!==a)p.unshift(prev[p[0]]);return p}
 function edgeInfo(a,b){const r=R.find(r=>(r[0]===a&&r[1]===b)||(r[0]===b&&r[1]===a))||PR.find(r=>(r[0]===a&&r[1]===b)||(r[0]===b&&r[1]===a));if(r)return{a,b,r,kind:'feribot'};
  const t=TRR.find(t=>(t[0]===a&&t[1]===b)||(t[0]===b&&t[1]===a));if(t)return{a,b,t,kind:'tr'};
