@@ -5,7 +5,7 @@ import fs from 'fs';
 export const SITE = 'https://egeninadalari.com';
 export const BASE = new URL(SITE).pathname.replace(/\/$/, '');
 // Web3Forms erişim anahtarı (alıcı e-posta adresi sitede görünmez; anahtar herkese açık olabilir)
-export const FORM_KEY = '';
+export const FORM_KEY = '9f1849e7-aa28-491c-a8ae-b055ba00b5e7';
 
 const FL = {
   tr: { name: 'Adınız soyadınız', email: 'E-posta adresiniz', topic: 'Konu', topics: ['Hata ya da eskimiş bilgi', 'Öneri (ada, mekân, rota)', 'İş birliği ya da reklam', 'Diğer'], msg: 'Mesajınız', consent: 'Mesajıma yanıt verilebilmesi için adımın ve e-posta adresimin işlenmesine izin veriyorum. <a href="{privacy}">Gizlilik politikası</a>', send: 'Gönder', sending: 'Gönderiliyor…', ok: 'Teşekkürler, mesajınız bize ulaştı. Gerekirse e-postayla dönüş yapacağız.', err: 'Mesaj gönderilemedi. Lütfen biraz sonra tekrar deneyin.', off: 'İletişim formu çok yakında burada olacak.' },

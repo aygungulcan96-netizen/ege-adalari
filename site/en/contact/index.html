@@ -15,6 +15,16 @@
 <header class="nav"><div class="wrap nav-in"><a class="logo" href="/en/">Aegean islands</a><nav aria-label="Main menu"><a href="/en/">Map</a><a href="/en/islands/">Islands</a><a href="/en/ferries/">Ferry routes</a><a href="/en/ideas/">Ideas</a><a href="/en/#rota">Route planner</a><a href="/en/about/">About</a><span class="langs " aria-label="Language"><a href="/iletisim/" hreflang="tr" lang="tr">TR</a><b aria-current="true">EN</b><a href="/el/epikoinonia/" hreflang="el" lang="el">ΕΛ</a></span></nav></div></header>
 <main><section class="hero band"><div class="wrap"><h1>Contact</h1></div></section><div class="band"><div class="wrap prose">
 <p>Found a mistake, an out-of-date ferry detail, or an island or place you would like us to add? Write to us using the form below. You can use the same form for partnership and advertising enquiries.</p>
-<p class="tiny">A contact form will be here very soon.</p></div></div></main>
+<form class="cform" id="cform" novalidate>
+<input type="hidden" name="access_key" value="9f1849e7-aa28-491c-a8ae-b055ba00b5e7"><input type="hidden" name="from_name" value="egeninadalari.com (en)">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Your name<input name="name" required maxlength="120" autocomplete="name"></label>
+<label>Your email<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+<label>Subject<select name="subject"><option>A mistake or out-of-date detail</option><option>A suggestion (island, place, route)</option><option>Partnership or advertising</option><option>Other</option></select></label>
+<label>Your message<textarea name="message" required rows="6" maxlength="5000"></textarea></label>
+<label class="ck"><input type="checkbox" name="consent" required> <span>I agree that my name and email may be processed so that you can reply to my message. <a href="/en/privacy/">Privacy policy</a></span></label>
+<button type="submit">Send</button><p class="cmsg" role="status" aria-live="polite"></p>
+</form>
+<script>(()=>{const f=document.getElementById('cform'),m=f.querySelector('.cmsg'),b=f.querySelector('button');f.addEventListener('submit',async e=>{e.preventDefault();if(!f.reportValidity())return;if(f.botcheck.checked)return;const d=Object.fromEntries(new FormData(f));delete d.consent;d.subject='[Ege\'nin Adaları] '+d.subject;b.disabled=true;b.textContent="Sending…";m.className='cmsg';try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});const j=await r.json();if(!j.success)throw 0;f.reset();m.textContent="Thank you, your message has reached us. We will reply by email if needed.";m.classList.add('ok')}catch(_){m.textContent="Your message could not be sent. Please try again in a moment.";m.classList.add('err')}b.disabled=false;b.textContent="Send"})})()</script></div></div></main>
 <footer class="foot band"><div class="wrap foot-in"><div><b>Aegean islands</b><br>An independent guide to the Greek islands.</div><nav aria-label="Footer menu"><a href="/en/islands/">All islands</a><a href="/en/ferries/">Ferry routes</a><a href="/en/ideas/">Ideas</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a><a href="/en/privacy/">Privacy and cookies</a></nav><div class="tiny">Map data: Natural Earth · Ferry data: gtp.gr and ferry operators</div></div></footer>
 </body></html>

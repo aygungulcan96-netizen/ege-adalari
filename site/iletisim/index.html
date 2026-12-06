@@ -15,6 +15,16 @@
 <header class="nav"><div class="wrap nav-in"><a class="logo" href="/">Ege&#39;nin adaları</a><nav aria-label="Ana menü"><a href="/">Harita</a><a href="/adalar/">Adalar</a><a href="/feribot/">Feribot hatları</a><a href="/oneriler/">Öneriler</a><a href="/#rota">Rota planlayıcı</a><a href="/hakkinda/">Hakkında</a><span class="langs " aria-label="Dil"><b aria-current="true">TR</b><a href="/en/contact/" hreflang="en" lang="en">EN</a><a href="/el/epikoinonia/" hreflang="el" lang="el">ΕΛ</a></span></nav></div></header>
 <main><section class="hero band"><div class="wrap"><h1>İletişim</h1></div></section><div class="band"><div class="wrap prose">
 <p>Bir hata, eskimiş bir feribot bilgisi ya da eklenmesini istediğiniz bir ada veya mekân mı var? Aşağıdaki formdan bize yazın. İş birliği ve reklam teklifleri için de aynı formu kullanabilirsiniz.</p>
-<p class="tiny">İletişim formu çok yakında burada olacak.</p></div></div></main>
+<form class="cform" id="cform" novalidate>
+<input type="hidden" name="access_key" value="9f1849e7-aa28-491c-a8ae-b055ba00b5e7"><input type="hidden" name="from_name" value="egeninadalari.com (tr)">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Adınız soyadınız<input name="name" required maxlength="120" autocomplete="name"></label>
+<label>E-posta adresiniz<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+<label>Konu<select name="subject"><option>Hata ya da eskimiş bilgi</option><option>Öneri (ada, mekân, rota)</option><option>İş birliği ya da reklam</option><option>Diğer</option></select></label>
+<label>Mesajınız<textarea name="message" required rows="6" maxlength="5000"></textarea></label>
+<label class="ck"><input type="checkbox" name="consent" required> <span>Mesajıma yanıt verilebilmesi için adımın ve e-posta adresimin işlenmesine izin veriyorum. <a href="/gizlilik/">Gizlilik politikası</a></span></label>
+<button type="submit">Gönder</button><p class="cmsg" role="status" aria-live="polite"></p>
+</form>
+<script>(()=>{const f=document.getElementById('cform'),m=f.querySelector('.cmsg'),b=f.querySelector('button');f.addEventListener('submit',async e=>{e.preventDefault();if(!f.reportValidity())return;if(f.botcheck.checked)return;const d=Object.fromEntries(new FormData(f));delete d.consent;d.subject='[Ege\'nin Adaları] '+d.subject;b.disabled=true;b.textContent="Gönderiliyor…";m.className='cmsg';try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});const j=await r.json();if(!j.success)throw 0;f.reset();m.textContent="Teşekkürler, mesajınız bize ulaştı. Gerekirse e-postayla dönüş yapacağız.";m.classList.add('ok')}catch(_){m.textContent="Mesaj gönderilemedi. Lütfen biraz sonra tekrar deneyin.";m.classList.add('err')}b.disabled=false;b.textContent="Gönder"})})()</script></div></div></main>
 <footer class="foot band"><div class="wrap foot-in"><div><b>Ege&#39;nin adaları</b><br>Türkiye&#39;den Yunan adalarına bağımsız gezi rehberi.</div><nav aria-label="Alt menü"><a href="/adalar/">Bütün adalar</a><a href="/feribot/">Feribot hatları</a><a href="/oneriler/">Öneriler</a><a href="/hakkinda/">Hakkında</a><a href="/iletisim/">İletişim</a><a href="/gizlilik/">Gizlilik ve çerezler</a></nav><div class="tiny">Harita verisi: Natural Earth · Feribot verisi: gtp.gr ve feribot şirketleri</div></div></footer>
 </body></html>
