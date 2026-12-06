@@ -350,7 +350,18 @@
    "Mart–Kasım, Vathi ve Pisagorio limanlarına; kışın Vathi'ye haftada 1": "March–November, to Vathy and Pythagorio; once a week to Vathy in winter",
    "Tüm yıl; haftada 4–6, Mikonos ve İkarya üzerinden": "All year; 4–6 a week, via Mykonos and Ikaria",
    "Tüm yıl; haftada 2": "All year; 2 a week",
-   "Haftada 1–3; Sisam, İkarya ve Mikonos üzerinden": "1–3 a week; via Samos, Ikaria and Mykonos"
+   "Haftada 1–3; Sisam, İkarya ve Mikonos üzerinden": "1–3 a week; via Samos, Ikaria and Mykonos",
+   "Mayıs ortası–Eylül; günde 1": "Mid-May to September; 1 a day",
+   "Mayıs ortası–Eylül; günde 1, ara duraklı (Seajets Superjet hattı)": "Mid-May to September; 1 a day, with stops on the way (Seajets Superjet route)",
+   "Geçen yıl Mayıs–Ekim; yaz tarifesi henüz yayımlanmadı": "Ran May–October last year; summer timetable not yet published",
+   "Mart–Eylül; haftada 2–3": "March–September; 2–3 a week",
+   "Kışın haftada ~1; yaz tarifesi henüz yayımlanmadı": "About 1 a week in winter; summer timetable not yet published",
+   "Kışın haftada 2; yaz tarifesi henüz yayımlanmadı": "2 a week in winter; summer timetable not yet published",
+   "Tüm yıl; haftada 3, Semadirek üzerinden": "All year; 3 a week, via Samothraki",
+   "Aralık–Nisan haftada ~1; yaz tarifesi henüz yayımlanmadı": "About 1 a week December–April; summer timetable not yet published",
+   "Kışın haftada 1 (Sami); yazın yok": "1 a week in winter (Sami); none in summer",
+   "Kışın haftada ~1; yaz tarifesi henüz yayımlanmadı, Limni üzerinden": "About 1 a week in winter, via Lemnos; summer timetable not yet published",
+   "Tüm yıl; haftada 2, Temmuz–Eylül 3": "All year; 2 a week, 3 in July–September"
   },
   "lang": "en"
  },
@@ -696,7 +707,18 @@
    "Mart–Kasım, Vathi ve Pisagorio limanlarına; kışın Vathi'ye haftada 1": "Μάρτιος–Νοέμβριος, προς Βαθύ και Πυθαγόρειο· τον χειμώνα 1 την εβδομάδα προς Βαθύ",
    "Tüm yıl; haftada 4–6, Mikonos ve İkarya üzerinden": "Όλο τον χρόνο· 4–6 την εβδομάδα, μέσω Μυκόνου και Ικαρίας",
    "Tüm yıl; haftada 2": "Όλο τον χρόνο· 2 την εβδομάδα",
-   "Haftada 1–3; Sisam, İkarya ve Mikonos üzerinden": "1–3 την εβδομάδα· μέσω Σάμου, Ικαρίας και Μυκόνου"
+   "Haftada 1–3; Sisam, İkarya ve Mikonos üzerinden": "1–3 την εβδομάδα· μέσω Σάμου, Ικαρίας και Μυκόνου",
+   "Mayıs ortası–Eylül; günde 1": "Μέσα Μαΐου–Σεπτέμβριος· 1 την ημέρα",
+   "Mayıs ortası–Eylül; günde 1, ara duraklı (Seajets Superjet hattı)": "Μέσα Μαΐου–Σεπτέμβριος· 1 την ημέρα, με ενδιάμεσες στάσεις (γραμμή Superjet της Seajets)",
+   "Geçen yıl Mayıs–Ekim; yaz tarifesi henüz yayımlanmadı": "Πέρυσι Μάιος–Οκτώβριος· το θερινό πρόγραμμα δεν έχει ανακοινωθεί ακόμη",
+   "Mart–Eylül; haftada 2–3": "Μάρτιος–Σεπτέμβριος· 2–3 την εβδομάδα",
+   "Kışın haftada ~1; yaz tarifesi henüz yayımlanmadı": "Περίπου 1 την εβδομάδα τον χειμώνα· το θερινό πρόγραμμα δεν έχει ανακοινωθεί ακόμη",
+   "Kışın haftada 2; yaz tarifesi henüz yayımlanmadı": "2 την εβδομάδα τον χειμώνα· το θερινό πρόγραμμα δεν έχει ανακοινωθεί ακόμη",
+   "Tüm yıl; haftada 3, Semadirek üzerinden": "Όλο τον χρόνο· 3 την εβδομάδα, μέσω Σαμοθράκης",
+   "Aralık–Nisan haftada ~1; yaz tarifesi henüz yayımlanmadı": "Περίπου 1 την εβδομάδα Δεκέμβριο–Απρίλιο· το θερινό πρόγραμμα δεν έχει ανακοινωθεί ακόμη",
+   "Kışın haftada 1 (Sami); yazın yok": "1 την εβδομάδα τον χειμώνα (Σάμη)· όχι το καλοκαίρι",
+   "Kışın haftada ~1; yaz tarifesi henüz yayımlanmadı, Limni üzerinden": "Περίπου 1 την εβδομάδα τον χειμώνα, μέσω Λήμνου· το θερινό πρόγραμμα δεν έχει ανακοινωθεί ακόμη",
+   "Tüm yıl; haftada 2, Temmuz–Eylül 3": "Όλο τον χρόνο· 2 την εβδομάδα, 3 τον Ιούλιο–Σεπτέμβριο"
   },
   "lang": "el"
  }
