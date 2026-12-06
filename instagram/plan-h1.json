@@ -12,7 +12,12 @@
    "thumb_offset": 6500,
    "story": {
     "video_url": "https://egeninadalari.com/ig/h1/sabah-1-acilis.mp4"
-   }
+   },
+   "onay": true,
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "18112780622340257",
+   "hikaye_media_id": "18100083143141995"
   },
   {
    "date": "2026-12-06",
@@ -28,7 +33,10 @@
    "caption": "13 limandan 18 hat, tek listede 🔖 Yaz planı yapacaksan kaydet. Ayvalık'tan Kaş'a hangi limandan hangi adaya gidilir, yolculuk ne kadar sürer.\nFirmalar ve hat sayfaları: egeninadalari.com/feribot\n#feribot #yunanadaları #kapıdavize #egeadaları #tatil",
    "story": {
     "image_url": "https://egeninadalari.com/ig/h1/car-feribot-1.jpg"
-   }
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
   },
   {
    "date": "2026-12-06",
@@ -39,7 +47,10 @@
    "thumb_offset": 4500,
    "story": {
     "video_url": "https://egeninadalari.com/ig/h1/ada-sakiz.mp4"
-   }
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
   },
   {
    "date": "2026-12-07",
@@ -50,7 +61,10 @@
    "thumb_offset": 1500,
    "story": {
     "video_url": "https://egeninadalari.com/ig/h1/sabah-2-planlayici.mp4"
-   }
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
   },
   {
    "date": "2026-12-07",
@@ -61,7 +75,10 @@
    "thumb_offset": 4500,
    "story": {
     "video_url": "https://egeninadalari.com/ig/h1/ada-santorini.mp4"
-   }
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
   },
   {
    "date": "2026-12-08",
@@ -72,7 +89,10 @@
    "thumb_offset": 3500,
    "story": {
     "video_url": "https://egeninadalari.com/ig/h1/sabah-3-kartpostal.mp4"
-   }
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
   },
   {
    "date": "2026-12-08",
@@ -87,7 +107,10 @@
    "caption": "Schengen vizesi olmadan gidebileceğin 12 Yunan adası, en yakın limanlar ve bilmen gereken kurallar 🛂 Program 31 Mart 2026'da bir yıl uzatıldı; yola çıkmadan güncel durumu kontrol et.\nRotanı planla: egeninadalari.com\n#kapıdavize #yunanadaları #schengen #egeadaları #tatil",
    "story": {
     "image_url": "https://egeninadalari.com/ig/h1/car-vize-1.jpg"
-   }
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
   },
   {
    "date": "2026-12-08",
@@ -98,7 +121,10 @@
    "thumb_offset": 4500,
    "story": {
     "video_url": "https://egeninadalari.com/ig/h1/ada-midilli.mp4"
-   }
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
   },
   {
    "date": "2026-12-09",
@@ -109,7 +135,10 @@
    "thumb_offset": 1500,
    "story": {
     "video_url": "https://egeninadalari.com/ig/h1/sabah-4-limanlar.mp4"
-   }
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
   },
   {
    "date": "2026-12-09",
@@ -120,7 +149,10 @@
    "thumb_offset": 4500,
    "story": {
     "video_url": "https://egeninadalari.com/ig/h1/ada-mikonos.mp4"
-   }
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
   },
   {
    "date": "2026-12-10",
@@ -131,7 +163,10 @@
    "thumb_offset": 6000,
    "story": {
     "video_url": "https://egeninadalari.com/ig/h1/sabah-5-vize.mp4"
-   }
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
   },
   {
    "date": "2026-12-10",
@@ -148,7 +183,10 @@
    "caption": "Mikonos, Paros, Naksos ve Santorini tek rotada 🗺️ Gün gün plan ve aradaki feribotlar. İlk Kiklad tatilin için kaydet.\nRotanın tamamı: egeninadalari.com/oneriler\n#kiklad #santorini #mikonos #yunanadaları #adaatlama",
    "story": {
     "image_url": "https://egeninadalari.com/ig/h1/car-kiklad-1.jpg"
-   }
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
   },
   {
    "date": "2026-12-10",
@@ -159,7 +197,10 @@
    "thumb_offset": 4500,
    "story": {
     "video_url": "https://egeninadalari.com/ig/h1/ada-rodos.mp4"
-   }
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
   },
   {
    "date": "2026-12-11",
@@ -170,7 +211,10 @@
    "thumb_offset": 1500,
    "story": {
     "video_url": "https://egeninadalari.com/ig/h1/sabah-6-rotalar.mp4"
-   }
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
   },
   {
    "date": "2026-12-11",
@@ -181,7 +225,10 @@
    "thumb_offset": 4500,
    "story": {
     "video_url": "https://egeninadalari.com/ig/h1/ada-kos.mp4"
-   }
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
   },
   {
    "date": "2026-12-12",
@@ -192,7 +239,10 @@
    "thumb_offset": 1500,
    "story": {
     "video_url": "https://egeninadalari.com/ig/h1/sabah-7-adasayfasi.mp4"
-   }
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
   },
   {
    "date": "2026-12-12",
@@ -203,7 +253,11 @@
    "thumb_offset": 4500,
    "story": {
     "video_url": "https://egeninadalari.com/ig/h1/ada-naxos.mp4"
-   }
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
   }
- ]
+ ],
+ "not": "Saatler Europe/Istanbul. Medya dosyaları egeninadalari.com/ig/h1/ altında (kaynak: src/static/ig/h1/). Durum yalnızca bu dosyada tutulur."
 }
