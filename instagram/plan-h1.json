@@ -51,8 +51,10 @@
     "video_url": "https://egeninadalari.com/ig/h1/ada-sakiz.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "18323729539304144",
+   "hikaye_media_id": "18030688619874582"
   },
   {
    "date": "2026-12-07",
