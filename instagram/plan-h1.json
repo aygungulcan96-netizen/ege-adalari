@@ -35,8 +35,10 @@
     "image_url": "https://egeninadalari.com/ig/h1/car-feribot-1.jpg"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "17979370283940552",
+   "hikaye_media_id": "18136652920792026"
   },
   {
    "date": "2026-12-06",
