@@ -347,7 +347,10 @@
    "Neapoli'den feribot (Diakofti limanı)": "Ferry from Neapoli (Diakofti port)",
    "Yıl boyu Jalem Tur ve Turyol; yazın daha çok firma": "All year with Jalem Tur and Turyol; more operators in summer",
    "Yıl boyu; kışın Ertürk ve Tilos Travel haftada 3–4, yazın İDO ve Turyol da çalışıyor": "All year; in winter Ertürk and Tilos Travel 3–4 a week, in summer İDO and Turyol also sail",
-   "Mart–Kasım, Vathi ve Pisagorio limanlarına; kışın Vathi'ye haftada 1": "March–November, to Vathy and Pythagorio; once a week to Vathy in winter"
+   "Mart–Kasım, Vathi ve Pisagorio limanlarına; kışın Vathi'ye haftada 1": "March–November, to Vathy and Pythagorio; once a week to Vathy in winter",
+   "Tüm yıl; haftada 4–6, Mikonos ve İkarya üzerinden": "All year; 4–6 a week, via Mykonos and Ikaria",
+   "Tüm yıl; haftada 2": "All year; 2 a week",
+   "Haftada 1–3; Sisam, İkarya ve Mikonos üzerinden": "1–3 a week; via Samos, Ikaria and Mykonos"
   },
   "lang": "en"
  },
@@ -690,7 +693,10 @@
    "Neapoli'den feribot (Diakofti limanı)": "Πλοίο από Νεάπολη (λιμάνι Διακοφτίου)",
    "Yıl boyu Jalem Tur ve Turyol; yazın daha çok firma": "Όλο τον χρόνο με Jalem Tur και Turyol· περισσότερες εταιρείες το καλοκαίρι",
    "Yıl boyu; kışın Ertürk ve Tilos Travel haftada 3–4, yazın İDO ve Turyol da çalışıyor": "Όλο τον χρόνο· τον χειμώνα Ertürk και Tilos Travel 3–4 την εβδομάδα, το καλοκαίρι και İDO και Turyol",
-   "Mart–Kasım, Vathi ve Pisagorio limanlarına; kışın Vathi'ye haftada 1": "Μάρτιος–Νοέμβριος, προς Βαθύ και Πυθαγόρειο· τον χειμώνα 1 την εβδομάδα προς Βαθύ"
+   "Mart–Kasım, Vathi ve Pisagorio limanlarına; kışın Vathi'ye haftada 1": "Μάρτιος–Νοέμβριος, προς Βαθύ και Πυθαγόρειο· τον χειμώνα 1 την εβδομάδα προς Βαθύ",
+   "Tüm yıl; haftada 4–6, Mikonos ve İkarya üzerinden": "Όλο τον χρόνο· 4–6 την εβδομάδα, μέσω Μυκόνου και Ικαρίας",
+   "Tüm yıl; haftada 2": "Όλο τον χρόνο· 2 την εβδομάδα",
+   "Haftada 1–3; Sisam, İkarya ve Mikonos üzerinden": "1–3 την εβδομάδα· μέσω Σάμου, Ικαρίας και Μυκόνου"
   },
   "lang": "el"
  }
