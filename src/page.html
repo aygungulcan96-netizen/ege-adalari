@@ -379,7 +379,7 @@ function filt(g){grp=g;for(const c of [...chips.children,...chips2.children])c.s
  for(const e of map.querySelectorAll('.isl'))e.classList.toggle('dim',!!g&&byId[e.dataset.id].g!==g);
  for(const e of list.querySelectorAll('.grp'))e.hidden=!!g&&e.dataset.g!==g;zoom(g);}
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){if(qMap.value){qMap.value='';document.getElementById('qMapN').textContent='';chipState(chips,null)}filt(b.dataset.g)}});
-chips2.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(qList.value){qList.value='';cardsFilter(null,'');document.getElementById('qListN').textContent='';chipState(chips2,null)}const g=b.dataset.g;for(const c of chips2.children)c.setAttribute('aria-pressed',c.dataset.g===g);for(const e of list.querySelectorAll('.grp'))e.hidden=!!g&&e.dataset.g!==g});
+chips2.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(qList.value){qList.value='';cardsFilter(null,'');document.getElementById('qListN').textContent='';chipState(chips2,null)}const g=b.dataset.g;for(const c of chips2.children)c.setAttribute('aria-pressed',c.dataset.g===g);flip(()=>{for(const e of list.querySelectorAll('.grp'))e.hidden=!!g&&e.dataset.g!==g})});
 // Ada arama kutuları: harita ve kartlar
 const ENISL=__ENISL__;
 const ISK=i=>norm(i.ad+' '+i.gr+' '+i.id+' '+(ENISL[i.id]||'')).split(/[\s·().,'’-]+/).filter(Boolean);
@@ -399,6 +399,15 @@ qMap.addEventListener('keydown',e=>{if(e.key==='Enter'){const m=matchIsl(qMap.va
 // Kart araması: eşleşenler tek ızgarada üste toplanır, kartlar yumuşakça yer değiştirir (FLIP)
 const ALPHA=[...isl].sort((a,b)=>a.ad.localeCompare(b.ad,T.sortLocale)).map(i=>i.id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// FLIP: değişiklikten önce ve sonra kart/başlık konumlarını ölçüp yumuşak geçiş uygular; arama kutusunu ekranda sabit tutar
+function flip(change){const els=[...list.querySelectorAll('.card,.grp h3')],before=new Map(),y0=qList.getBoundingClientRect().top;
+ for(const el of els)if(el.offsetParent)before.set(el,el.getBoundingClientRect());
+ change();
+ {const dy=qList.getBoundingClientRect().top-y0;if(Math.abs(dy)>1)scrollBy(0,dy);}
+ if(RM)return;
+ for(const el of els){if(!el.offsetParent)continue;const r=el.getBoundingClientRect(),o=before.get(el);
+  if(o){const dx=o.left-r.left,dy=o.top-r.top;if(dx||dy)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'})}
+  else el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}}
 function cardsFilter(ids,q){const cards=[...list.querySelectorAll('.card')],before=new Map(),y0=qList.getBoundingClientRect().top;
  for(const c of cards)if(!c.hidden){const r=c.getBoundingClientRect();before.set(c,r)}
  list.classList.toggle('searching',!!ids);
