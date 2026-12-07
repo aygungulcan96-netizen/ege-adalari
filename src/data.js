@@ -489,29 +489,49 @@ R.push(
 
 // Türkiye limanları ve adalara doğrudan hatlar
 const TP={akcay:['Akçay',[714,262],'r'],ayvalik:['Ayvalık',[700,294],'r'],dikili:['Dikili',[719,324],'r'],aliaga:['Aliağa',[726,356],'r'],cesme:['Çeşme',[664,414],'b'],kusadasi:['Kuşadası',[753,468],'r'],didim:['Didim',[753,527],'r'],turgutreis:['Turgutreis',[753,570],'b'],bodrum:['Bodrum',[769,566],'r'],datca:['Datça',[793,602],'r'],marmaris:['Marmaris',[848,587],'r'],fethiye:['Fethiye',[926,614],'r'],kas:['Kaş',[976,663],'t'],seferihisar:['Seferihisar',[708,428],'r']};
+// Birden fazla limanı olan adalar: gtp.gr liman kimliği → [ada, tr, en, el]
+const PORTS={vathysamosport:['sisam','Vathi','Vathy','Βαθύ'],pythagorioport:['sisam','Pisagorio','Pythagorio','Πυθαγόρειο'],karlovassiport:['sisam','Karlovasi','Karlovasi','Καρλόβασι'],
+katapolaport:['amorgos','Katapola','Katapola','Κατάπολα'],egialiport:['amorgos','Egiali','Aegiali','Αιγιάλη'],
+aeginaport:['egina','Egina kasabası','Aegina Town','Αίγινα (πόλη)'],agiamarinaaeginaport:['egina','Agia Marina','Agia Marina','Αγία Μαρίνα'],
+agioskirykosport:['ikarya','Agios Kirikos','Agios Kirykos','Άγιος Κήρυκος'],evdilosport:['ikarya','Evdilos','Evdilos','Εύδηλος'],
+karpathosport:['karpathos','Pigadia','Pigadia','Πηγάδια'],diafaniport:['karpathos','Diafani','Diafani','Διαφάνι'],
+samiport:['kefalonya','Sami','Sami','Σάμη'],fiskardoport:['kefalonya','Fiskardo','Fiskardo','Φισκάρδο'],argostoliport:['kefalonya','Argostoli','Argostoli','Αργοστόλι'],porosport:['kefalonya','Poros','Poros','Πόρος'],
+lerosport:['leros','Lakki','Lakki','Λακκί'],agiamarinalerosport:['leros','Agia Marina','Agia Marina','Αγία Μαρίνα'],
+kalymnosport:['kalimnos','Pothia','Pothia','Πόθια'],myrtiesport:['kalimnos','Mirties','Myrties','Μυρτιές'],
+mytiliniport:['midilli','Mitilini','Mytilene','Μυτιλήνη'],sigriport:['midilli','Sigri','Sigri','Σίγρι'],
+symiport:['simi','Simi limanı (Yialos)','Symi (Gialos)','Σύμη (Γιαλός)'],panormitisport:['simi','Panormitis','Panormitis','Πανορμίτης'],
+heraklioport:['girit','Kandiye (Heraklion)','Heraklion','Ηράκλειο'],chaniaport:['girit','Hanya','Chania','Χανιά'],sitiaport:['girit','Sitia','Sitia','Σητεία'],rethymnonport:['girit','Resmo','Rethymno','Ρέθυμνο'],kissamosport:['girit','Kissamos','Kissamos','Κίσσαμος']};
+// Bütün adayı gösteren gtp.gr kimlikleri (gemi adanın birden fazla limanına uğrayabilir)
+const PAGG={samosisland:'sisam',amorgos:'amorgos',kefalloniaisland:'kefalonya',lesvosisland:'midilli',crete:'girit',ikariaisland:'ikarya',karpathosisland:'karpathos',kalymnosisland:'kalimnos',symi:'simi',leros:'leros',aegina:'egina'};
+// Hattın adadaki limanları gtp.gr hat listesinden (7 Aralık 2026): 'ada1|ada2' → liman kimlikleri
+const RP={"amorgos|naxos": "katapolaport egialiport", "amorgos|paros": "katapolaport egialiport", "amorgos|pire": "katapolaport egialiport", "egina|pire": "aeginaport agiamarinaaeginaport", "girit|milos": "heraklioport chaniaport", "girit|pire": "heraklioport chaniaport sitiaport kissamosport", "girit|rodos": "heraklioport sitiaport", "girit|santorini": "heraklioport sitiaport rethymnonport", "ikarya|kalimnos": "agioskirykosport evdilosport kalymnosport", "ikarya|kos": "agioskirykosport evdilosport", "ikarya|leros": "lerosport agiamarinalerosport agioskirykosport", "ikarya|lipsi": "agioskirykosport evdilosport", "ikarya|midilli": "agioskirykosport evdilosport mytiliniport", "ikarya|patmos": "agioskirykosport evdilosport", "ikarya|pire": "agioskirykosport evdilosport", "ikarya|sakiz": "agioskirykosport evdilosport", "ikarya|sisam": "vathysamosport pythagorioport karlovassiport agioskirykosport evdilosport", "karpathos|kasos": "karpathosport diafaniport", "karpathos|pire": "karpathosport diafaniport", "karpathos|rodos": "karpathosport diafaniport", "kavala|sisam": "vathysamosport karlovassiport", "kefalonya|kyllini": "samiport porosport", "kos|leros": "lerosport agiamarinalerosport", "kos|simi": "symiport panormitisport", "kos|sisam": "vathysamosport pythagorioport", "leros|patmos": "lerosport agiamarinalerosport", "leros|rodos": "lerosport agiamarinalerosport", "limni|sisam": "vathysamosport karlovassiport", "midilli|mikonos": "mytiliniport sigriport", "midilli|pire": "mytiliniport sigriport", "midilli|sisam": "vathysamosport karlovassiport mytiliniport", "mikonos|sisam": "vathysamosport karlovassiport", "naxos|sisam": "vathysamosport karlovassiport", "pire|sisam": "vathysamosport karlovassiport", "rodos|simi": "symiport panormitisport", "rodos|sisam": "vathysamosport pythagorioport", "sakiz|sisam": "vathysamosport karlovassiport", "siros|sisam": "vathysamosport karlovassiport"};
+function islPorts(id){return Object.keys(PORTS).filter(k=>PORTS[k][0]===id)}
+// Bir hattın adadaki limanları: liman kimlikleri dizisi, 'multi' (birden fazla olabilir) ya da null
+function portsOf(id,slug,a,b){if(!islPorts(id).length)return null;const rk=a&&b?[a,b].sort().join('|'):'';if(RP[rk])slug=RP[rk]+' '+(slug||'');if(!slug)return null;const ps=String(slug).split(/[\/ ,]+/);const p=[...new Set(ps.filter(x=>PORTS[x]&&PORTS[x][0]===id))];if(p.length)return p;if(ps.some(x=>PAGG[x]===id))return 'multi';return null}
+function portName(s,lang){const p=PORTS[s];return p?p[lang==='en'?2:lang==='el'?3:1]:s}
 // Türk feribot firmalarının resmî siteleri (5 Aralık 2026)
 const OPU={'Ertürk Lines':'https://www.erturk.com.tr','Turyol':'https://turyol.com','Bodrum Ferryboat':'https://bodrumferibot.com','İDO':'https://egeadalari.ido.com.tr','BADO':'https://bado.balikesirulasim.com.tr','Mavi Transfer':'https://www.mavitransfer.com','Jalem Tur':'https://www.jalemtur.com','Uğur Jale Lines':'https://www.ugurjalelines.com','Yeşil Marmaris':'https://www.yesilmarmarislines.com','Tilos Travel':'https://www.tilostravel.com'};
 function opsLinks(ops){return Object.keys(OPU).filter(k=>String(ops||'').includes(k)).map(k=>[k,OPU[k]])}
 const TRR=[
-['ayvalik','midilli','40 dk – 1 sa 30 dk','Jalem Tur, Turyol, BADO, Ertürk Lines, Uğur Jale Lines, İDO','Yıl boyu Jalem Tur ve Turyol; yazın daha çok firma',''],
-['dikili','midilli','30–40 dk','İDO','Mevsimlik, genelde Mayıs–Eylül; haftada 7\'ye kadar',''],
-['aliaga','midilli','1 sa 50 dk','Turyol Jalem, Ertürk Lines','2026 yazında her gün, 31 Ekim\'e kadar; kış tarifesi açıklanmadı',''],
-['akcay','midilli','yaklaşık 2 sa (tahmini)','BADO, İDO','17 Temmuz 2026\'da başlayan yeni hat',''],
+['ayvalik','midilli','40 dk – 1 sa 30 dk','Jalem Tur, Turyol, BADO, Ertürk Lines, Uğur Jale Lines, İDO','Yıl boyu Jalem Tur ve Turyol; yazın daha çok firma','','mytiliniport'],
+['dikili','midilli','30–40 dk','İDO','Mevsimlik, genelde Mayıs–Eylül; haftada 7\'ye kadar','','mytiliniport'],
+['aliaga','midilli','1 sa 50 dk','Turyol Jalem, Ertürk Lines','2026 yazında her gün, 31 Ekim\'e kadar; kış tarifesi açıklanmadı','','mytiliniport'],
+['akcay','midilli','yaklaşık 2 sa (tahmini)','BADO, İDO','17 Temmuz 2026\'da başlayan yeni hat','','mytiliniport'],
 ['cesme','sakiz','17 dk – 1 sa','Ertürk Lines, Turyol, İDO, Tilos Travel','Yıl boyu; kışın Ertürk ve Tilos Travel haftada 3–4, yazın İDO ve Turyol da çalışıyor',''],
-['kusadasi','sisam','35 dk – 1 sa 30 dk','İDO, Meander Travel, Tilos Travel, Makri Travel','Mart–Kasım, Vathi ve Pisagorio limanlarına; kışın Vathi\'ye haftada 1',''],
+['kusadasi','sisam','35 dk – 1 sa 30 dk','İDO, Meander Travel, Tilos Travel, Makri Travel','Mart–Kasım, Vathi ve Pisagorio limanlarına; kışın Vathi\'ye haftada 1','','vathysamosport pythagorioport'],
 ['didim','leros','50 dk','Yeşil Marmaris (Exas Shipping)','Yaz sezonu; 2027 tarifesi henüz açıklanmadı',''],
 ['didim','kos','1 sa 15 dk','Yeşil Marmaris (Exas Shipping)','Geçen yaz haftada 2; 2027 tarifesi henüz açıklanmadı',''],
 ['bodrum','kos','20–45 dk','Bodrum Ferryboat, Bodrum Sea Lines, Dentur Avrasya, Ertürk Lines, Tilos Travel, Yeşil Marmaris','Yıl boyu; kışın da günde 1–2 sefer',''],
-['bodrum','leros','yaklaşık 4 sa','Tilos Travel','Mayıs–Ekim; 2027 tarifesi henüz açıklanmadı',''],
+['bodrum','leros','yaklaşık 4 sa','Tilos Travel','Mayıs–Ekim; 2027 tarifesi henüz açıklanmadı','','agiamarinalerosport'],
 ['turgutreis','kos','yaklaşık 30 dk','Bodrum Ferryboat, Dentur Avrasya','Yaz sezonu',''],
-['turgutreis','kalimnos','yaklaşık 1 sa','Bodrum Ferryboat','Yaz sezonu',''],
+['turgutreis','kalimnos','yaklaşık 1 sa','Bodrum Ferryboat','Yaz sezonu','','kalymnosport'],
 ['turgutreis','leros','45 dk','Bodrum Ferryboat, Dentur Avrasya, İDO','Yaz sezonu, haftalık; 2027 tarifesi henüz açıklanmadı',''],
 ['turgutreis','patmos','yaklaşık 3 sa','','Yaz sezonu; doğrulanmış tarife yok, gitmeden kontrol edin',''],
-['datca','simi','45 dk','Mavi Transfer','2026\'da 1 Haziran–31 Ekim arası, haftada birkaç gün',''],
+['datca','simi','45 dk','Mavi Transfer','2026\'da 1 Haziran–31 Ekim arası, haftada birkaç gün','','symiport'],
 ['marmaris','rodos','1 sa','Yeşil Marmaris, Tilos Travel','Kışın da çalışıyor (haftada 1–6); yaz tarifesi henüz açıklanmadı',''],
 ['fethiye','rodos','1 sa 30 dk','Tilos Travel, İDO','Kışın haftada 3; yaz tarifesi henüz açıklanmadı',''],
 ['kas','meis','15–30 dk','Meis Express, Meis Ferry Lines, Ertürk Lines','Yıl boyu; kışın seferler azalabilir',''],
-['seferihisar','sisam','yaklaşık 1 sa','İDO','2026\'da 1 Mayıs–Eylül sonu, Vathi limanına; 2027 tarifesi henüz açıklanmadı',''],
+['seferihisar','sisam','yaklaşık 1 sa','İDO','2026\'da 1 Mayıs–Eylül sonu, Vathi limanına; 2027 tarifesi henüz açıklanmadı','','vathysamosport'],
 ['kusadasi','patmos','2 sa 15 dk','İDO','2026\'da 26 Mayıs\'tan itibaren yaz sezonu; 2027 tarifesi henüz açıklanmadı','']
 ];
 // Türk hatlarında yetişkin bilet fiyatı (euro): [tek yön en az, en çok, gidiş-dönüş en az, en çok, araç tek yön]. Kaynak: firmaların kendi siteleri, 7 Aralık 2026.

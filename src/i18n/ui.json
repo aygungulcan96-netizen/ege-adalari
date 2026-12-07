@@ -184,7 +184,13 @@
   "affTours": "{n} turları ve aktiviteleri",
   "affHotel": "{n} otelleri",
   "affEsim": "Yunanistan için eSIM (mobil internet)",
-  "affNote": "Bu bağlantılar ortaklık bağlantısıdır: rezervasyon yaparsanız size ek maliyet olmadan küçük bir komisyon alırız. Önerilerimizi etkilemez."
+  "affNote": "Bu bağlantılar ortaklık bağlantısıdır: rezervasyon yaparsanız size ek maliyet olmadan küçük bir komisyon alırız. Önerilerimizi etkilemez.",
+  "portsLabel": "Limanlar",
+  "portsMulti": "Gemiler adanın farklı limanlarına uğrayabilir ({n}: {list}); biletinizdeki limanı kontrol edin.",
+  "islandPortsH": "Adanın limanları",
+  "islandPortsIntro": "Bu adada birden fazla liman var; hangi limana indiğiniz, kalacağınız yeri ve sonraki feribotu etkiler.",
+  "portChange": "Dikkat: {n} adasında {p1} limanına varıp {p2} limanından kalkıyorsunuz; limanlar arasındaki yolu hesaba katın.",
+  "portOther": "Hangi limana uğradığı sefere göre değişen hatlar"
  },
  "en": {
   "htmlLang": "en",
@@ -371,7 +377,13 @@
   "affTours": "Tours and activities on {n}",
   "affHotel": "Hotels on {n}",
   "affEsim": "eSIM for Greece (mobile data)",
-  "affNote": "These are affiliate links: if you book, we earn a small commission at no extra cost to you. It does not affect our recommendations."
+  "affNote": "These are affiliate links: if you book, we earn a small commission at no extra cost to you. It does not affect our recommendations.",
+  "portsLabel": "Ports",
+  "portsMulti": "Ships may call at different ports on the island ({n}: {list}); check the port on your ticket.",
+  "islandPortsH": "Ports on the island",
+  "islandPortsIntro": "This island has more than one port; where you land affects where you stay and which ferry you take next.",
+  "portChange": "Note: on {n} you arrive at {p1} and leave from {p2}; allow time to travel between the ports.",
+  "portOther": "Routes whose port varies by sailing"
  },
  "el": {
   "htmlLang": "el",
@@ -558,6 +570,12 @@
   "affTours": "Εκδρομές και δραστηριότητες: {n}",
   "affHotel": "Ξενοδοχεία: {n}",
   "affEsim": "eSIM για την Ελλάδα (δεδομένα κινητής)",
-  "affNote": "Αυτοί είναι σύνδεσμοι συνεργατών: αν κάνετε κράτηση, λαμβάνουμε μια μικρή προμήθεια χωρίς επιπλέον κόστος για εσάς. Δεν επηρεάζει τις προτάσεις μας."
+  "affNote": "Αυτοί είναι σύνδεσμοι συνεργατών: αν κάνετε κράτηση, λαμβάνουμε μια μικρή προμήθεια χωρίς επιπλέον κόστος για εσάς. Δεν επηρεάζει τις προτάσεις μας.",
+  "portsLabel": "Λιμάνια",
+  "portsMulti": "Τα πλοία μπορεί να πιάνουν σε διαφορετικά λιμάνια του νησιού ({n}: {list})· ελέγξτε το λιμάνι στο εισιτήριό σας.",
+  "islandPortsH": "Λιμάνια του νησιού",
+  "islandPortsIntro": "Το νησί έχει περισσότερα από ένα λιμάνια· το λιμάνι άφιξης επηρεάζει πού θα μείνετε και ποιο πλοίο θα πάρετε μετά.",
+  "portChange": "Προσοχή: στο νησί {n} φτάνετε στο λιμάνι {p1} και φεύγετε από το λιμάνι {p2}· υπολογίστε τη μετακίνηση ανάμεσα στα λιμάνια.",
+  "portOther": "Δρομολόγια με λιμάνι που αλλάζει ανά δρομολόγιο"
  }
 }

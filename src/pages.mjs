@@ -66,7 +66,8 @@ export const hreflang = (ctx, key) => (trOnly(key) ? ['tr'] : LANGS).map(l => `<
 export const langSwitch = (ctx, key, cls) => `<span class="langs ${cls || ''}" aria-label="${esc(ctx.T.langMenu)}">${LANGS.map(l => l === ctx.L ? `<b aria-current="true">${LABEL[l]}</b>` : `<a href="${urlFor(l, key)}" hreflang="${l}" lang="${l}">${LABEL[l]}</a>`).join('')}</span>`;
 
 export function pages(S, adj, out, ctx) {
-  const { GR, D, R, HB, HE, MAJOR, TP, TRR, PR, postcard, opsLinks } = S;
+  const { GR, D, R, HB, HE, MAJOR, TP, TRR, PR, postcard, opsLinks, portsOf, portName, islPorts } = S;
+  const pn = x => portName(x, L);
   const { L, T, LP, GRF } = ctx;
   const P = LP.prefix;
   const isl = D.map(a => ({ id: a[0], ad: a[1], gr: a[2], g: a[3], sig: a[4], c: a[6], sum: a[7], yap: a[8], ye: a[9], lez: a[10], plaj: a[11], zaman: a[12], ul: a[13] }));
@@ -98,6 +99,15 @@ export function pages(S, adj, out, ctx) {
   const VISA = new Set(['semadirek', 'limni', 'midilli', 'sakiz', 'sisam', 'patmos', 'leros', 'kalimnos', 'kos', 'simi', 'rodos', 'meis']);
   const GGRP = { kik: 'kiklad-adalari', dod: 'onikiada-adalari', kege: 'kuzey-ege-adalari' };
   const gTitle = id => (ctx.guides || []).find(g => g.id === id)?.h1;
+  const portsSec = i => {
+    const ps = islPorts(i.id); if (!ps.length) return '';
+    const rs = ROUTES.filter(r => r.a === i.id || r.b === i.id).map(r => [r, portsOf(i.id, r.gs, r.a, r.b)]);
+    const oth = (r) => nm(r.a === i.id ? r.b : r.a);
+    const rows = ps.map(p => [p, rs.filter(([, q]) => Array.isArray(q) && q.includes(p)).map(([r]) => r)]).filter(([, l]) => l.length);
+    const multi = rs.filter(([, q]) => q === 'multi').map(([r]) => r);
+    if (rows.length < 2 && !multi.length) return '';
+    return `<section><h2>${esc(T.islandPortsH)}</h2><p class="tiny">${esc(T.islandPortsIntro)}</p><ul class="cards">${rows.map(([p, l]) => `<li><b>${esc(pn(p))}</b>${l.map(r => `<a href="${rUrl(r)}">${esc(oth(r))}</a>`).join(', ')}</li>`).join('')}${multi.length ? `<li><b>${esc(T.portOther)}</b>${multi.map(r => `<a href="${rUrl(r)}">${esc(oth(r))}</a>`).join(', ')}</li>` : ''}</ul></section>`;
+  };
   const affBox = i => {
     const en = ((ctx.NAMES.en.islands || {})[i.id] || i.gr.split(' · ')[1] || i.ad).trim(), q = encodeURIComponent(en + ', Greece');
     const items = [
@@ -140,6 +150,7 @@ export function pages(S, adj, out, ctx) {
   <section><h2>${esc(T.mustTry)}</h2><p class="chips">${i.lez.map(x => `<span>${esc(x)}</span>`).join('')}</p></section>
   <section><h2>${esc(T.beaches)}</h2><p class="chips">${i.plaj.map(x => `<span>${esc(x)}</span>`).join('')}</p></section>
   ${tr.length ? `<section><h2>${esc(h2tr)}</h2><ul class="cards tr">${tr.map(t => `<li><b><a href="${rUrl(findR(t[0], i.id))}">${esc(TP[t[0]][0])} → ${esc(i.ad)}</a></b>${[t[2], t[3], t[4]].filter(Boolean).map(esc).join(' · ')}${opsLinks(t[3]).length ? `<br>${esc(T.opSites)}: ${opsLinks(t[3]).map(([k, u]) => `<a href="${u}" rel="noopener" target="_blank">${esc(k)} ↗</a>`).join(' · ')}` : ''}</li>`).join('')}</ul><p class="tiny">${esc(T.visaNote)}</p></section>` : ''}
+  ${portsSec(i)}
   <section><h2>${esc(T.ferriesOther)}</h2>
     ${dr.length ? (() => { const ds = [...dr].sort((x, y) => durMin(x[1][2]) - durMin(y[1][2])), li = ([o, r]) => `<li><b><a href="${rUrl(findR(i.id, o))}">${esc(i.ad)} → ${esc(byId[o].ad)}</a></b>${esc(r[2])} · ${esc(r[3])} · ${esc(r[4])}<br><a href="https://www.gtp.gr/ferries/${r[5]}" rel="noopener" target="_blank">${esc(T.seeTimetable)}</a></li>`; return `<ul class="cards">${ds.slice(0, 6).map(li).join('')}</ul>${ds.length > 6 ? `<details class="more"><summary>${esc(T.moreRoutes.replace('{n}', ds.length - 6))}</summary><ul class="cards">${ds.slice(6).map(li).join('')}</ul></details>` : ''}`; })() : ''}
     ${ex.length ? `<p><b>${esc(T.alsoIslands)}</b> ${ex.map(([o]) => `<a href="${P}/${o}/">${esc(byId[o].ad)}</a>`).join(', ')}.</p>` : ''}
@@ -178,6 +189,9 @@ export function pages(S, adj, out, ctx) {
     const fromA = ROUTES.filter(x => x !== r && (x.a === r.a || x.b === r.a));
     const toB = ROUTES.filter(x => x !== r && (x.a === r.b || x.b === r.b));
     const ext = r.url && !r.url.includes('gtp.gr') ? T.sailInfo : T.timetableCta;
+    const pinfo = [r.a, r.b].filter(x => byId[x]).map(x => [x, portsOf(x, r.gs, r.a, r.b)]).filter(([, q]) => q);
+    const portFact = pinfo.filter(([, q]) => q !== 'multi').map(([x, q]) => `${byId[x].ad}: ${q.map(pn).join(', ')}`).join(' · ');
+    const portNotes = pinfo.filter(([, q]) => q === 'multi').map(([x]) => T.portsMulti.replace('{n}', byId[x].ad).replace('{list}', islPorts(x).map(pn).join(', ')));
     const fq = q => fill(q).replaceAll('{dat}', dat(sb));
     const faqs = [
       r.dur ? [fq(T.fqDur), fill(T.faDur).replace(/\.\.$/, '.')] : null,
@@ -194,8 +208,9 @@ export function pages(S, adj, out, ctx) {
     <p class="kick">${esc(K[r.k])}</p>
     <h1>${esc(h1)}</h1>
     <p class="lead">${esc(lead)}</p>
-    <div class="facts">${r.dur ? `<div><b>${esc(T.duration)}</b>${esc(r.dur)}</div>` : ''}${r.ops ? `<div><b>${esc(T.operators)}</b>${esc(r.ops)}</div>` : ''}${r.season ? `<div><b>${esc(T.seasonFreq)}</b>${esc(r.season)}</div>` : ''}${r.price ? `<div><b>${esc(T.price)} (${esc(T.priceAdult)})</b>${esc(priceTxt(r.price).replace(/^./, c => c.toLocaleUpperCase(T.sortLocale)))}</div>` : ''}</div>
+    <div class="facts">${r.dur ? `<div><b>${esc(T.duration)}</b>${esc(r.dur)}</div>` : ''}${r.ops ? `<div><b>${esc(T.operators)}</b>${esc(r.ops)}</div>` : ''}${r.season ? `<div><b>${esc(T.seasonFreq)}</b>${esc(r.season)}</div>` : ''}${portFact ? `<div><b>${esc(T.portsLabel)}</b>${esc(portFact)}</div>` : ''}${r.price ? `<div><b>${esc(T.price)} (${esc(T.priceAdult)})</b>${esc(priceTxt(r.price).replace(/^./, c => c.toLocaleUpperCase(T.sortLocale)))}</div>` : ''}</div>
     ${r.price ? `<p class="tiny">${esc(T.priceNote.replace('{d}', T.priceDate))}</p>` : ''}
+    ${portNotes.map(t => `<p class="tiny">${esc(t)}</p>`).join('')}
     ${opsLinks(r.ops).length ? `<p class="opl"><b>${esc(T.opSites)}:</b> ${opsLinks(r.ops).map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(k)} ↗</a>`).join(' · ')}</p>` : ''}
     <p class="btns">${r.url ? `<a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(ext)} ↗</a>` : ''}<a class="btn ghost" href="${P}/#r=${r.a},${r.b}">${esc(T.planOnMap)}</a></p>
   </div>
@@ -578,9 +593,9 @@ export const crumbLd = items => ({ '@context': 'https://schema.org', '@type': 'B
 // Bütün hatlar: Türkiye limanı → ada, anakara limanı → ada, ada ↔ ada. Adres: kalkış-varış kimlikleri.
 export function routesOf(S) {
   return [
-    ...S.TRR.map(t => ({ k: 'tr', a: t[0], b: t[1], dur: t[2], ops: t[3], season: t[4], url: t[5], price: (S.TRP || {})[t[0] + '-' + t[1]] })),
-    ...S.PR.map(r => ({ k: 'gr', a: r[1], b: r[0], dur: r[2], ops: r[3], season: r[4], url: 'https://www.gtp.gr/ferries/' + r[5] })),
-    ...S.R.map(r => ({ k: 'isl', a: r[0], b: r[1], dur: r[2], ops: r[3], season: r[4], url: 'https://www.gtp.gr/ferries/' + r[5] }))
+    ...S.TRR.map(t => ({ k: 'tr', a: t[0], b: t[1], dur: t[2], ops: t[3], season: t[4], url: t[5], gs: t[6], price: (S.TRP || {})[t[0] + '-' + t[1]] })),
+    ...S.PR.map(r => ({ k: 'gr', a: r[1], b: r[0], dur: r[2], ops: r[3], season: r[4], gs: r[5], url: 'https://www.gtp.gr/ferries/' + r[5] })),
+    ...S.R.map(r => ({ k: 'isl', a: r[0], b: r[1], dur: r[2], ops: r[3], season: r[4], gs: r[5], url: 'https://www.gtp.gr/ferries/' + r[5] }))
   ].map(r => ({ ...r, slug: `${r.a}-${r.b}` }));
 }
 // Hattın küçük haritası: ortak taban harita (assets/basemap.svg) üzerine çizgi

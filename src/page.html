@@ -246,6 +246,7 @@ __IDEAS__
 .rt path{fill:none;stroke:#ffe05c;stroke-width:3.5;stroke-linecap:round}
 .rt path.land{stroke:#ffffffcc;stroke-dasharray:2 8}
 .rt path.trl{stroke:#5ee08f}
+.pwarn{background:#fff3d6;border-radius:8px;padding:6px 10px;margin:4px 0}
 .tp,.hb{cursor:pointer}.hb:focus:not(:focus-visible){outline:none}.hb:hover rect{fill:var(--pink)}.tp path{fill:#17a34a;stroke:#fff;stroke-width:calc(1.5px / var(--k,1))}
 #map .tp text{font:700 calc(12px / var(--k,1)) Manrope,sans-serif;fill:#12693a;paint-order:stroke;stroke:#f3ead9;stroke-width:calc(3px / var(--k,1))}
 .leg.trk i{background:#17a34a}
@@ -293,6 +294,8 @@ const rLink=(a,b)=>{const s=RSL(a,b);return s?` · <a href="${LP.prefix}/${LP.fe
 const ICB='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 15h18l-3 4H6z"/><path d="M7 15V9h10v6M10 9V6h4v3"/></svg>',ICR='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="4" y="6" width="16" height="10" rx="2"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/><path d="M4 11h16"/></svg>';
 function durMin(s){const t=String(s).split('–')[0];const hh=t.match(/(\d+)\s*(sa|h|ώ)/),mm=t.match(/(\d+)\s*(dk|min|λ)/);const v=(hh?+hh[1]*60:0)+(mm?+mm[1]:0);return v||999}
 function trOf(id){return TRR.filter(t=>t[1]===id)}
+const legPorts=(l,id)=>portsOf(id,l.r?l.r[5]:l.t?l.t[6]:l.s,l.a,l.b);
+const pnm=(l,id)=>{const q=legPorts(l,id);return Array.isArray(q)?` (${q.map(x=>portName(x,T.htmlLang)).join(' / ')})`:''};
 const TPR=t=>{const p=TRP[t[0]+'-'+t[1]];return p?T.priceFrom.replace('{p}',p[0]+' €'):''};
 function grOf(id){return PR.filter(r=>r[0]===id)}
 function hubIsl(h){const s=new Set(PR.filter(r=>r[1]===h).map(r=>r[0]));for(const e of HE)if(e[1]===h&&e[2]==='feribot'&&byId[e[0]])s.add(e[0]);return [...s]}
@@ -451,8 +454,9 @@ function plan(){syncCB();const a=fromS.value,b=toS.value;
  const legs=path.slice(1).map((n,k)=>edgeInfo(path[k],n));
  const ferries=legs.filter(l=>l.kind!=='kara').length;
  const head=legs.length===1&&legs[0].kind!=='kara'?T.directFerry:T.legsN.replace('{n}',legs.length)+(ferries<legs.length?T.inclRoad:'');
- res.innerHTML=`<div class="head">${esc(nm(a))} → ${esc(nm(b))}: ${head}</div>`+legs.map(l=>l.t?`<div class="leg trk"><i>${ICB}</i><div><b>${esc(nm(l.a))} → ${esc(nm(l.b))}</b>${l.t[2]||l.t[3]?`<span>${esc([l.t[2],l.t[3],TPR(l.t)].filter(Boolean).join(' · '))}</span>`:''}${l.t[4]?`<span>${esc(l.t[4])}</span>`:''}${rLink(l.a,l.b).replace(' · ','')}${opsLinks(l.t[3]).length?`<span class="opl2">${esc(T.opSites)}: ${opsLinks(l.t[3]).map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(k)}</a>`).join(', ')}</span>`:''}</div></div>`:`<div class="leg${l.kind==='kara'?' land':''}"><i>${l.kind==='kara'?ICR:ICB}</i><div><b>${esc(nm(l.a))} → ${esc(nm(l.b))}</b>${l.r?`<span>${esc(l.r[2])} · ${esc(l.r[3])}</span><span>${esc(l.r[4])}</span><a href="https://www.gtp.gr/ferries/${l.r[5]}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a>${rLink(l.a,l.b)}`:`<span>${esc(l.note)}</span>${l.s?`<a href="https://www.gtp.gr/ferries/${l.s}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a>`:''}`}</div></div>`).join('')+
+ res.innerHTML=`<div class="head">${esc(nm(a))} → ${esc(nm(b))}: ${head}</div>`+legs.map(l=>l.t?`<div class="leg trk"><i>${ICB}</i><div><b>${esc(nm(l.a)+pnm(l,l.a))} → ${esc(nm(l.b)+pnm(l,l.b))}</b>${l.t[2]||l.t[3]?`<span>${esc([l.t[2],l.t[3],TPR(l.t)].filter(Boolean).join(' · '))}</span>`:''}${l.t[4]?`<span>${esc(l.t[4])}</span>`:''}${rLink(l.a,l.b).replace(' · ','')}${opsLinks(l.t[3]).length?`<span class="opl2">${esc(T.opSites)}: ${opsLinks(l.t[3]).map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(k)}</a>`).join(', ')}</span>`:''}</div></div>`:`<div class="leg${l.kind==='kara'?' land':''}"><i>${l.kind==='kara'?ICR:ICB}</i><div><b>${esc(nm(l.a)+pnm(l,l.a))} → ${esc(nm(l.b)+pnm(l,l.b))}</b>${l.r?`<span>${esc(l.r[2])} · ${esc(l.r[3])}</span><span>${esc(l.r[4])}</span><a href="https://www.gtp.gr/ferries/${l.r[5]}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a>${rLink(l.a,l.b)}`:`<span>${esc(l.note)}</span>${l.s?`<a href="https://www.gtp.gr/ferries/${l.s}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a>`:''}`}</div></div>`).join('')+
  (legs.length>2?`<p class="tiny">${esc(T.flyTip)}</p>`:'');
+ {const ds=res.querySelectorAll('.leg');for(let k=1;k<legs.length;k++){const x=legs[k].a,q1=legPorts(legs[k-1],x),q2=legPorts(legs[k],x);if(Array.isArray(q1)&&Array.isArray(q2)&&!q1.some(p=>q2.includes(p))&&ds[k])ds[k].insertAdjacentHTML('beforebegin',`<p class="tiny pwarn">${esc(T.portChange.replace('{n}',nm(x)).replace('{p1}',q1.map(p=>portName(p,T.htmlLang)).join(' / ')).replace('{p2}',q2.map(p=>portName(p,T.htmlLang)).join(' / ')))}</p>`)}}
  lastPlan=legs.map(l=>[P(l.a),P(l.b),l.kind==='kara'?'l':l.kind==='tr'?'t':'f']);drawLines(lastPlan);
 }
 fromS.onchange=plan;toS.onchange=plan;

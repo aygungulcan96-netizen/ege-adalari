@@ -30,3 +30,4 @@ Uyarı listesi boş değilken yayınlama: çevirisi eski kalan sayfalar İngiliz
 - Ortaklık bağlantıları `AFF` (`src/pages.mjs`); boşken gösterilmez. Etkinleşince gizlilik sayfasını gözden geçir.
 - Ziyaret istatistiği: Cloudflare Web Analytics (çerezsiz), kod `page.html` ve `pages.mjs` başlığında.
 - IndexNow: her push'ta değişen sayfalar Bing ve Yandex'e bildirilir (workflow); anahtar dosyası `src/static/400956dbc91115238b97b504d4a2d39a.txt`. Elle tetiklenen (workflow_dispatch) çalıştırma tüm site haritasını gönderir.
+- Birden fazla limanı olan adalar (Sisam, Girit, İkarya, Leros, Amorgos vb.) `src/data.js` içindeki `PORTS` tablosunda (tr/en/el adlarıyla). Hattın hangi limanlara uğradığı gtp.gr kimliğinden, `RP` tablosundan ve TRR satırının 7. alanından çıkarılır; hat sayfasında "Limanlar", ada sayfasında "Adanın limanları" ve planlayıcıda liman adları/liman değişikliği uyarısı bunlardan üretilir.
