@@ -18,6 +18,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -31,3 +33,17 @@ jobs:
       - id: retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
+      # IndexNow: değişen sayfaları Bing ve Yandex'e bildir (Google desteklemiyor; o site haritasını okuyor)
+      - name: IndexNow
+        if: steps.deployment.outcome == 'success' || steps.retry.outcome == 'success'
+        continue-on-error: true
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            URLS=$(grep -o '<loc>[^<]*' site/sitemap.xml | sed 's#<loc>##' | head -10000)
+          else
+            URLS=$(git diff --name-only HEAD~1 HEAD -- 'site/**/index.html' 'site/index.html' | sed -e 's#^site/#https://egeninadalari.com/#' -e 's#index.html$##' | head -10000)
+          fi
+          [ -z "$URLS" ] && { echo "Değişen sayfa yok"; exit 0; }
+          echo "$URLS" | wc -l
+          JSON=$(printf '%s\n' "$URLS" | python3 -c 'import sys,json;print(json.dumps({"host":"egeninadalari.com","key":"400956dbc91115238b97b504d4a2d39a","keyLocation":"https://egeninadalari.com/400956dbc91115238b97b504d4a2d39a.txt","urlList":[l.strip() for l in sys.stdin if l.strip()]}))')
+          curl -s -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$JSON"
