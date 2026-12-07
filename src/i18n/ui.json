@@ -190,7 +190,10 @@
   "islandPortsH": "Adanın limanları",
   "islandPortsIntro": "Bu adada birden fazla liman var; hangi limana indiğiniz, kalacağınız yeri ve sonraki feribotu etkiler.",
   "portChange": "Dikkat: {n} adasında {p1} limanına varıp {p2} limanından kalkıyorsunuz; limanlar arasındaki yolu hesaba katın.",
-  "portOther": "Hangi limana uğradığı sefere göre değişen hatlar"
+  "portOther": "Hangi limana uğradığı sefere göre değişen hatlar",
+  "searchIsl": "Ada ara (ör. Naksos, İstanköy, Lesbos)",
+  "searchNone": "Eşleşen ada yok.",
+  "searchClear": "Aramayı temizle"
  },
  "en": {
   "htmlLang": "en",
@@ -383,7 +386,10 @@
   "islandPortsH": "Ports on the island",
   "islandPortsIntro": "This island has more than one port; where you land affects where you stay and which ferry you take next.",
   "portChange": "Note: on {n} you arrive at {p1} and leave from {p2}; allow time to travel between the ports.",
-  "portOther": "Routes whose port varies by sailing"
+  "portOther": "Routes whose port varies by sailing",
+  "searchIsl": "Search islands (e.g. Naxos, Kos, Lesbos)",
+  "searchNone": "No matching islands.",
+  "searchClear": "Clear search"
  },
  "el": {
   "htmlLang": "el",
@@ -576,6 +582,9 @@
   "islandPortsH": "Λιμάνια του νησιού",
   "islandPortsIntro": "Το νησί έχει περισσότερα από ένα λιμάνια· το λιμάνι άφιξης επηρεάζει πού θα μείνετε και ποιο πλοίο θα πάρετε μετά.",
   "portChange": "Προσοχή: στο νησί {n} φτάνετε στο λιμάνι {p1} και φεύγετε από το λιμάνι {p2}· υπολογίστε τη μετακίνηση ανάμεσα στα λιμάνια.",
-  "portOther": "Δρομολόγια με λιμάνι που αλλάζει ανά δρομολόγιο"
+  "portOther": "Δρομολόγια με λιμάνι που αλλάζει ανά δρομολόγιο",
+  "searchIsl": "Αναζήτηση νησιού (π.χ. Νάξος, Κως, Λέσβος)",
+  "searchNone": "Δεν βρέθηκαν νησιά.",
+  "searchClear": "Καθαρισμός αναζήτησης"
  }
 }
