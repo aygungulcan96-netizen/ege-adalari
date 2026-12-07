@@ -103,7 +103,7 @@
   "nfMap": "Haritaya dönün",
   "nfAll": "bütün adalara",
   "heroAlt": "Santorini, Oia: kalderaya bakan mavi kubbeli kiliseler",
-  "photoBy": "Fotoğraf:",
+  "photoBy": "Foto",
   "popular": "Popüler rotalar:",
   "exploreH2": "Adaları keşfet",
   "backToPlanner": "Rota planlayıcı",
@@ -193,7 +193,9 @@
   "portOther": "Hangi limana uğradığı sefere göre değişen hatlar",
   "searchIsl": "Ada ara (ör. Naksos, İstanköy, Lesbos)",
   "searchNone": "Eşleşen ada yok.",
-  "searchClear": "Aramayı temizle"
+  "searchClear": "Aramayı temizle",
+  "photosH": "Fotoğraflar",
+  "photoUnknown": "bilinmiyor"
  },
  "en": {
   "htmlLang": "en",
@@ -299,7 +301,7 @@
   "nfMap": "Back to the map",
   "nfAll": "all the islands",
   "heroAlt": "Oia, Santorini: blue-domed churches above the caldera",
-  "photoBy": "Photo:",
+  "photoBy": "Photo",
   "popular": "Popular routes:",
   "exploreH2": "Explore the islands",
   "backToPlanner": "Route planner",
@@ -389,7 +391,9 @@
   "portOther": "Routes whose port varies by sailing",
   "searchIsl": "Search islands (e.g. Naxos, Kos, Lesbos)",
   "searchNone": "No matching islands.",
-  "searchClear": "Clear search"
+  "searchClear": "Clear search",
+  "photosH": "Photos",
+  "photoUnknown": "unknown"
  },
  "el": {
   "htmlLang": "el",
@@ -495,7 +499,7 @@
   "nfMap": "Επιστροφή στον χάρτη",
   "nfAll": "όλα τα νησιά",
   "heroAlt": "Οία, Σαντορίνη: εκκλησίες με μπλε τρούλους πάνω από την καλντέρα",
-  "photoBy": "Φωτογραφία:",
+  "photoBy": "Φωτογραφία",
   "popular": "Δημοφιλείς διαδρομές:",
   "exploreH2": "Εξερευνήστε τα νησιά",
   "backToPlanner": "Σχεδιασμός διαδρομής",
@@ -585,6 +589,8 @@
   "portOther": "Δρομολόγια με λιμάνι που αλλάζει ανά δρομολόγιο",
   "searchIsl": "Αναζήτηση νησιού (π.χ. Νάξος, Κως, Λέσβος)",
   "searchNone": "Δεν βρέθηκαν νησιά.",
-  "searchClear": "Καθαρισμός αναζήτησης"
+  "searchClear": "Καθαρισμός αναζήτησης",
+  "photosH": "Φωτογραφίες",
+  "photoUnknown": "άγνωστος"
  }
 }

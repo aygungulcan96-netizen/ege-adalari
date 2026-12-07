@@ -8,6 +8,15 @@ export const BASE = new URL(SITE).pathname.replace(/\/$/, '');
 // Ortaklık (affiliate) kimlikleri: boşken hiçbir bağlantı gösterilmez.
 // gyg: GetYourGuide partner_id · airalo: Impact takip bağlantısı (tam URL) · booking: arama URL şablonu, {q} yerine adanın İngilizce adı gelir
 export const AFF = { gyg: 'SRTS1JG', airalo: '', booking: '' };
+// Ada fotoğrafları (Wikimedia Commons, src/i18n/photos.json). Onaylanınca true yapılır.
+export const PHOTOS_LIVE = false;
+import crypto from 'node:crypto';
+export const wmUrl = (f, w, W) => { const n = f.replace(/ /g, '_'), h = crypto.createHash('md5').update(n).digest('hex'), e = encodeURIComponent(n); return W && W <= w ? `https://upload.wikimedia.org/wikipedia/commons/${h[0]}/${h.slice(0, 2)}/${e}` : `https://upload.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.slice(0, 2)}/${e}/${w}px-${e}`; };
+export function photoStrip(ctx, id) {
+  const ps = (ctx.photos || {})[id]; if (!ps || !ps.length) return '';
+  const T = ctx.T, L = ctx.L;
+  return `<section class="pgal band" aria-label="${esc(T.photosH)}"><div class="wrap"><div class="pg-row">${ps.map((p, k) => `<figure><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.f.replace(/ /g, '_'))}" target="_blank" rel="noopener"><img src="${wmUrl(p.f, 500, p.w)}" srcset="${wmUrl(p.f, 500, p.w)} 500w, ${wmUrl(p.f, 960, p.w)} 960w" sizes="(max-width:600px) 85vw, 380px" alt="${esc(p.c[L] || p.c.tr)}" loading="${k < 2 ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer"></a><figcaption>${esc(p.c[L] || p.c.tr)}<small>${esc(T.photoBy)}: ${esc(p.a || T.photoUnknown)} · ${esc(p.l)} · Wikimedia Commons</small></figcaption></figure>`).join('')}</div></div></section>`;
+}
 export const FORM_KEY = '9f1849e7-aa28-491c-a8ae-b055ba00b5e7';
 
 const FL = {
@@ -144,6 +153,7 @@ export function pages(S, adj, out, ctx) {
   </div>
   <div class="hero-p">${postcard(i)}</div>
 </div></section>
+${PHOTOS_LIVE ? photoStrip(ctx, i.id) : ''}
 <div class="band"><div class="wrap cols">
 <article class="main">
   <section><h2>${esc(h2do)}</h2><ul class="cards">${i.yap.map(([t, d]) => `<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ul></section>
@@ -362,6 +372,7 @@ ${g.rel.length ? `<section><h2>${esc(T.gRelated)}</h2><div class="tgrid">${g.rel
   for (const k of ['about', 'contact', 'privacy']) { write(`${LP[k]}/`, shell(ctx, { title: G[k].title, desc: G[k].desc, key: k, body: text(esc(G[k].title), G[k].html) })); n++; }
   if (L === 'tr') SITEMAP.push(['islands', '0.9'], ['about', '0.3'], ['contact', '0.3'], ['privacy', '0.2']);
 
+  if (L === 'tr' && !PHOTOS_LIVE) write('onizleme/fotograflar/', shell(ctx, { title: 'Fotoğraf önizlemesi', desc: '', key: '404', noindex: true, body: `<div class="band"><div class="wrap"><h1>Ada fotoğrafları — önizleme</h1><p>Yayına almadan önce kontrol için. Ada sayfalarında, ada başlığının hemen altında bu şeritler görünecek.</p></div></div>` + Object.keys(ctx.photos || {}).map(id => `<div class="band"><div class="wrap"><h2>${esc(byId[id].ad)}</h2></div></div>` + photoStrip(ctx, id)).join('') }));
   fs.writeFileSync(out + '404.html', shell(ctx, { title: T.nfTitle, desc: '', key: '404', noindex: true, body: text(esc(T.nfTitle), `<p>${esc(T.nfText).replace('{map}', `<a href="${P}/">${esc(T.nfMap)}</a>`).replace('{all}', `<a href="${P}/${LP.islands}/">${esc(T.nfAll)}</a>`)}</p>`) }));
   return n;
 }
@@ -577,7 +588,7 @@ h3{font-size:19px;margin:22px 0 10px}
 .faq details{border-bottom:1px solid var(--line);padding:4px 0}.faq summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;font-size:17px}.faq p{margin:0 0 14px;max-width:760px}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.jump a{border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;text-decoration:none;color:var(--ink);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .days{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:d}.days li{background:var(--card);border-left:3px solid var(--pink);border-radius:0 12px 12px 0;padding:12px 14px}.days li b{display:block}
-section+section{margin-top:28px}.mmn{fill:#fff!important;stroke:none!important;font-weight:800}
+.pgal{padding-top:0!important;padding-bottom:8px!important}.pg-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}.pg-row figure{flex:0 0 min(380px,85vw);margin:0;scroll-snap-align:start;background:var(--card);border-radius:14px;overflow:hidden}.pg-row img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}.pg-row figcaption{padding:10px 12px 12px;font-size:15px;line-height:1.35}.pg-row small{display:block;margin-top:4px;font-size:12px;color:var(--soft)}section+section{margin-top:28px}.mmn{fill:#fff!important;stroke:none!important;font-weight:800}
 .more summary{cursor:pointer;font-weight:700;color:var(--link);padding:10px 0}.more .cards{margin-top:4px}.opl a{font-weight:600}
 .blank{background:#fff3b0;color:#5a4a00;padding:1px 6px;border-radius:4px}
 .cform{display:grid;gap:14px;max-width:560px;margin:18px 0 8px}.cform label{display:grid;gap:6px;font-weight:600;font-size:.95rem}.cform input,.cform select,.cform textarea{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #c9d3e3;border-radius:10px;background:#fff;color:inherit}.cform textarea{resize:vertical}.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid #2f7fd8;outline-offset:1px}.cform .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem}.cform .ck input{margin-top:2px;width:18px;height:18px;padding:0;flex:none;accent-color:#1f5fae}.cform button{justify-self:start;font:inherit;font-weight:700;background:#1f5fae;color:#fff;border:0;border-radius:999px;padding:11px 26px;cursor:pointer}.cform button:disabled{opacity:.6}.cform .hp{position:absolute;left:-9999px}.cmsg{margin:0}.tblw{overflow-x:auto;margin:14px 0}.gt{border-collapse:collapse;width:100%;font-size:.92rem}.gt th,.gt td{text-align:left;padding:9px 10px;border-bottom:1px solid #dfe6f0;vertical-align:top}.gt th{background:#f2f6fb;font-weight:700;white-space:nowrap}.gt td:nth-child(4){white-space:nowrap;font-weight:700}.gart h2{margin-top:1.6em}.gart ol,.gart ul{padding-left:1.3em}.gart li{margin:.35em 0}.gisl h3{margin:0 0 6px}.gisl h3 small{color:#6b7a90;font-weight:400;font-size:.8em}.gcard .tc-in span{font-size:.9rem}.glinks{padding-left:1.2em}.glinks li{margin:.3em 0}.faq details{border-top:1px solid #dfe6f0;padding:12px 0}.faq details:last-child{border-bottom:1px solid #dfe6f0}.faq summary{cursor:pointer;font-weight:700;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:'+';float:right;color:#1f5fae;font-size:1.2em;line-height:1}.faq details[open] summary::after{content:'−'}.faq details p{margin:8px 0 0}.cmsg.ok{color:#1b7a3a}.cmsg.err{color:#b3261e}

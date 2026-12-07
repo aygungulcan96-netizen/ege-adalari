@@ -1,0 +1,631 @@
+{
+ "sakiz": [
+  {
+   "f": "Pyrgichios.jpg",
+   "a": "Petille",
+   "l": "CC BY-SA 2.0",
+   "w": 2816,
+   "c": {
+    "tr": "Pirgi köyünün desenli (ksista) duvarları",
+    "en": "Patterned xysta walls in Pyrgi village",
+    "el": "Τα ξυστά του Πυργίου"
+   }
+  },
+  {
+   "f": "Mesta Labyrinth Streets.jpg",
+   "a": "Mariolovre",
+   "l": "CC BY-SA 4.0",
+   "w": 2304,
+   "c": {
+    "tr": "Mesta'nın kemerli dar sokakları",
+    "en": "Arched lanes of Mesta",
+    "el": "Τα καμαρωτά σοκάκια των Μεστών"
+   }
+  },
+  {
+   "f": "Anavatos panoramic view.jpg",
+   "a": "Mariolovre",
+   "l": "CC BY-SA 4.0",
+   "w": 2048,
+   "c": {
+    "tr": "Kayalık tepedeki terk edilmiş Anavatos köyü",
+    "en": "The abandoned hilltop village of Anavatos",
+    "el": "Ο εγκαταλελειμμένος Ανάβατος"
+   }
+  },
+  {
+   "f": "Λαγκάδα, Λιμένας.jpg",
+   "a": "FrontierNG",
+   "l": "CC BY-SA 4.0",
+   "w": 5472,
+   "c": {
+    "tr": "Langada koyu ve limanı",
+    "en": "Langada bay and harbour",
+    "el": "Το λιμάνι της Λαγκάδας"
+   }
+  },
+  {
+   "f": "Chios Genoese Castle Walls 2.jpg",
+   "a": "Katsiaryna Naliuka",
+   "l": "CC BY-SA 3.0",
+   "w": 4184,
+   "c": {
+    "tr": "Sakız şehrindeki Ceneviz kalesinin surları",
+    "en": "Genoese castle walls in Chios town",
+    "el": "Τα τείχη του Κάστρου της Χίου"
+   }
+  }
+ ],
+ "midilli": [
+  {
+   "f": "Κάστρο Μήθυμνας ΛΕΣΒΟΣ (2).jpg",
+   "a": "Chris Kar",
+   "l": "CC BY-SA 4.0",
+   "w": 6732,
+   "c": {
+    "tr": "Akşamüstü Molivos (Mithimna) ve kalesi",
+    "en": "Molyvos (Mithymna) and its castle at dusk",
+    "el": "Η Μήθυμνα και το κάστρο της"
+   }
+  },
+  {
+   "f": "Panorama Mytilini.jpg",
+   "a": "Rutger2",
+   "l": "CC BY-SA 3.0",
+   "w": 7000,
+   "c": {
+    "tr": "Midilli şehri limanı",
+    "en": "Mytilene harbour",
+    "el": "Το λιμάνι της Μυτιλήνης"
+   }
+  },
+  {
+   "f": "Petra town.JPG",
+   "a": "Vidariv",
+   "l": "CC BY-SA 3.0",
+   "w": 3888,
+   "c": {
+    "tr": "Petra köyü ve koyu",
+    "en": "Petra village and bay",
+    "el": "Η Πέτρα και ο κόλπος της"
+   }
+  },
+  {
+   "f": "Σκάλα Ερεσού Θέα από Βίγλα.jpg",
+   "a": "Tromios",
+   "l": "CC BY 2.5",
+   "w": 2048,
+   "c": {
+    "tr": "Skala Eresu'nun uzun kumsalı",
+    "en": "The long beach of Skala Eresou",
+    "el": "Η παραλία της Σκάλας Ερεσού"
+   }
+  },
+  {
+   "f": "Kastro Mytilinis (13).jpg",
+   "a": "ProtecTOR",
+   "l": "CC BY-SA 4.0",
+   "w": 6000,
+   "c": {
+    "tr": "Midilli Kalesi'nin surları",
+    "en": "Walls of Mytilene Castle",
+    "el": "Τα τείχη του Κάστρου της Μυτιλήνης"
+   }
+  }
+ ],
+ "sisam": [
+  {
+   "f": "Samos 049 2009.JPG",
+   "a": "Pe-sa",
+   "l": "CC BY-SA 3.0",
+   "w": 3888,
+   "c": {
+    "tr": "Tepeden Vathi koyu",
+    "en": "Vathy bay from above",
+    "el": "Ο κόλπος του Βαθιού"
+   }
+  },
+  {
+   "f": "Samos Kokkari 075 2009.JPG",
+   "a": "Pe-sa",
+   "l": "CC BY-SA 3.0",
+   "w": 3888,
+   "c": {
+    "tr": "Kokkari'nin sahil şeridi",
+    "en": "Kokkari waterfront",
+    "el": "Η ακτή του Κοκκαριού"
+   }
+  },
+  {
+   "f": "Tsamadou beach2.jpg",
+   "a": "",
+   "l": "Public domain",
+   "w": 800,
+   "c": {
+    "tr": "Tsamadu plajı",
+    "en": "Tsamadou beach",
+    "el": "Η παραλία Τσαμαδού"
+   }
+  },
+  {
+   "f": "Pythagorio(5).jpg",
+   "a": "Nikos Anastasiou",
+   "l": "Attribution",
+   "w": 3648,
+   "c": {
+    "tr": "Pisagor (Pythagorio) limanı",
+    "en": "Pythagoreio harbour",
+    "el": "Το λιμάνι του Πυθαγορείου"
+   }
+  },
+  {
+   "f": "Heraion of Samos 2.jpg",
+   "a": "Tomisti",
+   "l": "CC BY-SA 4.0",
+   "w": 2178,
+   "c": {
+    "tr": "Hera Tapınağı'nın (Heraion) tek ayakta kalan sütunu",
+    "en": "The lone standing column of the Heraion",
+    "el": "Η κολόνα του Ηραίου"
+   }
+  }
+ ],
+ "kos": [
+  {
+   "f": "Greece kos city.jpg",
+   "a": "Arne Müseler",
+   "l": "CC BY-SA 3.0 de",
+   "w": 5272,
+   "c": {
+    "tr": "Havadan İstanköy şehri ve limanı",
+    "en": "Kos town and harbour from the air",
+    "el": "Η πόλη και το λιμάνι της Κω"
+   }
+  },
+  {
+   "f": "Kos castle.jpg",
+   "a": "kallerna",
+   "l": "CC BY-SA 3.0",
+   "w": 3000,
+   "c": {
+    "tr": "Palmiyeli yol ve Şövalyeler Kalesi",
+    "en": "Palm-lined road by the Knights' castle",
+    "el": "Το κάστρο των Ιπποτών"
+   }
+  },
+  {
+   "f": "Old ruins Kos 1.jpg",
+   "a": "Karelj",
+   "l": "Public domain",
+   "w": 2400,
+   "c": {
+    "tr": "Şehrin ortasındaki antik kalıntılar",
+    "en": "Ancient ruins in the town centre",
+    "el": "Αρχαία ερείπια στην πόλη της Κω"
+   }
+  },
+  {
+   "f": "Kos-kefalos.JPG",
+   "a": "Nigelpm",
+   "l": "Public domain",
+   "w": 2048,
+   "c": {
+    "tr": "Kefalos koyu",
+    "en": "Kefalos bay",
+    "el": "Ο κόλπος της Κεφάλου"
+   }
+  }
+ ],
+ "rodos": [
+  {
+   "f": "20210826-Lindos-Acropolis-DJI 0200.jpg",
+   "a": "Thomas Berwing",
+   "l": "CC BY-SA 4.0",
+   "w": 4605,
+   "c": {
+    "tr": "Havadan Lindos Akropolü",
+    "en": "The Acropolis of Lindos from the air",
+    "el": "Η Ακρόπολη της Λίνδου"
+   }
+  },
+  {
+   "f": "Lindos, view from Ákra Soumáni.jpg",
+   "a": "Lubieuszy",
+   "l": "CC BY-SA 4.0",
+   "w": 5568,
+   "c": {
+    "tr": "Lindos köyü ve koyu",
+    "en": "Lindos village and bay",
+    "el": "Η Λίνδος και ο κόλπος της"
+   }
+  },
+  {
+   "f": "Street of Knights (Rhodes) 01.jpg",
+   "a": "Bernard Gagnon",
+   "l": "CC BY-SA 4.0",
+   "w": 3384,
+   "c": {
+    "tr": "Rodos eski şehrinde Şövalyeler Sokağı",
+    "en": "Street of the Knights in Rhodes old town",
+    "el": "Η Οδός των Ιπποτών"
+   }
+  },
+  {
+   "f": "Fortifications of the Medieval City of Rhodes Viewed from the East.jpg",
+   "a": "Julian Lupyan",
+   "l": "CC0",
+   "w": 5764,
+   "c": {
+    "tr": "Ortaçağ şehrinin surları",
+    "en": "Walls of the medieval city",
+    "el": "Τα τείχη της μεσαιωνικής πόλης"
+   }
+  },
+  {
+   "f": "3Mulini.jpg",
+   "a": "Aldo Ardetti",
+   "l": "CC BY-SA 2.5",
+   "w": 615,
+   "c": {
+    "tr": "Mandraki limanındaki yel değirmenleri",
+    "en": "Windmills on Mandraki harbour",
+    "el": "Οι ανεμόμυλοι στο Μανδράκι"
+   }
+  }
+ ],
+ "meis": [
+  {
+   "f": "Kastellorizo panorama 1.jpg",
+   "a": "Papoutsis Travel",
+   "l": "CC BY-SA 3.0",
+   "w": 1600,
+   "c": {
+    "tr": "Meis limanı ve kasabası",
+    "en": "Kastellorizo harbour and town",
+    "el": "Το λιμάνι του Καστελλόριζου"
+   }
+  },
+  {
+   "f": "Kastelorizo port.jpg",
+   "a": "Cyverius",
+   "l": "Attribution",
+   "w": 640,
+   "c": {
+    "tr": "Renkli evleriyle Meis limanı",
+    "en": "Colourful houses around the harbour",
+    "el": "Τα πολύχρωμα σπίτια του λιμανιού"
+   }
+  },
+  {
+   "f": "Port of Castelorizo.jpg",
+   "a": "Chris Vlachos",
+   "l": "CC BY 3.0",
+   "w": 2816,
+   "c": {
+    "tr": "Meis limanında akşam",
+    "en": "Evening at Kastellorizo harbour",
+    "el": "Βράδυ στο λιμάνι"
+   }
+  },
+  {
+   "f": "Dodekanese,Kastelorizo,The blue cave1.jpg",
+   "a": "Ioannis Fakis",
+   "l": "CC BY-SA 4.0",
+   "w": 3216,
+   "c": {
+    "tr": "Mavi Mağara (Parasta)",
+    "en": "The Blue Cave (Parasta)",
+    "el": "Η Γαλάζια Σπηλιά"
+   }
+  }
+ ],
+ "simi": [
+  {
+   "f": "Symi houses Greece.jpg",
+   "a": "Jebulon",
+   "l": "CC0",
+   "w": 4592,
+   "c": {
+    "tr": "Simi limanının neoklasik evleri",
+    "en": "Neoclassical houses of Symi harbour",
+    "el": "Τα νεοκλασικά της Σύμης"
+   }
+  },
+  {
+   "f": "Symi 2004.JPG",
+   "a": "Scintella",
+   "l": "Public domain",
+   "w": 1632,
+   "c": {
+    "tr": "Gialos limanı",
+    "en": "Gialos harbour",
+    "el": "Ο Γιαλός"
+   }
+  },
+  {
+   "f": "Colorful houses symi.jpg",
+   "a": "Jebulon",
+   "l": "CC0",
+   "w": 4456,
+   "c": {
+    "tr": "Yamaca dizilmiş renkli evler",
+    "en": "Colourful houses on the hillside",
+    "el": "Πολύχρωμα σπίτια στην πλαγιά"
+   }
+  },
+  {
+   "f": "Stairs in Symi.jpg",
+   "a": "Szilas",
+   "l": "Public domain",
+   "w": 3155,
+   "c": {
+    "tr": "Horio'ya çıkan Kali Strata merdivenleri",
+    "en": "The Kali Strata steps up to Chorio",
+    "el": "Η Καλή Στράτα"
+   }
+  },
+  {
+   "f": "Simi 1.jpg",
+   "a": "Karelj",
+   "l": "CC BY-SA 3.0",
+   "w": 1500,
+   "c": {
+    "tr": "Tepeden Simi limanı",
+    "en": "Symi harbour from above",
+    "el": "Η Σύμη από ψηλά"
+   }
+  }
+ ],
+ "santorini": [
+  {
+   "f": "Oia - Santorini 2019.jpg",
+   "a": "Anna Tsolidou",
+   "l": "CC BY-SA 4.0",
+   "w": 6000,
+   "c": {
+    "tr": "Oia'dan kaldera manzarası",
+    "en": "Caldera view from Oia",
+    "el": "Η καλντέρα από την Οία"
+   }
+  },
+  {
+   "f": "Viewing Fira from Nea Kameni.JPG",
+   "a": "Hhss8228",
+   "l": "CC BY-SA 3.0",
+   "w": 2561,
+   "c": {
+    "tr": "Nea Kameni volkanından Fira",
+    "en": "Fira seen from the Nea Kameni volcano",
+    "el": "Τα Φηρά από τη Νέα Καμένη"
+   }
+  },
+  {
+   "f": "Skaros Rock.jpg",
+   "a": "Christopher Down",
+   "l": "CC BY 4.0",
+   "w": 4000,
+   "c": {
+    "tr": "İmerovigli'deki Skaros kayası",
+    "en": "Skaros rock at Imerovigli",
+    "el": "Ο βράχος του Σκάρου"
+   }
+  }
+ ],
+ "mikonos": [
+  {
+   "f": "Little Venice, Mykonos.JPG",
+   "a": "Zitumassin",
+   "l": "Public domain",
+   "w": 1997,
+   "c": {
+    "tr": "Küçük Venedik",
+    "en": "Little Venice",
+    "el": "Η Μικρή Βενετία"
+   }
+  },
+  {
+   "f": "The four windmills in Mykonos.JPG",
+   "a": "Dinkum",
+   "l": "CC0",
+   "w": 1766,
+   "c": {
+    "tr": "Kato Mili yel değirmenleri",
+    "en": "The Kato Mili windmills",
+    "el": "Οι ανεμόμυλοι της Μυκόνου"
+   }
+  },
+  {
+   "f": "20100706 Mykonos chora port panorama Greece.jpg",
+   "a": "Ggia",
+   "l": "CC BY-SA 3.0",
+   "w": 15238,
+   "c": {
+    "tr": "Hora ve eski liman",
+    "en": "Chora and the old harbour",
+    "el": "Η Χώρα και το παλιό λιμάνι"
+   }
+  },
+  {
+   "f": "Elias Beach on Mykonos.JPG",
+   "a": "Squirmy2000",
+   "l": "Public domain",
+   "w": 2288,
+   "c": {
+    "tr": "Elia plajı",
+    "en": "Elia beach",
+    "el": "Η παραλία Ελιά"
+   }
+  },
+  {
+   "f": "Pedestrian Street and Buildings in Mykonos.jpg",
+   "a": "Julian Lupyan",
+   "l": "CC0",
+   "w": 3749,
+   "c": {
+    "tr": "Hora'nın beyaz sokakları",
+    "en": "The white lanes of Chora",
+    "el": "Τα σοκάκια της Χώρας"
+   }
+  }
+ ],
+ "naxos": [
+  {
+   "f": "Portara Naxos 26.jpg",
+   "a": "Olaf Tausch",
+   "l": "CC BY 3.0",
+   "w": 4544,
+   "c": {
+    "tr": "Portara, Apollon Tapınağı'nın kapısı",
+    "en": "The Portara, gate of the Temple of Apollo",
+    "el": "Η Πορτάρα"
+   }
+  },
+  {
+   "f": "Chora Naxos 02.jpg",
+   "a": "Olaf Tausch",
+   "l": "CC BY 3.0",
+   "w": 4608,
+   "c": {
+    "tr": "Naksos Hora'sı ve limanı",
+    "en": "Naxos Chora and harbour",
+    "el": "Η Χώρα της Νάξου"
+   }
+  },
+  {
+   "f": "Aerial view of Hawaii Beach on Naxos Island, Greece.jpg",
+   "a": "dronepicr",
+   "l": "CC BY 2.0",
+   "w": 5464,
+   "c": {
+    "tr": "Havadan Hawaii plajı",
+    "en": "Hawaii beach from the air",
+    "el": "Η παραλία Χαβάη"
+   }
+  },
+  {
+   "f": "Street in Apeiranthos, Naxos, 101910.jpg",
+   "a": "Zde",
+   "l": "CC BY-SA 4.0",
+   "w": 3415,
+   "c": {
+    "tr": "Apirathos köyünün mermer sokakları",
+    "en": "Marble lanes of Apeiranthos",
+    "el": "Τα σοκάκια της Απειράνθου"
+   }
+  },
+  {
+   "f": "Vigla Beach, Naxos isl.jpg",
+   "a": "En Agris LLC",
+   "l": "CC BY-SA 4.0",
+   "w": 4608,
+   "c": {
+    "tr": "Vigla plajı",
+    "en": "Vigla beach",
+    "el": "Η παραλία Βίγλα"
+   }
+  }
+ ],
+ "paros": [
+  {
+   "f": "Naoussa, Paros, 119139.jpg",
+   "a": "Zde",
+   "l": "CC BY-SA 4.0",
+   "w": 3471,
+   "c": {
+    "tr": "Nausa'nın küçük limanı",
+    "en": "Naoussa's little harbour",
+    "el": "Το λιμανάκι της Νάουσας"
+   }
+  },
+  {
+   "f": "GR-paros-naoussa-gasse-1.jpg",
+   "a": "Bgabel",
+   "l": "CC BY-SA 3.0",
+   "w": 807,
+   "c": {
+    "tr": "Nausa'da beyaz bir sokak",
+    "en": "A whitewashed lane in Naoussa",
+    "el": "Σοκάκι στη Νάουσα"
+   }
+  },
+  {
+   "f": "Lefkes (Paros) Village View.jpg",
+   "a": "Kondephy",
+   "l": "CC BY-SA 4.0",
+   "w": 4420,
+   "c": {
+    "tr": "Lefkes köyü",
+    "en": "Lefkes village",
+    "el": "Οι Λεύκες"
+   }
+  },
+  {
+   "f": "Paros Parikia 03.jpg",
+   "a": "Olaf Tausch",
+   "l": "CC BY 3.0",
+   "w": 4365,
+   "c": {
+    "tr": "Parikia sahili",
+    "en": "Parikia waterfront",
+    "el": "Η Παροικιά"
+   }
+  }
+ ],
+ "milos": [
+  {
+   "f": "Chora Milos.jpg",
+   "a": "pastitio",
+   "l": "CC BY 2.0",
+   "w": 2048,
+   "c": {
+    "tr": "Tepeden Plaka ve Milos körfezi",
+    "en": "Plaka and the Milos gulf",
+    "el": "Η Πλάκα και ο κόλπος της Μήλου"
+   }
+  },
+  {
+   "f": "Klima on Milos, syrmata, 152738.jpg",
+   "a": "Zde",
+   "l": "CC BY-SA 4.0",
+   "w": 5396,
+   "c": {
+    "tr": "Klima'nın renkli balıkçı evleri (sirmata)",
+    "en": "Klima's colourful boathouses (syrmata)",
+    "el": "Τα συρμάτα στο Κλήμα"
+   }
+  },
+  {
+   "f": "Sikiacavemilo.JPG",
+   "a": "Vihou World",
+   "l": "CC BY-SA 4.0",
+   "w": 3072,
+   "c": {
+    "tr": "Sikia mağarası",
+    "en": "Sykia sea cave",
+    "el": "Η σπηλιά της Συκιάς"
+   }
+  },
+  {
+   "f": "Milos-10.jpg",
+   "a": "Oliwan",
+   "l": "CC BY-SA 3.0",
+   "w": 3072,
+   "c": {
+    "tr": "Adamas limanı",
+    "en": "Adamas harbour",
+    "el": "Ο Αδάμαντας"
+   }
+  },
+  {
+   "f": "Milos-1.jpg",
+   "a": "Oliwan",
+   "l": "CC BY-SA 3.0",
+   "w": 3072,
+   "c": {
+    "tr": "Milos'un sahil manzarası",
+    "en": "Milos coastline",
+    "el": "Οι ακτές της Μήλου"
+   }
+  }
+ ]
+}
