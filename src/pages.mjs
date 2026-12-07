@@ -496,7 +496,7 @@ function miniMap(pa, pb, la, lb, k, alt) {
   const f = w / 600, [ax, ay] = pa, [bx, by] = pb, mx = (ax + bx) / 2, my = (ay + by) / 2, c = .18;
   const lab = (x, y, t, other) => `<text x="${x}" y="${y + (y < other ? -14 : 26) * f}" text-anchor="middle" font-size="${17 * f}">${esc(t)}</text>`;
   return `<svg class="mm" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="${esc(alt)}"><image href="/assets/basemap.svg" width="1000" height="860"/>
-<path d="M${ax} ${ay}Q${mx - (by - ay) * c} ${my + (bx - ax) * c} ${bx} ${by}" fill="none" stroke="${k === 'tr' ? '#5ee08f' : '#ffe05c'}" stroke-width="${4 * f}" stroke-linecap="round"${k === 'tr' ? ` stroke-dasharray="${9 * f} ${6 * f}"` : ''}/>
+<path d="M${ax} ${ay}Q${mx - (by - ay) * c} ${my + (bx - ax) * c} ${bx} ${by}" fill="none" stroke="${k === 'tr' ? '#5ee08f' : '#ffe05c'}" stroke-width="${4 * f}" stroke-linecap="round"/>
 <circle cx="${ax}" cy="${ay}" r="${7 * f}" fill="${k === 'tr' ? '#17a34a' : k === 'gr' ? '#0b3c75' : '#e0357f'}" stroke="#fff" stroke-width="${2.5 * f}"/><circle cx="${bx}" cy="${by}" r="${7 * f}" fill="#e0357f" stroke="#fff" stroke-width="${2.5 * f}"/>
 <g class="mml">${lab(ax, ay, la, by)}${lab(bx, by, lb, ay)}</g></svg>`;
 }
@@ -512,7 +512,7 @@ function tripMap(pts, labels, kinds, legk, alt) {
   const ar = 600 / 420; if (w / h < ar) { const nw = h * ar; x0 -= (nw - w) / 2; w = nw; } else { const nh = w / ar; y0 -= (nh - h) / 2; h = nh; }
   const f = w / 600, seen = new Map();
   const segs = pts.slice(1).map((b, k) => { const a = pts[k]; if (a[0] === b[0] && a[1] === b[1]) return ''; const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, c = .16 * (k % 2 ? -1 : 1);
-    return `<path d="M${a[0]} ${a[1]}Q${mx - (b[1] - a[1]) * c} ${my + (b[0] - a[0]) * c} ${b[0]} ${b[1]}" fill="none" stroke="${legk[k] === 'tr' ? '#5ee08f' : '#ffe05c'}" stroke-width="${3.5 * f}" stroke-linecap="round"${legk[k] === 'tr' ? ` stroke-dasharray="${9 * f} ${6 * f}"` : ''}/>`; }).join('');
+    return `<path d="M${a[0]} ${a[1]}Q${mx - (b[1] - a[1]) * c} ${my + (b[0] - a[0]) * c} ${b[0]} ${b[1]}" fill="none" stroke="${legk[k] === 'tr' ? '#5ee08f' : '#ffe05c'}" stroke-width="${3.5 * f}" stroke-linecap="round"/>`; }).join('');
   let num = 0; const dots = pts.map((p, k) => { const key = p.join(); if (seen.has(key)) return ''; seen.set(key, ++num);
     const col = kinds[k] === 'tr' ? '#17a34a' : kinds[k] === 'gr' ? '#0b3c75' : '#e0357f';
     return `<circle cx="${p[0]}" cy="${p[1]}" r="${10 * f}" fill="${col}" stroke="#fff" stroke-width="${2.5 * f}"/><text x="${p[0]}" y="${p[1] + 4 * f}" text-anchor="middle" font-size="${11 * f}" class="mmn">${num}</text><text x="${p[0] + 14 * f}" y="${p[1] + 5 * f}" font-size="${15 * f}">${esc(labels[k])}</text>`; }).join('');
