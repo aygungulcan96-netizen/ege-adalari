@@ -7,7 +7,7 @@ import { pages, SITE, BASE, LANGS, esc, hash, langSwitch, hreflang, writeSitemap
 const d = new URL('.', import.meta.url).pathname, out = d + '../site/';
 const rd = f => fs.readFileSync(d + f, 'utf8');
 const data = rd('data.js') + '\n' + rd('art.js'), tpl = rd('page.html'), geo = rd('map.json'), adjRaw = rd('adj.json');
-const UI = JSON.parse(rd('i18n/ui.json')), NAMES = JSON.parse(rd('i18n/names.json')), IDEAS = JSON.parse(rd('i18n/ideas.json'));
+const UI = JSON.parse(rd('i18n/ui.json')), NAMES = JSON.parse(rd('i18n/names.json')), IDEAS = JSON.parse(rd('i18n/ideas.json')), GUIDES = JSON.parse(rd('i18n/guides.json'));
 const CONTENT = { en: JSON.parse(rd('i18n/en.json')), el: JSON.parse(rd('i18n/el.json')) };
 const adj = JSON.parse(adjRaw), GEO = JSON.parse(geo);
 const js = o => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -43,7 +43,7 @@ for (const L of LANGS) {
   const S = vm.runInNewContext(data + `\n;applyLang(${js(N)},${js(C)});({GR,D,R,HB,HE,MAJOR,TP,TRR,TRP,PR,postcard,esc,opsLinks})`);
   T.intro = T.intro.replace('{routes}', S.TRR.length + S.PR.length + S.R.length);
   const GRF = L === 'tr' ? Object.fromEntries(Object.entries(S.GR).map(([k, v]) => [k, v + ' adaları'])) : N.groups;
-  const ctx = { L, T, LP, GRF, NAMES, UI, geo: GEO, ideas: IDEAS };
+  const ctx = { L, T, LP, GRF, NAMES, UI, geo: GEO, ideas: IDEAS, guides: GUIDES };
   let html = tpl
     .replace('__DATA__', () => data)
     .replace('__T__', () => js(T)).replace('__LP__', () => js(LP)).replace('__GRF__', () => js(GRF))
@@ -51,6 +51,8 @@ for (const L of LANGS) {
     .replace('__GEO__', () => geo).replace('__ADJ__', () => adjRaw)
     .replace('__HREFLANG__', () => hreflang(ctx, 'home') + ogImg('/assets/hero-santorini-1600.jpg', [1600, 1067], T.heroAlt))
     .replace('__IDEAS__', () => '')
+    .replaceAll('__GUIDESLINK__', () => T.navGuides ? `<a href="/${LP.guides}/">${esc(T.navGuides)}</a>` : '')
+    .replaceAll('__GUIDESFOOT__', () => T.navGuides ? ` · <a href="/${LP.guides}/">${esc(T.navGuides)}</a>` : '')
     .replace('__CARDS__', () => Object.entries(S.GR).map(([k]) => { const g = S.D.filter(a => a[3] === k); return `<div class="grp" data-g="${k}"><h3>${esc(GRF[k])} <small>${g.length}</small></h3>${g.map(a => { const i = { id: a[0], ad: a[1], gr: a[2], g: a[3], sig: a[4], c: a[6], sum: a[7] }; return `<article class="card">${S.postcard(i, true)}<a class="cl" href="${LP.prefix}/${i.id}/"><b>${esc(i.ad)}</b><small>${esc(i.gr)}</small><p>${esc(i.sum)}</p></a><button class="row" data-id="${i.id}" type="button">${esc(T.showOnMap)}</button></article>`; }).join('')}</div>`; }).join(''))
     .replace('__LANGSW__', () => langSwitch(ctx, 'home'))
     .replace('__ALLISL__', () => Object.entries(GRF).map(([g, n]) => `<b>${esc(n)}:</b> ` + S.D.filter(a => a[3] === g).map(a => `<a href="${LP.prefix}/${a[0]}/">${esc(a[1])}</a>`).join(' ')).join('<br>'))

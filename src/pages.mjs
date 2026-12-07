@@ -49,15 +49,17 @@ export const abl = s => loc(s) + 'n';
 export const short = s => String(s).replace(/\s*\(.*\)\s*$/, '');
 
 // Bir sayfanın her dildeki adresi
+export const trOnly = key => key === 'guides' || key.startsWith('guide:');
 export function urlFor(L, key) {
   const p = PATHS[L];
   if (key === 'home') return `${p.prefix}/`;
   if (key.startsWith('island:')) return `${p.prefix}/${key.slice(7)}/`;
   if (key.startsWith('trip:')) return `${p.prefix}/${p.ideas}/${key.slice(5)}/`;
   if (key.startsWith('route:')) return `${p.prefix}/${p.ferries}/${key.slice(6)}/`;
+  if (trOnly(key)) return L === 'tr' ? `/${PATHS.tr.guides}/${key.startsWith('guide:') ? key.slice(6) + '/' : ''}` : `${p.prefix}/`;
   return `${p.prefix}/${p[key]}/`;
 }
-export const hreflang = (ctx, key) => LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${urlFor(l, key)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${SITE}${urlFor('tr', key)}">`;
+export const hreflang = (ctx, key) => (trOnly(key) ? ['tr'] : LANGS).map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${urlFor(l, key)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${SITE}${urlFor('tr', key)}">`;
 export const langSwitch = (ctx, key, cls) => `<span class="langs ${cls || ''}" aria-label="${esc(ctx.T.langMenu)}">${LANGS.map(l => l === ctx.L ? `<b aria-current="true">${LABEL[l]}</b>` : `<a href="${urlFor(l, key)}" hreflang="${l}" lang="${l}">${LABEL[l]}</a>`).join('')}</span>`;
 
 export function pages(S, adj, out, ctx) {
@@ -90,6 +92,14 @@ export function pages(S, adj, out, ctx) {
   let n = 0;
   if (L === 'tr') { SITEMAP.length = 0; SITEMAP.push(['home', '1.0']); fs.mkdirSync(out + 'assets', { recursive: true }); fs.writeFileSync(out + 'assets/site.css', CSS); }
 
+  const VISA = new Set(['semadirek', 'limni', 'midilli', 'sakiz', 'sisam', 'patmos', 'leros', 'kalimnos', 'kos', 'simi', 'rodos', 'meis']);
+  const GGRP = { kik: 'kiklad-adalari', dod: 'onikiada-adalari', kege: 'kuzey-ege-adalari' };
+  const gTitle = id => (ctx.guides || []).find(g => g.id === id)?.h1;
+  const guideLinks = i => {
+    if (L !== 'tr' || !ctx.guides) return '';
+    const ids = [GGRP[i.g], VISA.has(i.id) ? 'yunan-adalari-kapida-vize' : null, trOf(i.id).length ? 'turkiyeden-yunan-adalarina-feribot' : 'atina-uzerinden-yunan-adalari', 'yunan-adalari-ne-zaman-gidilir'].filter(x => x && gTitle(x));
+    return `<section><h2>${esc(T.navGuides)}</h2><ul class="glinks">${ids.map(x => `<li><a href="/${LP.guides}/${x}/">${esc(gTitle(x))}</a></li>`).join('')}</ul></section>`;
+  };
   for (const i of isl) {
     const same = isl.filter(x => x.g === i.g && x.id !== i.id);
     const tr = trOf(i.id), dr = direct(i.id), ex = extra(i.id), hb = hubs(i.id);
@@ -125,6 +135,7 @@ export function pages(S, adj, out, ctx) {
     ${hb.length > PR.filter(r => r[0] === i.id).length ? `<p><b>${esc(T.fromMainland)}</b> ${hb.slice(PR.filter(r => r[0] === i.id).length).map(esc).join('; ')}.</p>` : ''}
     <p class="tiny">${esc(T.directExplain)}</p>
   </section>
+  ${guideLinks(i)}
 </article>
 <aside class="side">
   <h2>${esc(T.othersIn.replace('{g}', GRF[i.g]))}</h2>
@@ -179,7 +190,7 @@ export function pages(S, adj, out, ctx) {
 </div></section>
 <div class="band"><div class="wrap cols">
 <article class="main">
-  ${r.k === 'tr' ? `<p class="note-box">${esc(T.visaNote)}</p>` : ''}
+  ${r.k === 'tr' ? `<p class="note-box">${esc(T.visaNote)}${L === 'tr' && ctx.guides ? ` <a href="/${LP.guides}/yunan-adalari-kapida-vize/">Kapıda vize rehberi →</a> · <a href="/${LP.guides}/turkiyeden-yunan-adalarina-feribot/">Bütün hatlar ve fiyatlar →</a>` : ''}</p>` : ''}
   ${isl2.map(x => `<section class="guide"><h2>${esc(T.guideH.replace('{n}', x.ad))}</h2><div class="g-in"><a href="${P}/${x.id}/" class="g-pc" tabindex="-1" aria-hidden="true">${postcard(x, true)}</a><div><p>${esc(x.sum)}</p><p class="tiny"><b>${esc(T.bestTime)}:</b> ${esc(x.zaman)}</p><p><a href="${P}/${x.id}/">${esc(T.guideMore)}</a></p></div></div></section>`).join('')}
   ${fromA.length ? `<section><h2>${esc(fill(T.moreFrom))}</h2><ul class="dir rl">${fromA.slice(0, 12).map(line).join('')}</ul></section>` : ''}
   ${toB.length ? `<section><h2>${esc(fill(T.moreTo))}</h2><ul class="dir rl">${toB.slice(0, 12).map(line).join('')}</ul></section>` : ''}
@@ -259,6 +270,58 @@ export function pages(S, adj, out, ctx) {
   if (L === 'tr') SITEMAP.push(['ideas', '0.9']);
   n++;
 
+
+  // --- Rehber yazıları (yalnızca Türkçe) ---
+  if (L === 'tr' && ctx.guides) {
+    const GD = ctx.guides, gUrl = id => `/${LP.guides}/${id}/`, gById = Object.fromEntries(GD.map(g => [g.id, g]));
+    const fmt = t => esc(t).replace(/\[\[([a-z]+)(?::([\w-]+))?\|([^\]]+)\]\]/g, (m, k, id, txt) => {
+      const href = k === 'guide' ? gUrl(id) : k === 'island' ? `${P}/${id}/` : k === 'route' ? `${P}/${LP.ferries}/${id}/` : k === 'ideas' ? `${P}/${LP.ideas}/` : k === 'ferries' ? `${P}/${LP.ferries}/` : '#';
+      return `<a href="${href}">${txt}</a>`;
+    });
+    const eur2 = (x, y) => x === y || y == null ? `${x} €` : `${x}–${y} €`;
+    const auto = b => {
+      if (b.auto === 'trRoutes') {
+        const order = Object.keys(TP);
+        const rows = ROUTES.filter(r => r.k === 'tr').sort((x, y) => order.indexOf(x.a) - order.indexOf(y.a));
+        return `<div class="tblw"><table class="gt"><thead><tr><th>${esc(T.gFrom)} → ${esc(T.gTo)}</th><th>${esc(T.duration)}</th><th>${esc(T.operators)}</th><th>${esc(T.gOneWay)}</th><th>${esc(T.seasonFreq)}</th></tr></thead><tbody>${rows.map(r => `<tr><td><a href="${rUrl(r)}"><b>${esc(nm(r.a))} → ${esc(nm(r.b))}</b></a></td><td>${esc(r.dur || '–')}</td><td>${esc(r.ops || '–')}</td><td>${r.price ? esc(eur2(r.price[0], r.price[1])) : '–'}</td><td>${esc(r.season || '')}</td></tr>`).join('')}</tbody></table></div><p class="tiny">${esc(T.priceNote.replace('{d}', T.priceDate))}</p>`;
+      }
+      if (b.auto === 'who') return `<div class="wgrid">${IL.who.map(w => `<div class="wcard"><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p>${chipsOf(w.i)}</div>`).join('')}</div>`;
+      if (b.auto === 'seasons') return `<div class="wgrid s2">${IL.seasons.map(w => `<div class="wcard"><h3>${esc(w.t)} <small>${esc(w.m)}</small></h3><p>${esc(w.d)}</p>${chipsOf(w.i)}</div>`).join('')}</div>`;
+      if (b.auto === 'group') return `<h2>${esc(GRF[b.g])} <small>${isl.filter(i => i.g === b.g).length}</small></h2>` + isl.filter(i => i.g === b.g).map(i => {
+        const tr = trOf(i.id);
+        return `<section class="guide gisl"><h3><a href="${P}/${i.id}/">${esc(i.ad)}</a> <small>${esc(i.gr.split(' · ')[0])}</small></h3><div class="g-in"><a href="${P}/${i.id}/" class="g-pc" tabindex="-1" aria-hidden="true">${postcard(i, true)}</a><div><p>${esc(i.sum)}</p><p class="tiny"><b>${esc(T.gBest)}:</b> ${esc(i.zaman)} · <b>${esc(T.gHow)}:</b> ${esc(i.ul)}</p>${tr.length ? `<p class="tiny"><b>${esc(T.gFromTr)}:</b> ${tr.map(t => { const r = findR(t[0], t[1]); return r ? `<a href="${rUrl(r)}">${esc(TP[t[0]][0])}</a>` : esc(TP[t[0]][0]); }).join(', ')}</p>` : ''}<p><a href="${P}/${i.id}/">${esc(T.gMore)}</a></p></div></div></section>`;
+      }).join('');
+      return '';
+    };
+    const block = b => b.auto ? auto(b) : (b.h ? `<h2>${esc(b.h)}</h2>` : '') + (b.p || []).map(x => `<p>${fmt(x)}</p>`).join('') + (b.list ? `<ul>${b.list.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : '') + (b.ol ? `<ol>${b.ol.map(x => `<li>${fmt(x)}</li>`).join('')}</ol>` : '') + (b.chips ? chipsOf(b.chips) : '') + (b.after || []).map(x => `<p>${fmt(x)}</p>`).join('');
+    const gCard = g => `<a class="tcard gcard" href="${gUrl(g.id)}">${byId[g.hero] ? postcard(byId[g.hero], true) : ''}<span class="tc-in"><small>${esc(g.kick)}</small><b>${esc(g.h1)}</b><span>${esc(g.desc)}</span></span></a>`;
+    const toc = g => g.blocks.filter(b => b.h).map((b, k) => b.h);
+    for (const g of GD) {
+      const body = `
+<nav class="crumb band" aria-label="${esc(T.crumb)}"><a href="${P}/">${esc(T.home)}</a> › <a href="/${LP.guides}/">${esc(T.navGuides)}</a> › <span>${esc(g.h1)}</span></nav>
+<section class="hero band"><div class="wrap"><p class="kick">${esc(g.kick)}</p><h1>${esc(g.h1)}</h1><p class="lead">${fmt(g.lead)}</p><p class="tiny">${esc(T.gUpdated.replace('{d}', g.upd))}</p></div></section>
+<div class="band"><div class="wrap cols">
+<article class="main prose gart">
+${g.blocks.map(block).join('\n')}
+${g.faq.length ? `<section class="faq"><h2>${esc(T.faqH)}</h2>${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${fmt(a)}</p></details>`).join('')}</section>` : ''}
+${g.rel.length ? `<section><h2>${esc(T.gRelated)}</h2><div class="tgrid">${g.rel.filter(x => gById[x]).map(x => gCard(gById[x])).join('')}</div></section>` : ''}
+</article>
+<aside class="side"><h2>${esc(T.navGuides)}</h2><ul class="isle-list one">${GD.map(x => x.id === g.id ? `<li><b>${esc(x.h1)}</b></li>` : `<li><a href="${gUrl(x.id)}">${esc(x.h1)}</a></li>`).join('')}</ul><p><a href="/${LP.guides}/">${esc(T.gAll)}</a></p></aside>
+</div></div>`;
+      const art = { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, inLanguage: 'tr', dateModified: '2026-12-07', datePublished: '2026-12-07', image: `${SITE}/og/${g.hero}.jpg`, author: { '@type': 'Organization', name: T.siteTitle, url: SITE + '/' }, publisher: { '@type': 'Organization', name: T.siteTitle, url: SITE + '/' }, mainEntityOfPage: SITE + gUrl(g.id) };
+      const faqClean = g.faq.map(([q, a]) => [q, a.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1')]);
+      write(`${LP.guides}/${g.id}/`, shell(ctx, { title: g.t, desc: g.desc, key: 'guide:' + g.id, body, ld: [crumbLd([[T.home, `${P}/`], [T.navGuides, `/${LP.guides}/`], [g.h1, gUrl(g.id)]]), art, faqLd(faqClean)], img: `/og/${g.hero}.jpg` }));
+      SITEMAP.push(['guide:' + g.id, '0.8']);
+      n++;
+    }
+    const kicks = [...new Set(GD.map(g => g.kick))];
+    const gBody = `
+<section class="hero band"><div class="wrap"><h1>${esc(T.guidesH1)}</h1><p class="lead">${esc(T.guidesIntro)}</p></div></section>
+<div class="band"><div class="wrap">${kicks.map(k => `<section><h2>${esc(k)}</h2><div class="tgrid">${GD.filter(g => g.kick === k).map(gCard).join('')}</div></section>`).join('')}</div></div>`;
+    write(`${LP.guides}/`, shell(ctx, { title: T.guidesTitle, desc: T.guidesDesc, key: 'guides', body: gBody, ld: [crumbLd([[T.home, `${P}/`], [T.navGuides, `/${LP.guides}/`]])] }));
+    SITEMAP.push(['guides', '0.9']);
+    n++;
+  }
   const dirBody = `
 <section class="hero band"><div class="wrap"><h1>${esc(T.dirH1)}</h1><p class="lead">${esc(T.dirIntro)}</p></div></section>
 <div class="band"><div class="wrap">${Object.keys(GR).map(g => { const l = isl.filter(i => i.g === g); return `<section id="${g}"><h2>${esc(GRF[g])} <small>${l.length}</small></h2><ul class="dir">${l.map(i => `<li><a href="${P}/${i.id}/"><b>${esc(i.ad)}</b><span>${esc(i.sum)}</span></a></li>`).join('')}</ul></section>`; }).join('')}</div></div>`;
@@ -274,17 +337,18 @@ export function pages(S, adj, out, ctx) {
   return n;
 }
 
+const LASTMOD = new Date().toISOString().slice(0, 10);
 export function writeSitemap(root) {
   const rows = [];
-  for (const [key, pr] of SITEMAP) for (const l of LANGS)
-    rows.push(`<url><loc>${SITE}${urlFor(l, key)}</loc>${LANGS.map(x => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITE}${urlFor(x, key)}"/>`).join('')}<lastmod>2026-12-05</lastmod><priority>${pr}</priority></url>`);
+  for (const [key, pr] of SITEMAP) for (const l of (trOnly(key) ? ['tr'] : LANGS))
+    rows.push(`<url><loc>${SITE}${urlFor(l, key)}</loc>${(trOnly(key) ? ['tr'] : LANGS).map(x => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITE}${urlFor(x, key)}"/>`).join('')}<lastmod>${LASTMOD}</lastmod><priority>${pr}</priority></url>`);
   fs.writeFileSync(root + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows.join('\n')}\n</urlset>\n`);
 }
 
 function shell(ctx, { title, desc, key, body, ld, noindex, img }) {
   const { L, T, LP } = ctx, P = LP.prefix;
-  const nav = `<header class="nav"><div class="wrap nav-in"><a class="logo" href="${P}/">${esc(T.site)}</a><nav aria-label="${esc(T.mainMenu)}"><a href="${P}/">${esc(T.navMap)}</a><a href="${P}/${LP.islands}/">${esc(T.navIslands)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/${LP.ideas}/">${esc(T.navIdeas)}</a><a href="${P}/#rota">${esc(T.navPlanner)}</a><a href="${P}/${LP.about}/">${esc(T.navAbout)}</a>${key !== '404' ? langSwitch(ctx, key) : ''}</nav></div></header>`;
-  const foot = `<footer class="foot band"><div class="wrap foot-in"><div><b>${esc(T.site)}</b><br>${esc(T.footTag)}.</div><nav aria-label="${esc(T.footMenu)}"><a href="${P}/${LP.islands}/">${esc(T.navAll)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/${LP.ideas}/">${esc(T.navIdeas)}</a><a href="${P}/${LP.about}/">${esc(T.navAbout)}</a><a href="${P}/${LP.contact}/">${esc(T.navContact)}</a><a href="${P}/${LP.privacy}/">${esc(T.navPrivacy)}</a></nav><div class="tiny">${esc(T.mapCredit)}</div></div></footer>`;
+  const nav = `<header class="nav"><div class="wrap nav-in"><a class="logo" href="${P}/">${esc(T.site)}</a><nav aria-label="${esc(T.mainMenu)}"><a href="${P}/">${esc(T.navMap)}</a><a href="${P}/${LP.islands}/">${esc(T.navIslands)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/${LP.ideas}/">${esc(T.navIdeas)}</a>${T.navGuides ? `<a href="/${LP.guides}/">${esc(T.navGuides)}</a>` : ''}<a href="${P}/#rota">${esc(T.navPlanner)}</a><a href="${P}/${LP.about}/">${esc(T.navAbout)}</a>${key !== '404' ? langSwitch(ctx, key) : ''}</nav></div></header>`;
+  const foot = `<footer class="foot band"><div class="wrap foot-in"><div><b>${esc(T.site)}</b><br>${esc(T.footTag)}.</div><nav aria-label="${esc(T.footMenu)}"><a href="${P}/${LP.islands}/">${esc(T.navAll)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/${LP.ideas}/">${esc(T.navIdeas)}</a>${T.navGuides ? `<a href="/${LP.guides}/">${esc(T.navGuides)}</a>` : ''}<a href="${P}/${LP.about}/">${esc(T.navAbout)}</a><a href="${P}/${LP.contact}/">${esc(T.navContact)}</a><a href="${P}/${LP.privacy}/">${esc(T.navPrivacy)}</a></nav><div class="tiny">${esc(T.mapCredit)}</div></div></footer>`;
   return `<!DOCTYPE html>
 <html lang="${T.htmlLang}"><head>
 <meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -486,7 +550,7 @@ h3{font-size:19px;margin:22px 0 10px}
 section+section{margin-top:28px}.mmn{fill:#fff!important;stroke:none!important;font-weight:800}
 .more summary{cursor:pointer;font-weight:700;color:var(--link);padding:10px 0}.more .cards{margin-top:4px}.opl a{font-weight:600}
 .blank{background:#fff3b0;color:#5a4a00;padding:1px 6px;border-radius:4px}
-.cform{display:grid;gap:14px;max-width:560px;margin:18px 0 8px}.cform label{display:grid;gap:6px;font-weight:600;font-size:.95rem}.cform input,.cform select,.cform textarea{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #c9d3e3;border-radius:10px;background:#fff;color:inherit}.cform textarea{resize:vertical}.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid #2f7fd8;outline-offset:1px}.cform .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem}.cform .ck input{margin-top:2px;width:18px;height:18px;padding:0;flex:none;accent-color:#1f5fae}.cform button{justify-self:start;font:inherit;font-weight:700;background:#1f5fae;color:#fff;border:0;border-radius:999px;padding:11px 26px;cursor:pointer}.cform button:disabled{opacity:.6}.cform .hp{position:absolute;left:-9999px}.cmsg{margin:0}.faq details{border-top:1px solid #dfe6f0;padding:12px 0}.faq details:last-child{border-bottom:1px solid #dfe6f0}.faq summary{cursor:pointer;font-weight:700;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:'+';float:right;color:#1f5fae;font-size:1.2em;line-height:1}.faq details[open] summary::after{content:'−'}.faq details p{margin:8px 0 0}.cmsg.ok{color:#1b7a3a}.cmsg.err{color:#b3261e}
+.cform{display:grid;gap:14px;max-width:560px;margin:18px 0 8px}.cform label{display:grid;gap:6px;font-weight:600;font-size:.95rem}.cform input,.cform select,.cform textarea{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #c9d3e3;border-radius:10px;background:#fff;color:inherit}.cform textarea{resize:vertical}.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid #2f7fd8;outline-offset:1px}.cform .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem}.cform .ck input{margin-top:2px;width:18px;height:18px;padding:0;flex:none;accent-color:#1f5fae}.cform button{justify-self:start;font:inherit;font-weight:700;background:#1f5fae;color:#fff;border:0;border-radius:999px;padding:11px 26px;cursor:pointer}.cform button:disabled{opacity:.6}.cform .hp{position:absolute;left:-9999px}.cmsg{margin:0}.tblw{overflow-x:auto;margin:14px 0}.gt{border-collapse:collapse;width:100%;font-size:.92rem}.gt th,.gt td{text-align:left;padding:9px 10px;border-bottom:1px solid #dfe6f0;vertical-align:top}.gt th{background:#f2f6fb;font-weight:700;white-space:nowrap}.gt td:nth-child(4){white-space:nowrap;font-weight:700}.gart h2{margin-top:1.6em}.gart ol,.gart ul{padding-left:1.3em}.gart li{margin:.35em 0}.gisl h3{margin:0 0 6px}.gisl h3 small{color:#6b7a90;font-weight:400;font-size:.8em}.gcard .tc-in span{font-size:.9rem}.glinks{padding-left:1.2em}.glinks li{margin:.3em 0}.faq details{border-top:1px solid #dfe6f0;padding:12px 0}.faq details:last-child{border-bottom:1px solid #dfe6f0}.faq summary{cursor:pointer;font-weight:700;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:'+';float:right;color:#1f5fae;font-size:1.2em;line-height:1}.faq details[open] summary::after{content:'−'}.faq details p{margin:8px 0 0}.cmsg.ok{color:#1b7a3a}.cmsg.err{color:#b3261e}
 .foot{background:var(--sea);color:#dbe8f8;font-size:15px;margin-top:32px}
 .foot-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .foot a{color:#fff;margin-right:16px;display:inline-block;padding:4px 0}.foot .tiny{color:#b9cde6}
