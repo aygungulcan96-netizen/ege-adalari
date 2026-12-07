@@ -364,7 +364,8 @@ function shell(ctx, { title, desc, key, body, ld, noindex, img }) {
   const foot = `<footer class="foot band"><div class="wrap foot-in"><div><b>${esc(T.site)}</b><br>${esc(T.footTag)}.</div><nav aria-label="${esc(T.footMenu)}"><a href="${P}/${LP.islands}/">${esc(T.navAll)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/${LP.ideas}/">${esc(T.navIdeas)}</a>${T.navGuides ? `<a href="/${LP.guides}/">${esc(T.navGuides)}</a>` : ''}<a href="${P}/${LP.about}/">${esc(T.navAbout)}</a><a href="${P}/${LP.contact}/">${esc(T.navContact)}</a><a href="${P}/${LP.privacy}/">${esc(T.navPrivacy)}</a></nav><div class="tiny">${esc(T.mapCredit)}</div></div></footer>`;
   return `<!DOCTYPE html>
 <html lang="${T.htmlLang}"><head>
-<meta charset="utf-8"><meta name="impact-site-verification" value="ee6eb570-e056-449d-aa5b-5c2d04509f55"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name='impact-site-verification' value='ee6eb570-e056-449d-aa5b-5c2d04509f55'>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | ${esc(T.siteTitle)}</title>
 ${desc ? `<meta name="description" content="${esc(desc)}">` : ''}
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${urlFor(L, key)}">${hreflang(ctx, key)}`}
