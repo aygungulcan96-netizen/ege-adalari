@@ -9,7 +9,7 @@ export const BASE = new URL(SITE).pathname.replace(/\/$/, '');
 // gyg: GetYourGuide partner_id · airalo: Impact takip bağlantısı (tam URL) · booking: arama URL şablonu, {q} yerine adanın İngilizce adı gelir
 export const AFF = { gyg: 'SRTS1JG', airalo: '', booking: '' };
 // Ada fotoğrafları (Wikimedia Commons, src/i18n/photos.json). Onaylanınca true yapılır.
-export const PHOTOS_LIVE = false;
+export const PHOTOS_LIVE = true;
 import crypto from 'node:crypto';
 export const wmUrl = (f, w, W) => { const n = f.replace(/ /g, '_'), h = crypto.createHash('md5').update(n).digest('hex'), e = encodeURIComponent(n); return W && W <= w ? `https://upload.wikimedia.org/wikipedia/commons/${h[0]}/${h.slice(0, 2)}/${e}` : `https://upload.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.slice(0, 2)}/${e}/${w}px-${e}`; };
 export function photoStrip(ctx, id) {
@@ -437,6 +437,7 @@ ${contactForm('tr', `${P}/${LP.privacy}/`)}` },
 <li><b>İletişim formu:</b> Formu doldurursanız adınız, e-posta adresiniz ve mesajınız, yalnızca mesajınıza yanıt verebilmek amacıyla ve onayınıza dayanarak işlenir. Form, Web3Forms hizmeti aracılığıyla site sahibine e-postayla iletilir; sitede saklanmaz. Mesajlar, yazışma tamamlandıktan sonra en geç bir yıl içinde silinir.</li>
 <li><b>Barındırma kayıtları:</b> Site GitHub Pages (GitHub, Inc.) üzerinde yayınlanır. GitHub, güvenlik ve hizmetin çalışması için IP adresi gibi sunucu kayıtlarını tutar.</li>
 <li><b>Yazı tipleri:</b> Sayfalardaki yazı tipleri Google Fonts üzerinden yüklenir; bu sırada IP adresiniz Google'a iletilir.</li>
+<li><b>Fotoğraflar:</b> Ada sayfalarındaki fotoğraflar Wikimedia Commons'tan, fotoğrafçısı ve lisansı belirtilerek kullanılır ve doğrudan Wikimedia sunucularından (upload.wikimedia.org) yüklenir. Bu sırada tarayıcınız, her web sitesine bağlanırken olduğu gibi, IP adresinizi Wikimedia'ya iletir; Wikimedia'nın kendi gizlilik politikası geçerlidir. Biz bu verilere erişmeyiz.</li>
 <li><b>Ziyaret istatistikleri:</b> Sitenin kaç kişi tarafından ve hangi sayfaların ziyaret edildiğini görmek için Cloudflare Web Analytics kullanılır. Bu hizmet çerez kullanmaz, sizi tanımlayan bir profil oluşturmaz ve IP adresinizi saklamaz; yalnızca sayfa görüntüleme, yönlendiren site, ülke ve cihaz türü gibi toplu veriler tutulur.</li>
 <li><b>Tarayıcıda saklanan ayarlar:</b> Site, çerez yerleştirmez. Harita ve rota planlayıcı tamamen tarayıcınızda çalışır.</li>
 </ul>
@@ -472,6 +473,7 @@ ${contactForm('en', `${P}/${LP.privacy}/`)}` },
 <li><b>Contact form:</b> If you fill in the form, your name, email and message are processed only so that we can reply, based on your consent. The form is delivered to the site owner by email through the Web3Forms service and is not stored on the site. Messages are deleted at the latest one year after the conversation ends.</li>
 <li><b>Hosting logs:</b> The site is published on GitHub Pages (GitHub, Inc.), which keeps server logs such as IP address for security and to run the service.</li>
 <li><b>Fonts:</b> Fonts are loaded from Google Fonts, which means your IP address is sent to Google.</li>
+<li><b>Photos:</b> Photos on island pages come from Wikimedia Commons, credited with photographer and licence, and load directly from Wikimedia servers (upload.wikimedia.org). As with any website, your browser sends your IP address to Wikimedia when it loads them; Wikimedia's own privacy policy applies. We have no access to this data.</li>
 <li><b>Visit statistics:</b> We use Cloudflare Web Analytics to see how many people visit the site and which pages they view. It uses no cookies, builds no profile of you and does not store your IP address; it only keeps aggregate data such as page views, referring site, country and device type.</li>
 <li><b>Browser storage:</b> The site sets no cookies. The map and route planner run entirely in your browser.</li>
 </ul>
@@ -507,6 +509,7 @@ ${contactForm('el', `${P}/${LP.privacy}/`)}` },
 <li><b>Φόρμα επικοινωνίας:</b> Αν συμπληρώσετε τη φόρμα, το όνομα, το email και το μήνυμά σας υποβάλλονται σε επεξεργασία μόνο για να σας απαντήσουμε, με βάση τη συγκατάθεσή σας. Η φόρμα αποστέλλεται στον ιδιοκτήτη του ιστότοπου με email μέσω της υπηρεσίας Web3Forms και δεν αποθηκεύεται στον ιστότοπο. Τα μηνύματα διαγράφονται το αργότερο ένα έτος μετά το τέλος της επικοινωνίας.</li>
 <li><b>Αρχεία φιλοξενίας:</b> Ο ιστότοπος δημοσιεύεται στο GitHub Pages (GitHub, Inc.), το οποίο τηρεί αρχεία καταγραφής διακομιστή, όπως διεύθυνση IP, για λόγους ασφάλειας και λειτουργίας.</li>
 <li><b>Γραμματοσειρές:</b> Οι γραμματοσειρές φορτώνονται από το Google Fonts, οπότε η διεύθυνση IP σας αποστέλλεται στη Google.</li>
+<li><b>Φωτογραφίες:</b> Οι φωτογραφίες στις σελίδες των νησιών προέρχονται από το Wikimedia Commons, με αναφορά φωτογράφου και άδειας, και φορτώνονται απευθείας από τους διακομιστές της Wikimedia (upload.wikimedia.org). Όπως με κάθε ιστότοπο, ο φυλλομετρητής σας στέλνει τη διεύθυνση IP σας στη Wikimedia· ισχύει η πολιτική απορρήτου της Wikimedia. Δεν έχουμε πρόσβαση σε αυτά τα δεδομένα.</li>
 <li><b>Στατιστικά επισκέψεων:</b> Χρησιμοποιούμε το Cloudflare Web Analytics για να βλέπουμε πόσοι επισκέπτονται τον ιστότοπο και ποιες σελίδες διαβάζουν. Δεν χρησιμοποιεί cookies, δεν δημιουργεί προφίλ σας και δεν αποθηκεύει τη διεύθυνση IP σας· τηρεί μόνο συγκεντρωτικά στοιχεία, όπως προβολές σελίδων, ιστότοπο παραπομπής, χώρα και τύπο συσκευής.</li>
 <li><b>Αποθήκευση στο πρόγραμμα περιήγησης:</b> Ο ιστότοπος δεν τοποθετεί cookies. Ο χάρτης και ο σχεδιασμός διαδρομής λειτουργούν εξ ολοκλήρου στον υπολογιστή σας.</li>
 </ul>
