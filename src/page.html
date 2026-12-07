@@ -295,6 +295,8 @@ const ICB='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#
 function durMin(s){const t=String(s).split('–')[0];const hh=t.match(/(\d+)\s*(sa|h|ώ)/),mm=t.match(/(\d+)\s*(dk|min|λ)/);const v=(hh?+hh[1]*60:0)+(mm?+mm[1]:0);return v||999}
 function trOf(id){return TRR.filter(t=>t[1]===id)}
 const legPorts=(l,id)=>portsOf(id,l.r?l.r[5]:l.t?l.t[6]:l.s,l.a,l.b);
+const EP=(l,id)=>byId[id]?(portXY(id,legPorts(l,id))||P(id)):P(id);
+const PX=id=>byId[id]?(portXY(id)||P(id)):P(id);
 const pnm=(l,id)=>{const q=legPorts(l,id);return Array.isArray(q)?` (${q.map(x=>portName(x,T.htmlLang)).join(' / ')})`:''};
 const TPR=t=>{const p=TRP[t[0]+'-'+t[1]];return p?T.priceFrom.replace('{p}',p[0]+' €'):''};
 function grOf(id){return PR.filter(r=>r[0]===id)}
@@ -420,7 +422,7 @@ function open(id,push=true){const i=byId[id];if(!i)return;cur=id;
  sheet.querySelector('.x').onclick=()=>close();sheet.querySelector('.ipnav .back').onclick=()=>close();
  const goSet=(s)=>{s.value=i.id;const o=s===fromS?toS:fromS;if(o.value===i.id)o.value='';close(true);plan();toPanel()};
  sheet.querySelector('.gf').onclick=()=>goSet(fromS);sheet.querySelector('.gt').onclick=()=>goSet(toS);
- drawLines([...[...direct(i.id),...extra(i.id)].map(([o])=>[P(i.id),P(o),'f']),...trOf(i.id).map(t=>[P(t[0]),P(i.id),'t'])]);
+ drawLines([...direct(i.id).map(([o,r])=>[portXY(i.id,portsOf(i.id,r[5],r[0],r[1]))||P(i.id),portXY(o,portsOf(o,r[5],r[0],r[1]))||P(o),'f']),...extra(i.id).map(([o,sl])=>[portXY(i.id,portsOf(i.id,sl,i.id,o))||P(i.id),portXY(o,portsOf(o,sl,i.id,o))||P(o),'f']),...trOf(i.id).map(t=>[P(t[0]),portXY(i.id,portsOf(i.id,t[6],t[0],t[1]))||P(i.id),'t'])]);
  sheet.querySelector('.p').onclick=()=>open(isl[(idx+isl.length-1)%isl.length].id);
  sheet.querySelector('.n').onclick=()=>open(isl[(idx+1)%isl.length].id);
  sheet.hidden=false;side.classList.add('isl-open');if(mob())scrim.classList.add('open');side.scrollTop=0;sheet.scrollTop=0;sheet.focus({preventScroll:!mob()});
@@ -445,9 +447,9 @@ const grOpts=`<optgroup label="${esc(T.greecePorts)}">${Object.entries(HB).sort(
 fromS.innerHTML=opts+grOpts+trOpts;toS.innerHTML=opts+grOpts+trOpts;
 map.addEventListener('click',e=>{const g=e.target.closest('.tp,.hb');if(!g)return;fromS.value=g.dataset.id;if(toS.value===g.dataset.id)toS.value='';plan();document.getElementById('rota').scrollIntoView({behavior:'smooth'})});
 function plan(){syncCB();const a=fromS.value,b=toS.value;
- if(!a||!b){if(a&&HB[a]){const hs=hubIsl(a);res.innerHTML=`<p>${esc(T.fromHubMsg.replace('{p}',HB[a][0]).replace('{k}',hs.length))}</p>`;lastPlan=hs.map(o=>[P(a),P(o),'f']);drawLines(lastPlan);return}
-  if(a&&TP[a]){const ts=TRR.filter(t=>t[0]===a);res.innerHTML=`<p>${esc(T.fromPortMsg.replace('{p}',TP[a][0]).replace('{list}',ts.map(t=>byId[t[1]].ad).join(', ')))}</p>`;lastPlan=ts.map(t=>[P(a),P(t[1]),'t']);drawLines(lastPlan);return}
-  res.innerHTML=a?`<p>${esc(T.fromIslandMsg.replace('{n}',byId[a].ad).replace('{k}',direct(a).length+extra(a).length))}</p>`:'';lastPlan=a?[...direct(a),...extra(a)].map(([o])=>[P(a),P(o),'f']):[];drawLines(lastPlan);return}
+ if(!a||!b){if(a&&HB[a]){const hs=hubIsl(a);res.innerHTML=`<p>${esc(T.fromHubMsg.replace('{p}',HB[a][0]).replace('{k}',hs.length))}</p>`;lastPlan=hs.map(o=>[P(a),PX(o),'f']);drawLines(lastPlan);return}
+  if(a&&TP[a]){const ts=TRR.filter(t=>t[0]===a);res.innerHTML=`<p>${esc(T.fromPortMsg.replace('{p}',TP[a][0]).replace('{list}',ts.map(t=>byId[t[1]].ad).join(', ')))}</p>`;lastPlan=ts.map(t=>[P(a),portXY(t[1],portsOf(t[1],t[6],t[0],t[1]))||P(t[1]),'t']);drawLines(lastPlan);return}
+  res.innerHTML=a?`<p>${esc(T.fromIslandMsg.replace('{n}',byId[a].ad).replace('{k}',direct(a).length+extra(a).length))}</p>`:'';lastPlan=a?[...direct(a),...extra(a)].map(([o])=>[PX(a),PX(o),'f']):[];drawLines(lastPlan);return}
  if(a===b){res.innerHTML=`<p>${esc(T.sameIsland)}</p>`;lastPlan=[];drawLines([]);return}
  const path=route(a,b);if(!path){res.innerHTML=`<p>${esc(T.noRoute)}</p>`;return}
  if(grp&&path.some(n=>!byId[n]||byId[n].g!==grp))filt('');
@@ -457,7 +459,7 @@ function plan(){syncCB();const a=fromS.value,b=toS.value;
  res.innerHTML=`<div class="head">${esc(nm(a))} → ${esc(nm(b))}: ${head}</div>`+legs.map(l=>l.t?`<div class="leg trk"><i>${ICB}</i><div><b>${esc(nm(l.a)+pnm(l,l.a))} → ${esc(nm(l.b)+pnm(l,l.b))}</b>${l.t[2]||l.t[3]?`<span>${esc([l.t[2],l.t[3],TPR(l.t)].filter(Boolean).join(' · '))}</span>`:''}${l.t[4]?`<span>${esc(l.t[4])}</span>`:''}${rLink(l.a,l.b).replace(' · ','')}${opsLinks(l.t[3]).length?`<span class="opl2">${esc(T.opSites)}: ${opsLinks(l.t[3]).map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(k)}</a>`).join(', ')}</span>`:''}</div></div>`:`<div class="leg${l.kind==='kara'?' land':''}"><i>${l.kind==='kara'?ICR:ICB}</i><div><b>${esc(nm(l.a)+pnm(l,l.a))} → ${esc(nm(l.b)+pnm(l,l.b))}</b>${l.r?`<span>${esc(l.r[2])} · ${esc(l.r[3])}</span><span>${esc(l.r[4])}</span><a href="https://www.gtp.gr/ferries/${l.r[5]}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a>${rLink(l.a,l.b)}`:`<span>${esc(l.note)}</span>${l.s?`<a href="https://www.gtp.gr/ferries/${l.s}" target="_blank" rel="noopener">${esc(T.seeTimetable)}</a>`:''}`}</div></div>`).join('')+
  (legs.length>2?`<p class="tiny">${esc(T.flyTip)}</p>`:'');
  {const ds=res.querySelectorAll('.leg');for(let k=1;k<legs.length;k++){const x=legs[k].a,q1=legPorts(legs[k-1],x),q2=legPorts(legs[k],x);if(Array.isArray(q1)&&Array.isArray(q2)&&!q1.some(p=>q2.includes(p))&&ds[k])ds[k].insertAdjacentHTML('beforebegin',`<p class="tiny pwarn">${esc(T.portChange.replace('{n}',nm(x)).replace('{p1}',q1.map(p=>portName(p,T.htmlLang)).join(' / ')).replace('{p2}',q2.map(p=>portName(p,T.htmlLang)).join(' / ')))}</p>`)}}
- lastPlan=legs.map(l=>[P(l.a),P(l.b),l.kind==='kara'?'l':l.kind==='tr'?'t':'f']);drawLines(lastPlan);
+ lastPlan=legs.map(l=>[EP(l,l.a),EP(l,l.b),l.kind==='kara'?'l':l.kind==='tr'?'t':'f']);drawLines(lastPlan);
 }
 fromS.onchange=plan;toS.onchange=plan;
 // Yazarak arama kutuları (ada, Yunanistan limanı, Türkiye limanı)

@@ -66,7 +66,7 @@ export const hreflang = (ctx, key) => (trOnly(key) ? ['tr'] : LANGS).map(l => `<
 export const langSwitch = (ctx, key, cls) => `<span class="langs ${cls || ''}" aria-label="${esc(ctx.T.langMenu)}">${LANGS.map(l => l === ctx.L ? `<b aria-current="true">${LABEL[l]}</b>` : `<a href="${urlFor(l, key)}" hreflang="${l}" lang="${l}">${LABEL[l]}</a>`).join('')}</span>`;
 
 export function pages(S, adj, out, ctx) {
-  const { GR, D, R, HB, HE, MAJOR, TP, TRR, PR, postcard, opsLinks, portsOf, portName, islPorts } = S;
+  const { GR, D, R, HB, HE, MAJOR, TP, TRR, PR, postcard, opsLinks, portsOf, portName, islPorts, portXY } = S;
   const pn = x => portName(x, L);
   const { L, T, LP, GRF } = ctx;
   const P = LP.prefix;
@@ -85,7 +85,8 @@ export function pages(S, adj, out, ctx) {
   const trOf = id => TRR.filter(t => t[1] === id);
   const { geo } = ctx;
   const nm = id => byId[id] ? byId[id].ad : TP[id] ? TP[id][0] : HB[id][0];
-  const pt = id => byId[id] ? geo.pts[id] : TP[id] ? TP[id][1] : HB[id][1];
+  const pt = id => byId[id] ? (portXY(id) || geo.pts[id]) : TP[id] ? TP[id][1] : HB[id][1];
+  const rpt = (id, r) => byId[id] ? (portXY(id, portsOf(id, r.gs, r.a, r.b)) || geo.pts[id]) : pt(id);
   const ROUTES = routesOf(S);
   const rUrl = r => `${P}/${LP.ferries}/${r.slug}/`;
   const findR = (a, b) => ROUTES.find(r => (r.a === a && r.b === b) || (r.a === b && r.b === a));
@@ -214,7 +215,7 @@ export function pages(S, adj, out, ctx) {
     ${opsLinks(r.ops).length ? `<p class="opl"><b>${esc(T.opSites)}:</b> ${opsLinks(r.ops).map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(k)} ↗</a>`).join(' · ')}</p>` : ''}
     <p class="btns">${r.url ? `<a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(ext)} ↗</a>` : ''}<a class="btn ghost" href="${P}/#r=${r.a},${r.b}">${esc(T.planOnMap)}</a></p>
   </div>
-  <div class="hero-p">${miniMap(pt(r.a), pt(r.b), sa, sb, r.k, fill(T.mapAlt))}</div>
+  <div class="hero-p">${miniMap(rpt(r.a, r), rpt(r.b, r), sa, sb, r.k, fill(T.mapAlt))}</div>
 </div></section>
 <div class="band"><div class="wrap cols">
 <article class="main">
