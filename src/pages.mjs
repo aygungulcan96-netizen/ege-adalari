@@ -285,6 +285,7 @@ ${ogImg(img || '/assets/hero-santorini-1600.jpg', img ? [1200, 630] : [1600, 106
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 ${ld ? [].concat(ld).map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('') : ''}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a2c95a4114454ae6bac3414b9f229cc7"}'></script>
 </head><body>
 ${nav}
 <main>${body}</main>
@@ -318,6 +319,7 @@ ${contactForm('tr', `${P}/${LP.privacy}/`)}` },
 <li><b>İletişim formu:</b> Formu doldurursanız adınız, e-posta adresiniz ve mesajınız, yalnızca mesajınıza yanıt verebilmek amacıyla ve onayınıza dayanarak işlenir. Form, Web3Forms hizmeti aracılığıyla site sahibine e-postayla iletilir; sitede saklanmaz. Mesajlar, yazışma tamamlandıktan sonra en geç bir yıl içinde silinir.</li>
 <li><b>Barındırma kayıtları:</b> Site GitHub Pages (GitHub, Inc.) üzerinde yayınlanır. GitHub, güvenlik ve hizmetin çalışması için IP adresi gibi sunucu kayıtlarını tutar.</li>
 <li><b>Yazı tipleri:</b> Sayfalardaki yazı tipleri Google Fonts üzerinden yüklenir; bu sırada IP adresiniz Google'a iletilir.</li>
+<li><b>Ziyaret istatistikleri:</b> Sitenin kaç kişi tarafından ve hangi sayfaların ziyaret edildiğini görmek için Cloudflare Web Analytics kullanılır. Bu hizmet çerez kullanmaz, sizi tanımlayan bir profil oluşturmaz ve IP adresinizi saklamaz; yalnızca sayfa görüntüleme, yönlendiren site, ülke ve cihaz türü gibi toplu veriler tutulur.</li>
 <li><b>Tarayıcıda saklanan ayarlar:</b> Site, çerez yerleştirmez. Harita ve rota planlayıcı tamamen tarayıcınızda çalışır.</li>
 </ul>
 <h2>Çerezler</h2>
@@ -352,6 +354,7 @@ ${contactForm('en', `${P}/${LP.privacy}/`)}` },
 <li><b>Contact form:</b> If you fill in the form, your name, email and message are processed only so that we can reply, based on your consent. The form is delivered to the site owner by email through the Web3Forms service and is not stored on the site. Messages are deleted at the latest one year after the conversation ends.</li>
 <li><b>Hosting logs:</b> The site is published on GitHub Pages (GitHub, Inc.), which keeps server logs such as IP address for security and to run the service.</li>
 <li><b>Fonts:</b> Fonts are loaded from Google Fonts, which means your IP address is sent to Google.</li>
+<li><b>Visit statistics:</b> We use Cloudflare Web Analytics to see how many people visit the site and which pages they view. It uses no cookies, builds no profile of you and does not store your IP address; it only keeps aggregate data such as page views, referring site, country and device type.</li>
 <li><b>Browser storage:</b> The site sets no cookies. The map and route planner run entirely in your browser.</li>
 </ul>
 <h2>Cookies</h2>
@@ -386,6 +389,7 @@ ${contactForm('el', `${P}/${LP.privacy}/`)}` },
 <li><b>Φόρμα επικοινωνίας:</b> Αν συμπληρώσετε τη φόρμα, το όνομα, το email και το μήνυμά σας υποβάλλονται σε επεξεργασία μόνο για να σας απαντήσουμε, με βάση τη συγκατάθεσή σας. Η φόρμα αποστέλλεται στον ιδιοκτήτη του ιστότοπου με email μέσω της υπηρεσίας Web3Forms και δεν αποθηκεύεται στον ιστότοπο. Τα μηνύματα διαγράφονται το αργότερο ένα έτος μετά το τέλος της επικοινωνίας.</li>
 <li><b>Αρχεία φιλοξενίας:</b> Ο ιστότοπος δημοσιεύεται στο GitHub Pages (GitHub, Inc.), το οποίο τηρεί αρχεία καταγραφής διακομιστή, όπως διεύθυνση IP, για λόγους ασφάλειας και λειτουργίας.</li>
 <li><b>Γραμματοσειρές:</b> Οι γραμματοσειρές φορτώνονται από το Google Fonts, οπότε η διεύθυνση IP σας αποστέλλεται στη Google.</li>
+<li><b>Στατιστικά επισκέψεων:</b> Χρησιμοποιούμε το Cloudflare Web Analytics για να βλέπουμε πόσοι επισκέπτονται τον ιστότοπο και ποιες σελίδες διαβάζουν. Δεν χρησιμοποιεί cookies, δεν δημιουργεί προφίλ σας και δεν αποθηκεύει τη διεύθυνση IP σας· τηρεί μόνο συγκεντρωτικά στοιχεία, όπως προβολές σελίδων, ιστότοπο παραπομπής, χώρα και τύπο συσκευής.</li>
 <li><b>Αποθήκευση στο πρόγραμμα περιήγησης:</b> Ο ιστότοπος δεν τοποθετεί cookies. Ο χάρτης και ο σχεδιασμός διαδρομής λειτουργούν εξ ολοκλήρου στον υπολογιστή σας.</li>
 </ul>
 <h2>Cookies</h2>
