@@ -7,7 +7,7 @@ export const BASE = new URL(SITE).pathname.replace(/\/$/, '');
 // Web3Forms erişim anahtarı (alıcı e-posta adresi sitede görünmez; anahtar herkese açık olabilir)
 // Ortaklık (affiliate) kimlikleri: boşken hiçbir bağlantı gösterilmez.
 // gyg: GetYourGuide partner_id · airalo: Impact takip bağlantısı (tam URL) · booking: arama URL şablonu, {q} yerine adanın İngilizce adı gelir
-export const AFF = { gyg: '', airalo: '', booking: '' };
+export const AFF = { gyg: 'SRTS1JG', airalo: '', booking: '' };
 export const FORM_KEY = '9f1849e7-aa28-491c-a8ae-b055ba00b5e7';
 
 const FL = {
@@ -99,7 +99,7 @@ export function pages(S, adj, out, ctx) {
   const GGRP = { kik: 'kiklad-adalari', dod: 'onikiada-adalari', kege: 'kuzey-ege-adalari' };
   const gTitle = id => (ctx.guides || []).find(g => g.id === id)?.h1;
   const affBox = i => {
-    const en = (i.gr.split(' · ')[1] || i.ad).trim(), q = encodeURIComponent(en + ', Greece');
+    const en = ((ctx.NAMES.en.islands || {})[i.id] || i.gr.split(' · ')[1] || i.ad).trim(), q = encodeURIComponent(en + ', Greece');
     const items = [
       AFF.gyg ? [`https://www.getyourguide.com/s/?q=${encodeURIComponent(en)}&partner_id=${AFF.gyg}&locale=${L === 'el' ? 'el-GR' : L === 'tr' ? 'tr-TR' : 'en-US'}`, T.affTours.replace('{n}', i.ad)] : null,
       AFF.booking ? [AFF.booking.replace('{q}', q), T.affHotel.replace('{n}', i.ad)] : null,
@@ -393,7 +393,7 @@ const LEGAL = {
 <p>Adalar arası feribot hatları Greek Travel Pages (gtp.gr) tarifelerinden, Türkiye limanlarından kalkan seferler ise feribot şirketlerinin ve bilet sitelerinin yayımladığı bilgilerden derlenir. Her hattın yanında kaynağına giden bağlantı vardır. Harita verisi Natural Earth'ten alınmıştır.</p>
 <p>Tarifeler, mekânlar ve vize uygulamaları değişebilir. Yolculuktan önce bilgileri resmî kaynaklardan kontrol etmenizi öneririz. Hatalı ya da eskimiş bir bilgi görürseniz <a href="${P}/${LP.contact}/">bize yazın</a>.</p>
 <h2>Bağımsızlık</h2>
-<p>Bu sitede ücretli içerik ya da sponsorlu sıralama yoktur. İleride sitede reklam ya da ortaklık (affiliate) bağlantıları yer alırsa, bunlar açıkça belirtilecek ve önerilerimizi etkilemeyecektir.</p>
+<p>Bu sitede ücretli içerik ya da sponsorlu sıralama yoktur. Ada sayfalarındaki tur ve aktivite bağlantıları ortaklık (affiliate) bağlantısıdır ve "Bu bağlantılar ortaklık bağlantısıdır" notuyla işaretlidir: bu bağlantılardan rezervasyon yapılırsa, ziyaretçiye ek maliyet olmadan küçük bir komisyon alırız. Hangi adaları ve feribot hatlarını önerdiğimizi bu bağlantılar etkilemez.</p>
 <p class="tiny">Son güncelleme: ${u}</p>` },
     contact: { title: 'İletişim', desc: 'Ege\'nin Adaları ile iletişim: hata bildirimi, öneri ve iş birlikleri.', html: `
 <p>Bir hata, eskimiş bir feribot bilgisi ya da eklenmesini istediğiniz bir ada veya mekân mı var? Aşağıdaki formdan bize yazın. İş birliği ve reklam teklifleri için de aynı formu kullanabilirsiniz.</p>
@@ -415,7 +415,7 @@ ${contactForm('tr', `${P}/${LP.privacy}/`)}` },
 <h2>Çerezler</h2>
 <p>Şu anda sitede çerez kullanılmamaktadır. İleride reklam (örneğin Google AdSense) veya ortaklık bağlantıları eklenirse, bu hizmetler çerez kullanabilir. Bu durumda zorunlu olmayan çerezler için önceden onayınız istenecek ve bu politika güncellenecektir.</p>
 <h2>Dış bağlantılar</h2>
-<p>Sitede feribot şirketlerine, bilet sitelerine ve fotoğraf arşivlerine bağlantılar vardır. Bu sitelerin kendi gizlilik politikaları geçerlidir.</p>
+<p>Sitede feribot şirketlerine, bilet sitelerine ve fotoğraf arşivlerine bağlantılar vardır. Bu sitelerin kendi gizlilik politikaları geçerlidir. Ortaklık bağlantılarına (ör. GetYourGuide) tıkladığınızda, yönlendirmenin bizden geldiğini o site kendi çerezleriyle kaydeder; bu çerezler bizim sitemizde değil, o sitede yerleştirilir.</p>
 <h2>Haklarınız</h2>
 <p>KVKK'nın 11. maddesi ve GDPR kapsamında; verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme ve işlemeye itiraz etme haklarına sahipsiniz. Talepleriniz için <a href="${P}/${LP.contact}/">iletişim formunu</a> kullanabilirsiniz.</p>
 <h2>Değişiklikler</h2>
@@ -428,7 +428,7 @@ ${contactForm('tr', `${P}/${LP.privacy}/`)}` },
 <p>Island-to-island ferry routes come from Greek Travel Pages (gtp.gr) timetables; sailings from Turkish ports come from information published by ferry operators and ticketing sites. Every route links to its source. Map data is from Natural Earth.</p>
 <p>Timetables, venues and visa rules change. Please check official sources before you travel. If you spot something wrong or out of date, <a href="${P}/${LP.contact}/">let us know</a>.</p>
 <h2>Independence</h2>
-<p>There is no paid content or sponsored ranking on this site. If advertising or affiliate links are added in future, they will be clearly marked and will not influence our recommendations.</p>
+<p>There is no paid content or sponsored ranking on this site. The tour and activity links on island pages are affiliate links and are marked as such: if you book through them, we earn a small commission at no extra cost to you. They do not influence which islands or ferry routes we recommend.</p>
 <p class="tiny">Last updated: ${u}</p>` },
     contact: { title: 'Contact', desc: 'Contact Aegean Islands: corrections, suggestions and partnerships.', html: `
 <p>Found a mistake, an out-of-date ferry detail, or an island or place you would like us to add? Write to us using the form below. You can use the same form for partnership and advertising enquiries.</p>
@@ -450,7 +450,7 @@ ${contactForm('en', `${P}/${LP.privacy}/`)}` },
 <h2>Cookies</h2>
 <p>The site currently uses no cookies. If advertising (for example Google AdSense) or affiliate links are added in future, those services may use cookies. In that case we will ask for your consent to non-essential cookies first and update this policy.</p>
 <h2>External links</h2>
-<p>The site links to ferry operators, ticketing sites and photo archives. Their own privacy policies apply.</p>
+<p>The site links to ferry operators, ticketing sites and photo archives. Their own privacy policies apply. When you click an affiliate link (for example GetYourGuide), that site records with its own cookies that you came from us; those cookies are set on that site, not on ours.</p>
 <h2>Your rights</h2>
 <p>Under the GDPR and KVKK you have the right to know whether your data is processed, to request information, to ask for it to be corrected or erased, and to object to processing. Use the <a href="${P}/${LP.contact}/">contact form</a>.</p>
 <h2>Changes</h2>
@@ -463,7 +463,7 @@ ${contactForm('en', `${P}/${LP.privacy}/`)}` },
 <p>Οι ακτοπλοϊκές γραμμές μεταξύ νησιών προέρχονται από τα προγράμματα του Greek Travel Pages (gtp.gr)· τα δρομολόγια από τα τουρκικά λιμάνια από στοιχεία που δημοσιεύουν οι ακτοπλοϊκές εταιρείες και οι ιστότοποι εισιτηρίων. Κάθε γραμμή παραπέμπει στην πηγή της. Τα δεδομένα του χάρτη προέρχονται από το Natural Earth.</p>
 <p>Τα δρομολόγια, τα καταστήματα και οι κανόνες βίζας αλλάζουν. Ελέγξτε τις επίσημες πηγές πριν ταξιδέψετε. Αν δείτε κάτι λάθος ή παρωχημένο, <a href="${P}/${LP.contact}/">γράψτε μας</a>.</p>
 <h2>Ανεξαρτησία</h2>
-<p>Ο ιστότοπος δεν έχει πληρωμένο περιεχόμενο ούτε χορηγούμενες κατατάξεις. Αν στο μέλλον προστεθούν διαφημίσεις ή συνεργατικοί σύνδεσμοι (affiliate), θα επισημαίνονται με σαφήνεια και δεν θα επηρεάζουν τις προτάσεις μας.</p>
+<p>Ο ιστότοπος δεν έχει πληρωμένο περιεχόμενο ούτε χορηγούμενες κατατάξεις. Οι σύνδεσμοι για εκδρομές και δραστηριότητες στις σελίδες των νησιών είναι σύνδεσμοι συνεργατών (affiliate) και επισημαίνονται: αν κάνετε κράτηση μέσω αυτών, λαμβάνουμε μια μικρή προμήθεια χωρίς επιπλέον κόστος για εσάς. Δεν επηρεάζουν ποια νησιά ή δρομολόγια προτείνουμε.</p>
 <p class="tiny">Τελευταία ενημέρωση: ${u}</p>` },
     contact: { title: 'Επικοινωνία', desc: 'Επικοινωνία με τα Νησιά του Αιγαίου: διορθώσεις, προτάσεις και συνεργασίες.', html: `
 <p>Βρήκατε κάποιο λάθος, ένα παρωχημένο δρομολόγιο ή ένα νησί ή μέρος που θέλετε να προσθέσουμε; Γράψτε μας μέσω της παρακάτω φόρμας. Χρησιμοποιήστε την ίδια φόρμα και για συνεργασίες ή διαφήμιση.</p>
@@ -485,7 +485,7 @@ ${contactForm('el', `${P}/${LP.privacy}/`)}` },
 <h2>Cookies</h2>
 <p>Προς το παρόν ο ιστότοπος δεν χρησιμοποιεί cookies. Αν στο μέλλον προστεθούν διαφημίσεις (π.χ. Google AdSense) ή συνεργατικοί σύνδεσμοι, οι υπηρεσίες αυτές ενδέχεται να χρησιμοποιούν cookies. Τότε θα ζητήσουμε πρώτα τη συγκατάθεσή σας για τα μη απαραίτητα cookies και θα ενημερώσουμε αυτή την πολιτική.</p>
 <h2>Εξωτερικοί σύνδεσμοι</h2>
-<p>Ο ιστότοπος παραπέμπει σε ακτοπλοϊκές εταιρείες, ιστότοπους εισιτηρίων και αρχεία φωτογραφιών. Ισχύουν οι δικές τους πολιτικές απορρήτου.</p>
+<p>Ο ιστότοπος παραπέμπει σε ακτοπλοϊκές εταιρείες, ιστότοπους εισιτηρίων και αρχεία φωτογραφιών. Ισχύουν οι δικές τους πολιτικές απορρήτου. Όταν πατάτε έναν σύνδεσμο συνεργάτη (π.χ. GetYourGuide), ο ιστότοπος αυτός καταγράφει με δικά του cookies ότι ήρθατε από εμάς· τα cookies αυτά τοποθετούνται σε εκείνον τον ιστότοπο, όχι στον δικό μας.</p>
 <h2>Τα δικαιώματά σας</h2>
 <p>Σύμφωνα με τον ΓΚΠΔ και τον KVKK έχετε δικαίωμα να μάθετε αν υποβάλλονται σε επεξεργασία δεδομένα σας, να ζητήσετε πληροφορίες, διόρθωση ή διαγραφή και να αντιταχθείτε στην επεξεργασία. Χρησιμοποιήστε τη <a href="${P}/${LP.contact}/">φόρμα επικοινωνίας</a>.</p>
 <h2>Αλλαγές</h2>
