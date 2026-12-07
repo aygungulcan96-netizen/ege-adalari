@@ -37,7 +37,7 @@
   "from": "Nereden",
   "to": "Nereye",
   "swap": "Yönleri değiştir",
-  "dataNote": "Sefer bilgileri 5 Aralık 2026 itibarıyla günceldir. Saat ve günler sezona göre değişir; yola çıkmadan firmanın kendi sitesinden kontrol edin. 2027 yaz tarifeleri henüz tam açıklanmadı: \"geçen yaz\" notu olan hatlar 2026 yazında çalıştı, yeni tarife çıkınca güncellenecek.\nKaynak: Yunanistan içi hatlar Greek Travel Pages (gtp.gr), Türkiye hatları feribot firmaları. Bilet için {link} ya da firmaların siteleri.",
+  "dataNote": "Sefer bilgileri 7 Aralık 2026 itibarıyla günceldir. Saat ve günler sezona göre değişir; yola çıkmadan firmanın kendi sitesinden kontrol edin. 2027 yaz tarifeleri henüz tam açıklanmadı: \"geçen yaz\" notu olan hatlar 2026 yazında çalıştı, yeni tarife çıkınca güncellenecek.\nKaynak: Yunanistan içi hatlar Greek Travel Pages (gtp.gr), Türkiye hatları feribot firmaları. Bilet için {link} ya da firmaların siteleri.",
   "footTag": "Türkiye'den Yunan adalarına bağımsız gezi rehberi",
   "mapCredit": "Harita verisi: Natural Earth · Feribot verisi: gtp.gr ve feribot şirketleri",
   "mTurkey": "TÜRKİYE",
@@ -91,7 +91,7 @@
   "fromTurkeyTo": "Türkiye'den {dat} ulaşım",
   "alsoIslands": "Ayrıca doğrudan hat olan adalar:",
   "fromMainland": "Anakaradan:",
-  "directExplain": "\"Doğrudan\" aktarmasız demektir; gemi yolda başka limanlara uğrayabilir. Sefer bilgileri 5 Aralık 2026 itibarıyla günceldir; saat ve günler sezona göre değişir, yola çıkmadan firmanın sitesinden kontrol edin. Kaynak: Yunanistan içi hatlar Greek Travel Pages (gtp.gr), Türkiye hatları feribot firmaları.",
+  "directExplain": "\"Doğrudan\" aktarmasız demektir; gemi yolda başka limanlara uğrayabilir. Sefer bilgileri 7 Aralık 2026 itibarıyla günceldir; saat ve günler sezona göre değişir, yola çıkmadan firmanın sitesinden kontrol edin. Kaynak: Yunanistan içi hatlar Greek Travel Pages (gtp.gr), Türkiye hatları feribot firmaları.",
   "othersIn": "{g}: diğer adalar",
   "allIslandsArrow": "Tüm adalar →",
   "dirTitle": "Bütün Yunan adaları: Kiklad, Onikiada ve diğerleri",
@@ -179,7 +179,12 @@
   "gTo": "Varış",
   "gOneWay": "Tek yön",
   "gMore": "Ada rehberi →",
-  "gReadMore": "Devamını oku →"
+  "gReadMore": "Devamını oku →",
+  "affH": "Yolculuğunuzu planlayın",
+  "affTours": "{n} turları ve aktiviteleri",
+  "affHotel": "{n} otelleri",
+  "affEsim": "Yunanistan için eSIM (mobil internet)",
+  "affNote": "Bu bağlantılar ortaklık bağlantısıdır: rezervasyon yaparsanız size ek maliyet olmadan küçük bir komisyon alırız. Önerilerimizi etkilemez."
  },
  "en": {
   "htmlLang": "en",
@@ -219,7 +224,7 @@
   "from": "From",
   "to": "To",
   "swap": "Swap direction",
-  "dataNote": "Sailing information is up to date as of 5 December 2026. Times and days change with the season, so check the operator's own website before you travel. Summer 2027 timetables are not fully published yet: routes marked \"last summer\" ran in summer 2026 and will be updated once the new timetable is out.\nSources: Greek Travel Pages (gtp.gr) for routes within Greece, ferry operators for routes from Turkey. For tickets, see {link} or the operators' own websites.",
+  "dataNote": "Sailing information is up to date as of 7 December 2026. Times and days change with the season, so check the operator's own website before you travel. Summer 2027 timetables are not fully published yet: routes marked \"last summer\" ran in summer 2026 and will be updated once the new timetable is out.\nSources: Greek Travel Pages (gtp.gr) for routes within Greece, ferry operators for routes from Turkey. For tickets, see {link} or the operators' own websites.",
   "footTag": "An independent guide to the Greek islands",
   "mapCredit": "Map data: Natural Earth · Ferry data: gtp.gr and ferry operators",
   "mTurkey": "TURKEY",
@@ -273,7 +278,7 @@
   "fromTurkeyTo": "Getting to {n} from Turkey",
   "alsoIslands": "Also direct to:",
   "fromMainland": "From the mainland:",
-  "directExplain": "\"Direct\" means no change of ship; the boat may call at other ports on the way. Sailing information is up to date as of 5 December 2026; times and days change with the season, so check the operator's website before you travel. Sources: Greek Travel Pages (gtp.gr) for routes within Greece, ferry operators for routes from Turkey.",
+  "directExplain": "\"Direct\" means no change of ship; the boat may call at other ports on the way. Sailing information is up to date as of 7 December 2026; times and days change with the season, so check the operator's website before you travel. Sources: Greek Travel Pages (gtp.gr) for routes within Greece, ferry operators for routes from Turkey.",
   "othersIn": "More in the {g}",
   "allIslandsArrow": "All islands →",
   "dirTitle": "All the Greek islands: Cyclades, Dodecanese and more",
@@ -361,7 +366,12 @@
   "gTo": "",
   "gOneWay": "",
   "gMore": "",
-  "gReadMore": ""
+  "gReadMore": "",
+  "affH": "Plan your trip",
+  "affTours": "Tours and activities on {n}",
+  "affHotel": "Hotels on {n}",
+  "affEsim": "eSIM for Greece (mobile data)",
+  "affNote": "These are affiliate links: if you book, we earn a small commission at no extra cost to you. It does not affect our recommendations."
  },
  "el": {
   "htmlLang": "el",
@@ -401,7 +411,7 @@
   "from": "Από",
   "to": "Προς",
   "swap": "Αντιστροφή",
-  "dataNote": "Οι πληροφορίες δρομολογίων ισχύουν στις 5 Δεκεμβρίου 2026. Ώρες και ημέρες αλλάζουν ανάλογα με την εποχή· πριν ταξιδέψετε, ελέγξτε στην ιστοσελίδα της εταιρείας. Τα θερινά δρομολόγια του 2027 δεν έχουν ανακοινωθεί πλήρως: οι γραμμές με την ένδειξη «το περασμένο καλοκαίρι» λειτούργησαν το καλοκαίρι του 2026 και θα ενημερωθούν μόλις βγει το νέο πρόγραμμα.\nΠηγές: Greek Travel Pages (gtp.gr) για τις γραμμές εντός Ελλάδας, οι ακτοπλοϊκές εταιρείες για τις γραμμές από την Τουρκία. Για εισιτήρια: {link} ή οι ιστοσελίδες των εταιρειών.",
+  "dataNote": "Οι πληροφορίες δρομολογίων ισχύουν στις 7 Δεκεμβρίου 2026. Ώρες και ημέρες αλλάζουν ανάλογα με την εποχή· πριν ταξιδέψετε, ελέγξτε στην ιστοσελίδα της εταιρείας. Τα θερινά δρομολόγια του 2027 δεν έχουν ανακοινωθεί πλήρως: οι γραμμές με την ένδειξη «το περασμένο καλοκαίρι» λειτούργησαν το καλοκαίρι του 2026 και θα ενημερωθούν μόλις βγει το νέο πρόγραμμα.\nΠηγές: Greek Travel Pages (gtp.gr) για τις γραμμές εντός Ελλάδας, οι ακτοπλοϊκές εταιρείες για τις γραμμές από την Τουρκία. Για εισιτήρια: {link} ή οι ιστοσελίδες των εταιρειών.",
   "footTag": "Ανεξάρτητος ταξιδιωτικός οδηγός για τα ελληνικά νησιά",
   "mapCredit": "Δεδομένα χάρτη: Natural Earth · Δρομολόγια: gtp.gr και ακτοπλοϊκές εταιρείες",
   "mTurkey": "ΤΟΥΡΚΙΑ",
@@ -455,7 +465,7 @@
   "fromTurkeyTo": "{n}: πώς θα έρθετε από την Τουρκία",
   "alsoIslands": "Επίσης απευθείας προς:",
   "fromMainland": "Από την ηπειρωτική χώρα:",
-  "directExplain": "«Απευθείας» σημαίνει χωρίς αλλαγή πλοίου· το πλοίο μπορεί να πιάσει και σε άλλα λιμάνια στη διαδρομή. Οι πληροφορίες δρομολογίων ισχύουν στις 5 Δεκεμβρίου 2026· ώρες και ημέρες αλλάζουν ανάλογα με την εποχή, ελέγξτε στην ιστοσελίδα της εταιρείας πριν ταξιδέψετε. Πηγές: Greek Travel Pages (gtp.gr) για τις γραμμές εντός Ελλάδας, οι ακτοπλοϊκές εταιρείες για τις γραμμές από την Τουρκία.",
+  "directExplain": "«Απευθείας» σημαίνει χωρίς αλλαγή πλοίου· το πλοίο μπορεί να πιάσει και σε άλλα λιμάνια στη διαδρομή. Οι πληροφορίες δρομολογίων ισχύουν στις 7 Δεκεμβρίου 2026· ώρες και ημέρες αλλάζουν ανάλογα με την εποχή, ελέγξτε στην ιστοσελίδα της εταιρείας πριν ταξιδέψετε. Πηγές: Greek Travel Pages (gtp.gr) για τις γραμμές εντός Ελλάδας, οι ακτοπλοϊκές εταιρείες για τις γραμμές από την Τουρκία.",
   "othersIn": "Περισσότερα: {g}",
   "allIslandsArrow": "Όλα τα νησιά →",
   "dirTitle": "Όλα τα ελληνικά νησιά: Κυκλάδες, Δωδεκάνησα και άλλα",
@@ -543,6 +553,11 @@
   "gTo": "",
   "gOneWay": "",
   "gMore": "",
-  "gReadMore": ""
+  "gReadMore": "",
+  "affH": "Οργανώστε το ταξίδι σας",
+  "affTours": "Εκδρομές και δραστηριότητες: {n}",
+  "affHotel": "Ξενοδοχεία: {n}",
+  "affEsim": "eSIM για την Ελλάδα (δεδομένα κινητής)",
+  "affNote": "Αυτοί είναι σύνδεσμοι συνεργατών: αν κάνετε κράτηση, λαμβάνουμε μια μικρή προμήθεια χωρίς επιπλέον κόστος για εσάς. Δεν επηρεάζει τις προτάσεις μας."
  }
 }

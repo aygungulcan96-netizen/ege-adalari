@@ -5,6 +5,9 @@ import fs from 'fs';
 export const SITE = 'https://egeninadalari.com';
 export const BASE = new URL(SITE).pathname.replace(/\/$/, '');
 // Web3Forms erişim anahtarı (alıcı e-posta adresi sitede görünmez; anahtar herkese açık olabilir)
+// Ortaklık (affiliate) kimlikleri: boşken hiçbir bağlantı gösterilmez.
+// gyg: GetYourGuide partner_id · airalo: Impact takip bağlantısı (tam URL) · booking: arama URL şablonu, {q} yerine adanın İngilizce adı gelir
+export const AFF = { gyg: '', airalo: '', booking: '' };
 export const FORM_KEY = '9f1849e7-aa28-491c-a8ae-b055ba00b5e7';
 
 const FL = {
@@ -95,6 +98,15 @@ export function pages(S, adj, out, ctx) {
   const VISA = new Set(['semadirek', 'limni', 'midilli', 'sakiz', 'sisam', 'patmos', 'leros', 'kalimnos', 'kos', 'simi', 'rodos', 'meis']);
   const GGRP = { kik: 'kiklad-adalari', dod: 'onikiada-adalari', kege: 'kuzey-ege-adalari' };
   const gTitle = id => (ctx.guides || []).find(g => g.id === id)?.h1;
+  const affBox = i => {
+    const en = (i.gr.split(' · ')[1] || i.ad).trim(), q = encodeURIComponent(en + ', Greece');
+    const items = [
+      AFF.gyg ? [`https://www.getyourguide.com/s/?q=${encodeURIComponent(en)}&partner_id=${AFF.gyg}&locale=${L === 'el' ? 'el-GR' : L === 'tr' ? 'tr-TR' : 'en-US'}`, T.affTours.replace('{n}', i.ad)] : null,
+      AFF.booking ? [AFF.booking.replace('{q}', q), T.affHotel.replace('{n}', i.ad)] : null,
+      AFF.airalo ? [AFF.airalo, T.affEsim] : null,
+    ].filter(Boolean);
+    return items.length ? `<section class="aff"><h2>${esc(T.affH)}</h2><ul class="glinks">${items.map(([u, t]) => `<li><a href="${esc(u)}" target="_blank" rel="sponsored noopener">${esc(t)} ↗</a></li>`).join('')}</ul><p class="tiny">${esc(T.affNote)}</p></section>` : '';
+  };
   const guideLinks = i => {
     if (L !== 'tr' || !ctx.guides) return '';
     const ids = [GGRP[i.g], VISA.has(i.id) ? 'yunan-adalari-kapida-vize' : null, trOf(i.id).length ? 'turkiyeden-yunan-adalarina-feribot' : 'atina-uzerinden-yunan-adalari', 'yunan-adalari-ne-zaman-gidilir'].filter(x => x && gTitle(x));
@@ -135,6 +147,7 @@ export function pages(S, adj, out, ctx) {
     ${hb.length > PR.filter(r => r[0] === i.id).length ? `<p><b>${esc(T.fromMainland)}</b> ${hb.slice(PR.filter(r => r[0] === i.id).length).map(esc).join('; ')}.</p>` : ''}
     <p class="tiny">${esc(T.directExplain)}</p>
   </section>
+  ${affBox(i)}
   ${guideLinks(i)}
 </article>
 <aside class="side">
