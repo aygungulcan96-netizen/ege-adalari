@@ -403,7 +403,7 @@ ${contactForm('tr', `${P}/${LP.privacy}/`)}` },
 <p class="tiny">Yürürlük tarihi: ${u}</p>
 <p>Bu politika, Ege'nin Adaları sitesini ziyaret ettiğinizde hangi kişisel verilerin işlendiğini ve haklarınızı açıklar. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) esas alınmıştır.</p>
 <h2>Veri sorumlusu</h2>
-<p>Site sahibi: <span class="blank">[ad soyad veya şirket unvanı eklenecek]</span><br>İletişim: <a href="${P}/${LP.contact}/">iletişim formu</a></p>
+<p>Site sahibi: C. O. (Ege'nin Adaları)<br>İletişim: <a href="${P}/${LP.contact}/">iletişim formu</a></p>
 <h2>Hangi veriler işleniyor?</h2>
 <p>Sitede üyelik ya da yorum alanı yoktur. Her web sitesinde olduğu gibi şu veriler işlenir:</p>
 <ul>
@@ -438,7 +438,7 @@ ${contactForm('en', `${P}/${LP.privacy}/`)}` },
 <p class="tiny">Effective date: ${u}</p>
 <p>This policy explains what personal data is processed when you visit Aegean Islands, and your rights. It is based on the EU General Data Protection Regulation (GDPR) and Turkey's Personal Data Protection Law No. 6698 (KVKK).</p>
 <h2>Data controller</h2>
-<p>Site owner: <span class="blank">[name or company to be added]</span><br>Contact: <a href="${P}/${LP.contact}/">contact form</a></p>
+<p>Site owner: C. O. (Aegean Islands / Ege'nin Adaları)<br>Contact: <a href="${P}/${LP.contact}/">contact form</a></p>
 <h2>What data is processed?</h2>
 <p>The site has no accounts or comments. As with any website, the following data is processed:</p>
 <ul>
@@ -473,7 +473,7 @@ ${contactForm('el', `${P}/${LP.privacy}/`)}` },
 <p class="tiny">Ημερομηνία ισχύος: ${u}</p>
 <p>Η πολιτική αυτή εξηγεί ποια προσωπικά δεδομένα υποβάλλονται σε επεξεργασία όταν επισκέπτεστε τα Νησιά του Αιγαίου και ποια είναι τα δικαιώματά σας. Βασίζεται στον Γενικό Κανονισμό Προστασίας Δεδομένων της ΕΕ (ΓΚΠΔ/GDPR) και στον τουρκικό νόμο 6698 για την προστασία προσωπικών δεδομένων (KVKK).</p>
 <h2>Υπεύθυνος επεξεργασίας</h2>
-<p>Ιδιοκτήτης: <span class="blank">[θα προστεθεί όνομα ή επωνυμία]</span><br>Επικοινωνία: <a href="${P}/${LP.contact}/">φόρμα επικοινωνίας</a></p>
+<p>Ιδιοκτήτης: C. O. (Νησιά του Αιγαίου / Ege'nin Adaları)<br>Επικοινωνία: <a href="${P}/${LP.contact}/">φόρμα επικοινωνίας</a></p>
 <h2>Ποια δεδομένα υποβάλλονται σε επεξεργασία;</h2>
 <p>Ο ιστότοπος δεν έχει λογαριασμούς ή σχόλια. Όπως σε κάθε ιστότοπο, υποβάλλονται σε επεξεργασία τα εξής δεδομένα:</p>
 <ul>
