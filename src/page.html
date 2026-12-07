@@ -307,6 +307,8 @@ function grOf(id){return PR.filter(r=>r[0]===id)}
 function hubIsl(h){const s=new Set(PR.filter(r=>r[1]===h).map(r=>r[0]));for(const e of HE)if(e[1]===h&&e[2]==='feribot'&&byId[e[0]])s.add(e[0]);return [...s]}
 const nm=id=>byId[id]?byId[id].ad:TP[id]?TP[id][0]:HB[id][0];
 const P=id=>byId[id]?G.pts[id]:TP[id]?TP[id][1]:HB[id][1];
+// Ada noktası haritada ana limanında dursun (çizgiler de limanlara gidiyor)
+for(const id in PXY)if(G.pts[id])G.pts[id]=PXY[id];
 function direct(id){return R.filter(r=>r[0]===id||r[1]===id).map(r=>[r[0]===id?r[1]:r[0],r])}
 function hubOf(id){const h=HE.find(e=>e[0]===id&&e[2]==='feribot');return h?HB[h[1]][0]:'anakara'}
 function nbrs(id){const o=[];for(const r of R){if(r[0]===id)o.push([r[1],1]);if(r[1]===id)o.push([r[0],1])}
@@ -324,7 +326,7 @@ function edgeInfo(a,b){const r=R.find(r=>(r[0]===a&&r[1]===b)||(r[0]===b&&r[1]==
  const x=XR.find(r=>(r[0]===a&&r[1]===b)||(r[0]===b&&r[1]===a));if(x)return{a,b,kind:'feribot',note:T.directNote,s:x[2]};
  const e=HE.find(e=>(e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a));return{a,b,kind:e[2],note:e[3],s:e[4]}}
 function drawLines(ls){const g=document.getElementById('rt');if(!g)return;
- const ks=new Set(ls.flatMap(([a,b])=>[a+'',b+'']));for(const e of document.querySelectorAll('#map .isl'))e.classList.toggle('lk',ks.has(P(e.dataset.id)+''));
+ const ks=new Set(ls.flatMap(([a,b])=>[a+'',b+'']));for(const e of document.querySelectorAll('#map .isl')){const id=e.dataset.id;e.classList.toggle('lk',[P(id),...islPorts(id).map(k=>PPXY[k]).filter(Boolean)].some(q=>ks.has(q+'')))}
  g.innerHTML=ls.map(([[x1,y1],[x2,y2],k])=>{const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,c=.18;return `<path class="${k==='l'?'land':k==='t'?'trl':''}" d="M${x1} ${y1}Q${mx-dy*c} ${my+dx*c} ${x2} ${y2}"/>`}).join('')}
 
 
