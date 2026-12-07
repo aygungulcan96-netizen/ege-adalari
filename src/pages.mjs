@@ -140,11 +140,13 @@ export function pages(S, adj, out, ctx) {
 
   // --- Feribot hattı sayfaları ---
   const K = { tr: T.secTurkey, gr: T.secMainland, isl: T.secIslands };
-  const line = r => `<li><a href="${rUrl(r)}"><b>${esc(nm(r.a))} → ${esc(nm(r.b))}</b><span>${esc([r.dur, r.ops].filter(Boolean).join(' · '))}</span></a></li>`;
+  const eur = (x, y) => x === y || y == null ? `${x} €` : `${x}–${y} €`;
+  const priceTxt = pr => [T.priceOw.replace('{p}', eur(pr[0], pr[1])), pr[2] != null ? T.priceRt.replace('{p}', eur(pr[2], pr[3])) : '', pr[4] ? T.priceCar.replace('{p}', eur(pr[4])) : ''].filter(Boolean).join(', ');
+  const line = r => `<li><a href="${rUrl(r)}"><b>${esc(nm(r.a))} → ${esc(nm(r.b))}</b><span>${esc([r.dur, r.price ? T.priceFrom.replace('{p}', r.price[0] + ' €') : '', r.ops].filter(Boolean).join(' · '))}</span></a></li>`;
   for (const r of ROUTES) {
     const A = nm(r.a), B = nm(r.b), sa = short(A), sb = short(B);
     const fill = s => s.replaceAll('{a}', sa).replaceAll('{b}', sb).replaceAll('{abl}', abl(sa)).replaceAll('{dat}', dat(sb)).replaceAll('{dur}', r.dur || '');
-    const h1 = fill(T.routeH1), title = fill(T.routeTitle);
+    const h1 = fill(T.routeH1), title = fill(r.price ? T.routeTitleP : T.routeTitle);
     let lead = fill(r.dur ? T.routeLead : T.routeLeadNoDur) + (r.ops ? ' ' + T.operators + ': ' + r.ops + '.' : '') + (r.season ? ' ' + r.season + (/[.!]$/.test(r.season) ? '' : '.') : '');
     lead = lead.replace(/\.\.(?!\.)/g, '.');
     const desc = lead.length > 158 ? lead.slice(0, 155).replace(/\s\S*$/, '') + '…' : lead;
@@ -152,6 +154,15 @@ export function pages(S, adj, out, ctx) {
     const fromA = ROUTES.filter(x => x !== r && (x.a === r.a || x.b === r.a));
     const toB = ROUTES.filter(x => x !== r && (x.a === r.b || x.b === r.b));
     const ext = r.url && !r.url.includes('gtp.gr') ? T.sailInfo : T.timetableCta;
+    const fq = q => fill(q).replaceAll('{dat}', dat(sb));
+    const faqs = [
+      r.dur ? [fq(T.fqDur), fill(T.faDur).replace(/\.\.$/, '.')] : null,
+      r.price ? [fq(T.fqPrice), priceTxt(r.price).replace(/^./, c => c.toLocaleUpperCase(T.sortLocale)) + ' (' + T.priceAdult + '). ' + T.priceNote.replace('{d}', T.priceDate)] : null,
+      r.ops ? [fq(T.fqOps), T.faOps.replace('{ops}', r.ops)] : null,
+      r.season ? [fq(T.fqSeason), r.season + (/[.!]$/.test(r.season) ? '' : '.')] : null,
+      r.k === 'tr' ? [fq(T.fqVisa), T.faVisa.replaceAll('{b}', sb)] : null,
+    ].filter(Boolean);
+    const faqHtml = faqs.length ? `<section class="faq"><h2>${esc(T.faqH)}</h2>${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>` : '';
     const body = `
 <nav class="crumb band" aria-label="${esc(T.crumb)}"><a href="${P}/">${esc(T.home)}</a> › <a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a> › <span>${esc(A)} – ${esc(B)}</span></nav>
 <section class="hero band"><div class="wrap hero-in">
@@ -159,7 +170,8 @@ export function pages(S, adj, out, ctx) {
     <p class="kick">${esc(K[r.k])}</p>
     <h1>${esc(h1)}</h1>
     <p class="lead">${esc(lead)}</p>
-    <div class="facts">${r.dur ? `<div><b>${esc(T.duration)}</b>${esc(r.dur)}</div>` : ''}${r.ops ? `<div><b>${esc(T.operators)}</b>${esc(r.ops)}</div>` : ''}${r.season ? `<div><b>${esc(T.seasonFreq)}</b>${esc(r.season)}</div>` : ''}</div>
+    <div class="facts">${r.dur ? `<div><b>${esc(T.duration)}</b>${esc(r.dur)}</div>` : ''}${r.ops ? `<div><b>${esc(T.operators)}</b>${esc(r.ops)}</div>` : ''}${r.season ? `<div><b>${esc(T.seasonFreq)}</b>${esc(r.season)}</div>` : ''}${r.price ? `<div><b>${esc(T.price)} (${esc(T.priceAdult)})</b>${esc(priceTxt(r.price).replace(/^./, c => c.toLocaleUpperCase(T.sortLocale)))}</div>` : ''}</div>
+    ${r.price ? `<p class="tiny">${esc(T.priceNote.replace('{d}', T.priceDate))}</p>` : ''}
     ${opsLinks(r.ops).length ? `<p class="opl"><b>${esc(T.opSites)}:</b> ${opsLinks(r.ops).map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(k)} ↗</a>`).join(' · ')}</p>` : ''}
     <p class="btns">${r.url ? `<a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(ext)} ↗</a>` : ''}<a class="btn ghost" href="${P}/#r=${r.a},${r.b}">${esc(T.planOnMap)}</a></p>
   </div>
@@ -171,6 +183,7 @@ export function pages(S, adj, out, ctx) {
   ${isl2.map(x => `<section class="guide"><h2>${esc(T.guideH.replace('{n}', x.ad))}</h2><div class="g-in"><a href="${P}/${x.id}/" class="g-pc" tabindex="-1" aria-hidden="true">${postcard(x, true)}</a><div><p>${esc(x.sum)}</p><p class="tiny"><b>${esc(T.bestTime)}:</b> ${esc(x.zaman)}</p><p><a href="${P}/${x.id}/">${esc(T.guideMore)}</a></p></div></div></section>`).join('')}
   ${fromA.length ? `<section><h2>${esc(fill(T.moreFrom))}</h2><ul class="dir rl">${fromA.slice(0, 12).map(line).join('')}</ul></section>` : ''}
   ${toB.length ? `<section><h2>${esc(fill(T.moreTo))}</h2><ul class="dir rl">${toB.slice(0, 12).map(line).join('')}</ul></section>` : ''}
+  ${faqHtml}
   <p class="tiny">${esc(T.directExplain)}</p>
 </article>
 <aside class="side">
@@ -180,7 +193,7 @@ export function pages(S, adj, out, ctx) {
 </aside>
 </div></div>`;
     const ld = crumbLd([[T.home, `${P}/`], [T.navFerries, `${P}/${LP.ferries}/`], [`${A} – ${B}`, rUrl(r)]]);
-    write(`${LP.ferries}/${r.slug}/`, shell(ctx, { title, desc, key: 'route:' + r.slug, body, ld: [ld], img: `/og/${byId[r.b] ? r.b : r.a}.jpg` }));
+    write(`${LP.ferries}/${r.slug}/`, shell(ctx, { title, desc, key: 'route:' + r.slug, body, ld: [ld, faqLd(faqs)], img: `/og/${byId[r.b] ? r.b : r.a}.jpg` }));
     if (L === 'tr') SITEMAP.push(['route:' + r.slug, r.k === 'isl' ? '0.6' : '0.7']);
     n++;
   }
@@ -284,7 +297,7 @@ ${ogImg(img || '/assets/hero-santorini-1600.jpg', img ? [1200, 630] : [1600, 106
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-${ld ? [].concat(ld).map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('') : ''}
+${ld ? [].concat(ld).filter(Boolean).map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('') : ''}
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a2c95a4114454ae6bac3414b9f229cc7"}'></script>
 </head><body>
 ${nav}
@@ -473,7 +486,7 @@ h3{font-size:19px;margin:22px 0 10px}
 section+section{margin-top:28px}.mmn{fill:#fff!important;stroke:none!important;font-weight:800}
 .more summary{cursor:pointer;font-weight:700;color:var(--link);padding:10px 0}.more .cards{margin-top:4px}.opl a{font-weight:600}
 .blank{background:#fff3b0;color:#5a4a00;padding:1px 6px;border-radius:4px}
-.cform{display:grid;gap:14px;max-width:560px;margin:18px 0 8px}.cform label{display:grid;gap:6px;font-weight:600;font-size:.95rem}.cform input,.cform select,.cform textarea{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #c9d3e3;border-radius:10px;background:#fff;color:inherit}.cform textarea{resize:vertical}.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid #2f7fd8;outline-offset:1px}.cform .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem}.cform .ck input{margin-top:2px;width:18px;height:18px;padding:0;flex:none;accent-color:#1f5fae}.cform button{justify-self:start;font:inherit;font-weight:700;background:#1f5fae;color:#fff;border:0;border-radius:999px;padding:11px 26px;cursor:pointer}.cform button:disabled{opacity:.6}.cform .hp{position:absolute;left:-9999px}.cmsg{margin:0}.cmsg.ok{color:#1b7a3a}.cmsg.err{color:#b3261e}
+.cform{display:grid;gap:14px;max-width:560px;margin:18px 0 8px}.cform label{display:grid;gap:6px;font-weight:600;font-size:.95rem}.cform input,.cform select,.cform textarea{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #c9d3e3;border-radius:10px;background:#fff;color:inherit}.cform textarea{resize:vertical}.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid #2f7fd8;outline-offset:1px}.cform .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem}.cform .ck input{margin-top:2px;width:18px;height:18px;padding:0;flex:none;accent-color:#1f5fae}.cform button{justify-self:start;font:inherit;font-weight:700;background:#1f5fae;color:#fff;border:0;border-radius:999px;padding:11px 26px;cursor:pointer}.cform button:disabled{opacity:.6}.cform .hp{position:absolute;left:-9999px}.cmsg{margin:0}.faq details{border-top:1px solid #dfe6f0;padding:12px 0}.faq details:last-child{border-bottom:1px solid #dfe6f0}.faq summary{cursor:pointer;font-weight:700;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:'+';float:right;color:#1f5fae;font-size:1.2em;line-height:1}.faq details[open] summary::after{content:'−'}.faq details p{margin:8px 0 0}.cmsg.ok{color:#1b7a3a}.cmsg.err{color:#b3261e}
 .foot{background:var(--sea);color:#dbe8f8;font-size:15px;margin-top:32px}
 .foot-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .foot a{color:#fff;margin-right:16px;display:inline-block;padding:4px 0}.foot .tiny{color:#b9cde6}
@@ -482,11 +495,12 @@ section+section{margin-top:28px}.mmn{fill:#fff!important;stroke:none!important;f
 
 // --- SEO yardımcıları ---
 export const ogImg = (src, [w, h], alt) => `<meta property="og:image" content="${SITE}${src}"><meta property="og:image:width" content="${w}"><meta property="og:image:height" content="${h}"><meta property="og:image:alt" content="${esc(alt)}"><meta name="twitter:card" content="summary_large_image">`;
+export const faqLd = faqs => faqs.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) } : null;
 export const crumbLd = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], k) => ({ '@type': 'ListItem', position: k + 1, name, item: SITE + url })) });
 // Bütün hatlar: Türkiye limanı → ada, anakara limanı → ada, ada ↔ ada. Adres: kalkış-varış kimlikleri.
 export function routesOf(S) {
   return [
-    ...S.TRR.map(t => ({ k: 'tr', a: t[0], b: t[1], dur: t[2], ops: t[3], season: t[4], url: t[5] })),
+    ...S.TRR.map(t => ({ k: 'tr', a: t[0], b: t[1], dur: t[2], ops: t[3], season: t[4], url: t[5], price: (S.TRP || {})[t[0] + '-' + t[1]] })),
     ...S.PR.map(r => ({ k: 'gr', a: r[1], b: r[0], dur: r[2], ops: r[3], season: r[4], url: 'https://www.gtp.gr/ferries/' + r[5] })),
     ...S.R.map(r => ({ k: 'isl', a: r[0], b: r[1], dur: r[2], ops: r[3], season: r[4], url: 'https://www.gtp.gr/ferries/' + r[5] }))
   ].map(r => ({ ...r, slug: `${r.a}-${r.b}` }));

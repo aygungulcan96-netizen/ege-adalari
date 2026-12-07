@@ -488,30 +488,34 @@ R.push(
 );
 
 // Türkiye limanları ve adalara doğrudan hatlar
-const TP={akcay:['Akçay',[714,262],'r'],ayvalik:['Ayvalık',[700,294],'r'],dikili:['Dikili',[719,324],'r'],aliaga:['Aliağa',[726,356],'r'],cesme:['Çeşme',[664,414],'b'],kusadasi:['Kuşadası',[753,468],'r'],didim:['Didim',[753,527],'r'],turgutreis:['Turgutreis',[753,570],'b'],bodrum:['Bodrum',[769,566],'r'],datca:['Datça',[793,602],'r'],marmaris:['Marmaris',[848,587],'r'],fethiye:['Fethiye',[926,614],'r'],kas:['Kaş',[976,663],'t']};
+const TP={akcay:['Akçay',[714,262],'r'],ayvalik:['Ayvalık',[700,294],'r'],dikili:['Dikili',[719,324],'r'],aliaga:['Aliağa',[726,356],'r'],cesme:['Çeşme',[664,414],'b'],kusadasi:['Kuşadası',[753,468],'r'],didim:['Didim',[753,527],'r'],turgutreis:['Turgutreis',[753,570],'b'],bodrum:['Bodrum',[769,566],'r'],datca:['Datça',[793,602],'r'],marmaris:['Marmaris',[848,587],'r'],fethiye:['Fethiye',[926,614],'r'],kas:['Kaş',[976,663],'t'],seferihisar:['Seferihisar',[708,428],'r']};
 // Türk feribot firmalarının resmî siteleri (5 Aralık 2026)
 const OPU={'Ertürk Lines':'https://www.erturk.com.tr','Turyol':'https://turyol.com','Bodrum Ferryboat':'https://bodrumferibot.com','İDO':'https://egeadalari.ido.com.tr','BADO':'https://bado.balikesirulasim.com.tr','Mavi Transfer':'https://www.mavitransfer.com','Jalem Tur':'https://www.jalemtur.com','Uğur Jale Lines':'https://www.ugurjalelines.com','Yeşil Marmaris':'https://www.yesilmarmarislines.com','Tilos Travel':'https://www.tilostravel.com'};
 function opsLinks(ops){return Object.keys(OPU).filter(k=>String(ops||'').includes(k)).map(k=>[k,OPU[k]])}
 const TRR=[
-['ayvalik','midilli','40 dk – 1 sa 30 dk','Jalem Tur, Turyol, BADO, Ertürk Lines, Uğur Jale Lines','Yıl boyu Jalem Tur ve Turyol; yazın daha çok firma',''],
+['ayvalik','midilli','40 dk – 1 sa 30 dk','Jalem Tur, Turyol, BADO, Ertürk Lines, Uğur Jale Lines, İDO','Yıl boyu Jalem Tur ve Turyol; yazın daha çok firma',''],
 ['dikili','midilli','30–40 dk','İDO','Mevsimlik, genelde Mayıs–Eylül; haftada 7\'ye kadar',''],
 ['aliaga','midilli','1 sa 50 dk','Turyol Jalem, Ertürk Lines','2026 yazında her gün, 31 Ekim\'e kadar; kış tarifesi açıklanmadı',''],
 ['akcay','midilli','yaklaşık 2 sa (tahmini)','BADO, İDO','17 Temmuz 2026\'da başlayan yeni hat',''],
 ['cesme','sakiz','17 dk – 1 sa','Ertürk Lines, Turyol, İDO, Tilos Travel','Yıl boyu; kışın Ertürk ve Tilos Travel haftada 3–4, yazın İDO ve Turyol da çalışıyor',''],
-['kusadasi','sisam','35 dk – 1 sa 30 dk','Meander Travel, Tilos Travel, Makri Travel','Mart–Kasım, Vathi ve Pisagorio limanlarına; kışın Vathi\'ye haftada 1',''],
+['kusadasi','sisam','35 dk – 1 sa 30 dk','İDO, Meander Travel, Tilos Travel, Makri Travel','Mart–Kasım, Vathi ve Pisagorio limanlarına; kışın Vathi\'ye haftada 1',''],
 ['didim','leros','50 dk','Yeşil Marmaris (Exas Shipping)','Yaz sezonu; 2027 tarifesi henüz açıklanmadı',''],
 ['didim','kos','1 sa 15 dk','Yeşil Marmaris (Exas Shipping)','Geçen yaz haftada 2; 2027 tarifesi henüz açıklanmadı',''],
-['bodrum','kos','20–45 dk','Bodrum Ferryboat, Bodrum Sea Lines, Dentur Avrasya, Tilos Travel, Yeşil Marmaris','Yıl boyu; kışın da günde 1–2 sefer',''],
+['bodrum','kos','20–45 dk','Bodrum Ferryboat, Bodrum Sea Lines, Dentur Avrasya, Ertürk Lines, Tilos Travel, Yeşil Marmaris','Yıl boyu; kışın da günde 1–2 sefer',''],
 ['bodrum','leros','yaklaşık 4 sa','Tilos Travel','Mayıs–Ekim; 2027 tarifesi henüz açıklanmadı',''],
 ['turgutreis','kos','yaklaşık 30 dk','Bodrum Ferryboat, Dentur Avrasya','Yaz sezonu',''],
 ['turgutreis','kalimnos','yaklaşık 1 sa','Bodrum Ferryboat','Yaz sezonu',''],
-['turgutreis','leros','45 dk','Bodrum Ferryboat, Dentur Avrasya','Yaz sezonu, haftalık; 2027 tarifesi henüz açıklanmadı',''],
+['turgutreis','leros','45 dk','Bodrum Ferryboat, Dentur Avrasya, İDO','Yaz sezonu, haftalık; 2027 tarifesi henüz açıklanmadı',''],
 ['turgutreis','patmos','yaklaşık 3 sa','','Yaz sezonu; doğrulanmış tarife yok, gitmeden kontrol edin',''],
 ['datca','simi','45 dk','Mavi Transfer','2026\'da 1 Haziran–31 Ekim arası, haftada birkaç gün',''],
 ['marmaris','rodos','1 sa','Yeşil Marmaris, Tilos Travel','Kışın da çalışıyor (haftada 1–6); yaz tarifesi henüz açıklanmadı',''],
-['fethiye','rodos','1 sa 30 dk','Tilos Travel','Kışın haftada 3; yaz tarifesi henüz açıklanmadı',''],
-['kas','meis','15–30 dk','Meis Express, Meis Ferry Lines','Yıl boyu; kışın seferler azalabilir','']
+['fethiye','rodos','1 sa 30 dk','Tilos Travel, İDO','Kışın haftada 3; yaz tarifesi henüz açıklanmadı',''],
+['kas','meis','15–30 dk','Meis Express, Meis Ferry Lines, Ertürk Lines','Yıl boyu; kışın seferler azalabilir',''],
+['seferihisar','sisam','yaklaşık 1 sa','İDO','2026\'da 1 Mayıs–Eylül sonu, Vathi limanına; 2027 tarifesi henüz açıklanmadı',''],
+['kusadasi','patmos','2 sa 15 dk','İDO','2026\'da 26 Mayıs\'tan itibaren yaz sezonu; 2027 tarifesi henüz açıklanmadı','']
 ];
+// Türk hatlarında yetişkin bilet fiyatı (euro): [tek yön en az, en çok, gidiş-dönüş en az, en çok, araç tek yön]. Kaynak: firmaların kendi siteleri, 7 Aralık 2026.
+const TRP={'cesme-sakiz':[38,40,50,50],'bodrum-kos':[25,25,35,35],'kusadasi-sisam':[37,45,55,60],'ayvalik-midilli':[30,35,40,45,75],'dikili-midilli':[35,35,45,45],'akcay-midilli':[35,35,45,45],'kas-meis':[25,25,30,40],'fethiye-rodos':[45,55,70,80],'turgutreis-leros':[50,50,60,80],'bodrum-leros':[50,50],'seferihisar-sisam':[35,35,45,60],'kusadasi-patmos':[50,50,70,90]};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
 // Kartpostal çizimi
 // Dil uygulama: Türkçe veriyi seçilen dile çevirir (N: names.json[dil], C: dil.json içerikleri)

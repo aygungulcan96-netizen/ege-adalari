@@ -123,7 +123,8 @@
    "datca": "Datça",
    "marmaris": "Marmaris",
    "fethiye": "Fethiye",
-   "kas": "Kaş"
+   "kas": "Kaş",
+   "seferihisar": "Seferihisar (Sığacık)"
   },
   "hubs": {
    "pire": "Piraeus (Athens)",
@@ -361,7 +362,9 @@
    "Aralık–Nisan haftada ~1; yaz tarifesi henüz yayımlanmadı": "About 1 a week December–April; summer timetable not yet published",
    "Kışın haftada 1 (Sami); yazın yok": "1 a week in winter (Sami); none in summer",
    "Kışın haftada ~1; yaz tarifesi henüz yayımlanmadı, Limni üzerinden": "About 1 a week in winter, via Lemnos; summer timetable not yet published",
-   "Tüm yıl; haftada 2, Temmuz–Eylül 3": "All year; 2 a week, 3 in July–September"
+   "Tüm yıl; haftada 2, Temmuz–Eylül 3": "All year; 2 a week, 3 in July–September",
+   "2026'da 1 Mayıs–Eylül sonu, Vathi limanına; 2027 tarifesi henüz açıklanmadı": "In 2026 from 1 May to the end of September, to Vathy; 2027 timetable not yet announced",
+   "2026'da 26 Mayıs'tan itibaren yaz sezonu; 2027 tarifesi henüz açıklanmadı": "Summer season from 26 May in 2026; 2027 timetable not yet announced"
   },
   "lang": "en"
  },
@@ -460,7 +463,8 @@
    "datca": "Ντάτσα",
    "marmaris": "Μαρμαρίς",
    "fethiye": "Φετιγιέ",
-   "kas": "Κας"
+   "kas": "Κας",
+   "seferihisar": "Σεφερίχισαρ (Σιγατζίκ)"
   },
   "hubs": {
    "pire": "Πειραιάς (Αθήνα)",
@@ -718,7 +722,9 @@
    "Aralık–Nisan haftada ~1; yaz tarifesi henüz yayımlanmadı": "Περίπου 1 την εβδομάδα Δεκέμβριο–Απρίλιο· το θερινό πρόγραμμα δεν έχει ανακοινωθεί ακόμη",
    "Kışın haftada 1 (Sami); yazın yok": "1 την εβδομάδα τον χειμώνα (Σάμη)· όχι το καλοκαίρι",
    "Kışın haftada ~1; yaz tarifesi henüz yayımlanmadı, Limni üzerinden": "Περίπου 1 την εβδομάδα τον χειμώνα, μέσω Λήμνου· το θερινό πρόγραμμα δεν έχει ανακοινωθεί ακόμη",
-   "Tüm yıl; haftada 2, Temmuz–Eylül 3": "Όλο τον χρόνο· 2 την εβδομάδα, 3 τον Ιούλιο–Σεπτέμβριο"
+   "Tüm yıl; haftada 2, Temmuz–Eylül 3": "Όλο τον χρόνο· 2 την εβδομάδα, 3 τον Ιούλιο–Σεπτέμβριο",
+   "2026'da 1 Mayıs–Eylül sonu, Vathi limanına; 2027 tarifesi henüz açıklanmadı": "Το 2026 από 1 Μαΐου έως τέλη Σεπτεμβρίου, προς Βαθύ· το πρόγραμμα του 2027 δεν έχει ανακοινωθεί",
+   "2026'da 26 Mayıs'tan itibaren yaz sezonu; 2027 tarifesi henüz açıklanmadı": "Θερινή περίοδος από 26 Μαΐου το 2026· το πρόγραμμα του 2027 δεν έχει ανακοινωθεί"
   },
   "lang": "el"
  }

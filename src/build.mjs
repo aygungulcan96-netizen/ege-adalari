@@ -38,9 +38,10 @@ fs.mkdirSync(out, { recursive: true });
 fs.cpSync(d + 'static', out, { recursive: true });
 let total = 0;
 for (const L of LANGS) {
-  const T = UI[L], N = L === 'tr' ? null : NAMES[L], C = L === 'tr' ? null : CONTENT[L];
+  const T = { ...UI[L] }, N = L === 'tr' ? null : NAMES[L], C = L === 'tr' ? null : CONTENT[L];
   const LP = NAMES.paths[L];
-  const S = vm.runInNewContext(data + `\n;applyLang(${js(N)},${js(C)});({GR,D,R,HB,HE,MAJOR,TP,TRR,PR,postcard,esc,opsLinks})`);
+  const S = vm.runInNewContext(data + `\n;applyLang(${js(N)},${js(C)});({GR,D,R,HB,HE,MAJOR,TP,TRR,TRP,PR,postcard,esc,opsLinks})`);
+  T.intro = T.intro.replace('{routes}', S.TRR.length + S.PR.length + S.R.length);
   const GRF = L === 'tr' ? Object.fromEntries(Object.entries(S.GR).map(([k, v]) => [k, v + ' adaları'])) : N.groups;
   const ctx = { L, T, LP, GRF, NAMES, UI, geo: GEO, ideas: IDEAS };
   let html = tpl
