@@ -67,8 +67,10 @@
     "video_url": "https://egeninadalari.com/ig/h1/sabah-2-planlayici.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "18028084268947100",
+   "hikaye_media_id": "18064580927546760"
   },
   {
    "date": "2026-12-07",
