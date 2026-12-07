@@ -24,3 +24,9 @@ Uyarı listesi boş değilken yayınlama: çevirisi eski kalan sayfalar İngiliz
 - Türkçe ek çekimi (Santorini'de, Naksos'a) `loc`/`dat` fonksiyonlarıyla yapılır.
 - Gerçek kişisel bilgiler (iletişim e-postası, veri sorumlusu) kullanıcıdan gelmeden doldurulmaz; sarı boşluk olarak kalır.
 - Instagram (@egeninadalari, Windsor hesap 17841450570933833): medya `src/static/ig/<hafta>/` altında (site üzerinden egeninadalari.com/ig/... olarak yayınlanır), paylaşım planı ve durum `instagram/plan-<hafta>.json`. Zamanlanmış görev "Ege'nin Adaları günlük paylaşım" her gün 09:31/12:31/19:31'de bu dosyadaki onay:true kayıtları paylaşır. Yeni hafta için medyayı ekle, yeni plan dosyası yaz (Can onaylamadan onay:true yapma).
+- Rehber yazıları (`/rehber/`, yalnızca Türkçe) `src/i18n/guides.json` dosyasından üretilir; metin içi bağlantılar `[[guide:id|metin]]`, `[[island:id|metin]]`, `[[route:kalkış-varış|metin]]`, `[[ideas|metin]]`, `[[ferries|metin]]`. `auto` blokları veriden üretilir (trRoutes, who, seasons, group). Kapıda vize rehberini her yıl Mart sonunda güncelle.
+- Türk hatlarının bilet fiyatları `src/data.js` içindeki `TRP` (euro, yalnızca firmaların kendi sitelerinden). Fiyat tarihi `ui.json` → `priceDate` (3 dil).
+- İletişim formu Web3Forms (`FORM_KEY`, `src/pages.mjs`); alıcı adres sitede görünmez.
+- Ortaklık bağlantıları `AFF` (`src/pages.mjs`); boşken gösterilmez. Etkinleşince gizlilik sayfasını gözden geçir.
+- Ziyaret istatistiği: Cloudflare Web Analytics (çerezsiz), kod `page.html` ve `pages.mjs` başlığında.
+- IndexNow: her push'ta değişen sayfalar Bing ve Yandex'e bildirilir (workflow); anahtar dosyası `src/static/400956dbc91115238b97b504d4a2d39a.txt`. Elle tetiklenen (workflow_dispatch) çalıştırma tüm site haritasını gönderir.
