@@ -1204,7 +1204,7 @@ const qMap=document.getElementById('qMap'),qList=document.getElementById('qList'
 function chipState(el,m){for(const c of el.children){const g=c.dataset.g,k=m?m.filter(i=>!g||i.g===g).length:isl.filter(i=>!g||i.g===g).length;c.textContent=`${c.dataset.n} (${k})`;c.classList.toggle('off',!!m&&!k)}}
 function zoomIds(ids){if(!ids.length)return;const ps=ids.map(id=>G.pts[id]);const x0=Math.min(...ps.map(p=>p[0])),x1=Math.max(...ps.map(p=>p[0])),y0=Math.min(...ps.map(p=>p[1])),y1=Math.max(...ps.map(p=>p[1]));
  let w=Math.max(x1-x0+160,ids.length===1?260:240);if(w<(y1-y0+120)*1000/860)w=(y1-y0+120)*1000/860;setVB([(x0+x1)/2-w/2,(y0+y1)/2-w*.43,w],'');}
-qMap.addEventListener('input',()=>{const m=matchIsl(qMap.value),nEl=document.getElementById('qMapN');chipState(chips,m);
+qMap.addEventListener('input',()=>{if(qList.value!==qMap.value){qList.value=qMap.value;qList.dispatchEvent(new CustomEvent('input',{detail:'sync'}))}const m=matchIsl(qMap.value),nEl=document.getElementById('qMapN');chipState(chips,m);
  if(!m){nEl.textContent='';filt('');return}
  if(grp)filt('');const ids=new Set(m.map(i=>i.id));
  for(const e of map.querySelectorAll('.isl'))e.classList.toggle('dim',!ids.has(e.dataset.id));
@@ -1225,7 +1225,7 @@ function cardsFilter(ids,q){const cards=[...list.querySelectorAll('.card')],befo
  for(const c of cards){if(c.hidden)continue;const r=c.getBoundingClientRect(),o=before.get(c);
   if(o){const dx=o.left-r.left,dy=o.top-r.top;if(dx||dy)c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})}
   else c.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'})}}
-qList.addEventListener('input',()=>{const m=matchIsl(qList.value),ids=m?new Set(m.map(i=>i.id)):null;chipState(chips2,m);
+qList.addEventListener('input',e=>{if(e.detail!=='sync'&&qMap.value!==qList.value){qMap.value=qList.value;qMap.dispatchEvent(new Event('input'))}const m=matchIsl(qList.value),ids=m?new Set(m.map(i=>i.id)):null;chipState(chips2,m);
  if(ids)for(const c of chips2.children)c.setAttribute('aria-pressed',c.dataset.g==='');
  cardsFilter(ids,qList.value);
  document.getElementById('qListN').textContent=ids&&!ids.size?T.searchNone:'';});
