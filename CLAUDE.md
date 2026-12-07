@@ -22,7 +22,7 @@ Uyarı listesi boş değilken yayınlama: çevirisi eski kalan sayfalar İngiliz
 - Alan adı değişince `src/pages.mjs` içindeki `SITE` değerini güncelle. `SITE` bir alt klasör içerirse build kökten başlayan yolların başına bu öneki (`BASE`) kendisi ekler; şu an kökte yayında, önek yok.
 - Netlify'dan çıkıldı (ücretsiz plan kredisi bitince yayın durmuştu).
 - Türkçe ek çekimi (Santorini'de, Naksos'a) `loc`/`dat` fonksiyonlarıyla yapılır.
-- Gerçek kişisel bilgiler (iletişim e-postası, veri sorumlusu) kullanıcıdan gelmeden doldurulmaz; sarı boşluk olarak kalır.
+- Gerçek kişisel bilgiler kullanıcıdan gelmeden doldurulmaz. Veri sorumlusu Can'ın isteğiyle yalnızca baş harflerle "C. O. (Ege'nin Adaları)" yazılır; tam ad sitede görünmez. İletişim e-postası sitede gösterilmez (form kullanılır).
 - Instagram (@egeninadalari, Windsor hesap 17841450570933833): medya `src/static/ig/<hafta>/` altında (site üzerinden egeninadalari.com/ig/... olarak yayınlanır), paylaşım planı ve durum `instagram/plan-<hafta>.json`. Zamanlanmış görev "Ege'nin Adaları günlük paylaşım" her gün 09:31/12:31/19:31'de bu dosyadaki onay:true kayıtları paylaşır. Yeni hafta için medyayı ekle, yeni plan dosyası yaz (Can onaylamadan onay:true yapma).
 - Rehber yazıları (`/rehber/`, yalnızca Türkçe) `src/i18n/guides.json` dosyasından üretilir; metin içi bağlantılar `[[guide:id|metin]]`, `[[island:id|metin]]`, `[[route:kalkış-varış|metin]]`, `[[ideas|metin]]`, `[[ferries|metin]]`. `auto` blokları veriden üretilir (trRoutes, who, seasons, group). Kapıda vize rehberini her yıl Mart sonunda güncelle.
 - Türk hatlarının bilet fiyatları `src/data.js` içindeki `TRP` (euro, yalnızca firmaların kendi sitelerinden). Fiyat tarihi `ui.json` → `priceDate` (3 dil).
