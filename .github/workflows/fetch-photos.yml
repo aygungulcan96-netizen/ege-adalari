@@ -1,0 +1,30 @@
+name: Fotoğrafları indir (Commons)
+on:
+  workflow_dispatch:
+    inputs:
+      width:
+        description: "Genişlik (px)"
+        default: "1920"
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commons fotoğraflarını indir
+        run: |
+          mkdir -p out
+          node -e '
+          const fs=require("fs"),c=require("crypto"),P=JSON.parse(fs.readFileSync("src/i18n/photos.json"));
+          const W=+process.env.W;const L=[];
+          for(const [id,a] of Object.entries(P))a.forEach((p,k)=>{const n=p.f.replace(/ /g,"_"),h=c.createHash("md5").update(n).digest("hex"),e=encodeURIComponent(n);
+          const u=p.w<=W?`https://upload.wikimedia.org/wikipedia/commons/${h[0]}/${h.slice(0,2)}/${e}`:`https://upload.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.slice(0,2)}/${e}/${W}px-${e}`;
+          L.push(`${u}\t${id}-${k+1}.jpg`)});fs.writeFileSync("list.tsv",L.join("\n")+"\n")' 
+          while IFS=$'\t' read -r u f; do curl -sfL -A "EgeninAdalari/1.0 (https://egeninadalari.com)" -o "out/$f" "$u" || echo "HATA $f $u"; sleep 1; done < list.tsv
+          ls out | wc -l
+        env:
+          W: ${{ github.event.inputs.width }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photos
+          path: out/
+          retention-days: 7
