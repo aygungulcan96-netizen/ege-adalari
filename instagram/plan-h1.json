@@ -99,8 +99,10 @@
     "video_url": "https://egeninadalari.com/ig/h1/sabah-3-kartpostal.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "18122355275088124",
+   "hikaye_media_id": "18041953295849884"
   },
   {
    "date": "2026-12-08",
