@@ -135,8 +135,10 @@
     "video_url": "https://egeninadalari.com/ig/h1/ada-midilli.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "media_id": "18140838124789984",
+   "hikaye_paylasildi": true,
+   "hikaye_media_id": "18123226609953491"
   },
   {
    "date": "2026-12-09",
