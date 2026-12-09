@@ -167,8 +167,10 @@
     "video_url": "https://egeninadalari.com/ig/h1/ada-mikonos.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "18157765285546148",
+   "hikaye_media_id": "18121241081011248"
   },
   {
    "date": "2026-12-10",
