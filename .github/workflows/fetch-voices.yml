@@ -1,0 +1,19 @@
+name: Türkçe ses modellerini indir (Piper)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: indir
+        run: |
+          mkdir out && cd out
+          for v in dfki fahrettin fettah; do
+            for e in onnx onnx.json; do
+              curl -sfL -o tr_TR-$v-medium.$e "https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/$v/medium/tr_TR-$v-medium.$e" || echo "HATA $v $e"
+            done
+          done
+          ls -la
+          git init -q -b tts-voices && git config user.name github-actions && git config user.email actions@github.com
+          git add -A && git commit -qm "Piper Türkçe sesler" && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" tts-voices
