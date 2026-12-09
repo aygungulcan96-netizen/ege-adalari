@@ -151,8 +151,10 @@
     "video_url": "https://egeninadalari.com/ig/h1/sabah-4-limanlar.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "18102520040542810",
+   "hikaye_media_id": "17917229256487145"
   },
   {
    "date": "2026-12-09",
