@@ -183,8 +183,10 @@
     "video_url": "https://egeninadalari.com/ig/h1/sabah-5-vize.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "18122971021993974",
+   "hikaye_media_id": "18143631472713887"
   },
   {
    "date": "2026-12-10",
