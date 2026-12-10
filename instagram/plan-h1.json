@@ -205,8 +205,10 @@
     "image_url": "https://egeninadalari.com/ig/h1/story-kiklad.jpg"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "18477795289184712",
+   "hikaye_media_id": "18143462740727314"
   },
   {
    "date": "2026-12-10",
