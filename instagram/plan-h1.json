@@ -237,8 +237,10 @@
     "video_url": "https://egeninadalari.com/ig/h1/sabah-6-rotalar.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "17967437145251557",
+   "hikaye_media_id": "18444305278196636"
   },
   {
    "date": "2026-12-11",
