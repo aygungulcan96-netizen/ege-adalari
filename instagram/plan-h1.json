@@ -253,8 +253,10 @@
     "video_url": "https://egeninadalari.com/ig/h1/ada-kos.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "18362297308172635",
+   "hikaye_media_id": "18138008593666616"
   },
   {
    "date": "2026-12-12",
