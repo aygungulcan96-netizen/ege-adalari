@@ -285,8 +285,10 @@
         "video_url": "https://egeninadalari.com/ig/h1/ada-naxos.mp4"
       },
       "onay": true,
-      "paylasildi": false,
-      "hikaye_paylasildi": false
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18117196025128872",
+      "hikaye_media_id": "18042902684903932"
     }
   ],
   "not": "Saatler Europe/Istanbul. Medya dosyaları egeninadalari.com/ig/h1/ altında (kaynak: src/static/ig/h1/). Durum yalnızca bu dosyada tutulur."
