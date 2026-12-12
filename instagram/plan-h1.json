@@ -1,291 +1,293 @@
 {
- "account": "17841450570933833",
- "connector": "instagram",
- "timezone": "Europe/Istanbul",
- "items": [
-  {
-   "date": "2026-12-06",
-   "time": "09:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h1/sabah-1-acilis.mp4",
-   "caption": "Bugüne kadar yapılmış en kapsamlı Yunan adaları ulaşım rehberi burada 🌊 61 ada, 182 feribot hattı, 13 Türk limanı tek haritada. Uçuş arar gibi ada rotası ara. Ücretsiz, Türkçe.\negeninadalari.com (bağlantı profilde)\n#yunanadaları #egeadaları #feribot #kapıdavize #tatil",
-   "thumb_offset": 6500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h1/sabah-1-acilis.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "media_id": "18112780622340257",
-   "hikaye_media_id": "18100083143141995"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "12:30",
-   "type": "carousel",
-   "image_urls": [
-    "https://egeninadalari.com/ig/h1/car-feribot-1.jpg",
-    "https://egeninadalari.com/ig/h1/car-feribot-2.jpg",
-    "https://egeninadalari.com/ig/h1/car-feribot-3.jpg",
-    "https://egeninadalari.com/ig/h1/car-feribot-4.jpg",
-    "https://egeninadalari.com/ig/h1/car-feribot-5.jpg"
-   ],
-   "caption": "13 limandan 18 hat, tek listede 🔖 Yaz planı yapacaksan kaydet. Ayvalık'tan Kaş'a hangi limandan hangi adaya gidilir, yolculuk ne kadar sürer.\nFirmalar ve hat sayfaları: egeninadalari.com/feribot\n#feribot #yunanadaları #kapıdavize #egeadaları #tatil",
-   "story": {
-    "image_url": "https://egeninadalari.com/ig/h1/story-feribot.jpg"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "media_id": "17979370283940552",
-   "hikaye_media_id": "18136652920792026"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "19:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h1/ada-sakiz.mp4",
-   "caption": "Çeşme'den bir saatten kısa sürede başka bir ülkedesin 🌊 Desenli duvarlı köyler, sakız ağaçları ve limanda balık. Hafta sonu kaçamağı için en yakın Yunan adası.\nÇeşme → Sakız feribotları, süreler ve firmalar: egeninadalari.com (bağlantı profilde)\n#sakız #çeşme #yunanadaları #kapıdavize #egeadaları",
-   "thumb_offset": 4500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h1/ada-sakiz.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "media_id": "18323729539304144",
-   "hikaye_media_id": "18030688619874582"
-  },
-  {
-   "date": "2026-12-07",
-   "time": "09:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h1/sabah-2-planlayici.mp4",
-   "caption": "Çeşme'den Santorini'ye nasıl gidilir? Nereden ve nereye yaz, rotan haritada çizilsin ✈️⛴️ Aktarmalar, süreler, firmalar tek ekranda.\nDene: egeninadalari.com\n#yunanadaları #santorini #çeşme #feribot #adaatlama",
-   "thumb_offset": 1500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h1/sabah-2-planlayici.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "media_id": "18028084268947100",
-   "hikaye_media_id": "18064580927546760"
-  },
-  {
-   "date": "2026-12-07",
-   "time": "19:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h1/ada-santorini.mp4",
-   "caption": "Kalderanın kenarına tünemiş beyaz köyler ve dünyanın en ünlü gün batımı 🌅 Kalabalıktır ama hak eder. Pire'den feribotla 5–12 saat; Naksos ve Paros'la birleştirmek için rotalar sitede.\negeninadalari.com (bağlantı profilde)\n#santorini #kiklad #yunanadaları #egeadaları #gezirehberi",
-   "thumb_offset": 4500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h1/ada-santorini.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "media_id": "18275047783305400",
-   "hikaye_media_id": "18124515800056553"
-  },
-  {
-   "date": "2026-12-08",
-   "time": "09:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h1/sabah-3-kartpostal.mp4",
-   "caption": "Her adanın kendi çizimi, kendi rehberi 🎨 Santorini'nin kalderasından Meis'in renkli limanına 61 adanın hepsi tek sitede.\nHangisi sana göre? egeninadalari.com\n#yunanadaları #egeadaları #kiklad #onikiada #gezirehberi",
-   "thumb_offset": 3500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h1/sabah-3-kartpostal.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "media_id": "18122355275088124",
-   "hikaye_media_id": "18041953295849884"
-  },
-  {
-   "date": "2026-12-08",
-   "time": "12:30",
-   "type": "carousel",
-   "image_urls": [
-    "https://egeninadalari.com/ig/h1/car-vize-1.jpg",
-    "https://egeninadalari.com/ig/h1/car-vize-2.jpg",
-    "https://egeninadalari.com/ig/h1/car-vize-3.jpg",
-    "https://egeninadalari.com/ig/h1/car-vize-4.jpg"
-   ],
-   "caption": "Schengen vizesi olmadan gidebileceğin 12 Yunan adası, en yakın limanlar ve bilmen gereken kurallar 🛂 Program 31 Mart 2026'da bir yıl uzatıldı; yola çıkmadan güncel durumu kontrol et.\nRotanı planla: egeninadalari.com\n#kapıdavize #yunanadaları #schengen #egeadaları #tatil",
-   "story": {
-    "image_url": "https://egeninadalari.com/ig/h1/story-vize.jpg"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "media_id": "18122609954001078",
-   "hikaye_media_id": "17929894089202231"
-  },
-  {
-   "date": "2026-12-08",
-   "time": "19:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h1/ada-midilli.mp4",
-   "caption": "Ayvalık'ın tam karşısı 🫒 Zeytinlikler, taş köyler, uzo ve sardalya; Molivos kalesinden gün batımı. Ayvalık, Dikili, Aliağa ve Akçay'dan feribot var.\nHangi limandan ne kadar sürüyor: egeninadalari.com\n#midilli #ayvalık #yunanadaları #kapıdavize #egeadaları",
-   "thumb_offset": 4500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h1/ada-midilli.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "media_id": "18140838124789984",
-   "hikaye_paylasildi": true,
-   "hikaye_media_id": "18123226609953491"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "09:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h1/sabah-4-limanlar.mp4",
-   "caption": "Ayvalık'tan Kaş'a: hangi limandan hangi adaya gidilir? 🇹🇷→🇬🇷 13 Türk limanından 18 feribot hattı haritada, süreleri ve firmalarıyla.\negeninadalari.com/feribot\n#feribot #yunanadaları #kapıdavize #bodrum #çeşme",
-   "thumb_offset": 1500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h1/sabah-4-limanlar.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "media_id": "18102520040542810",
-   "hikaye_media_id": "17917229256487145"
-  },
-  {
-   "date": "2026-12-09",
-   "time": "19:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h1/ada-mikonos.mp4",
-   "caption": "Yel değirmenleri, denize sarkan Küçük Venedik balkonları ve sabaha kadar süren geceler 🌬️ Pahalı ama enerjisi eşsiz. İkinci gün Delos'a tekne turunu kaçırma.\nMikonos'tan Paros ve Naksos'a feribotlar: egeninadalari.com\n#mikonos #kiklad #yunanadaları #egeadaları #gezirehberi",
-   "thumb_offset": 4500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h1/ada-mikonos.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "media_id": "18157765285546148",
-   "hikaye_media_id": "18121241081011248"
-  },
-  {
-   "date": "2026-12-10",
-   "time": "09:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h1/sabah-5-vize.mp4",
-   "caption": "Schengen vizesi olmadan gidebileceğin 12 Yunan adası 🛂 7 gün, 85 €, girişte ödenir. Hangi adaya hangi limandan gidildiği sitede.\nProgram 31 Mart 2026'da bir yıl uzatıldı; yola çıkmadan güncel durumu kontrol et.\n#kapıdavize #yunanadaları #midilli #rodos #sakız",
-   "thumb_offset": 6000,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h1/sabah-5-vize.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "media_id": "18122971021993974",
-   "hikaye_media_id": "18143631472713887"
-  },
-  {
-   "date": "2026-12-10",
-   "time": "12:30",
-   "type": "carousel",
-   "image_urls": [
-    "https://egeninadalari.com/ig/h1/car-kiklad-1.jpg",
-    "https://egeninadalari.com/ig/h1/car-kiklad-2.jpg",
-    "https://egeninadalari.com/ig/h1/car-kiklad-3.jpg",
-    "https://egeninadalari.com/ig/h1/car-kiklad-4.jpg",
-    "https://egeninadalari.com/ig/h1/car-kiklad-5.jpg",
-    "https://egeninadalari.com/ig/h1/car-kiklad-6.jpg"
-   ],
-   "caption": "Mikonos, Paros, Naksos ve Santorini tek rotada 🗺️ Gün gün plan ve aradaki feribotlar. İlk Kiklad tatilin için kaydet.\nRotanın tamamı: egeninadalari.com/oneriler\n#kiklad #santorini #mikonos #yunanadaları #adaatlama",
-   "story": {
-    "image_url": "https://egeninadalari.com/ig/h1/story-kiklad.jpg"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "media_id": "18477795289184712",
-   "hikaye_media_id": "18143462740727314"
-  },
-  {
-   "date": "2026-12-10",
-   "time": "19:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h1/ada-rodos.mp4",
-   "caption": "Marmaris'ten 1 saat ⛴️ Surlarla çevrili UNESCO eski şehri, Şövalyeler Sokağı ve Lindos'un beyaz evleri. Türkiye'ye en yakın büyük ada.\nMarmaris ve Fethiye'den feribotlar: egeninadalari.com\n#rodos #marmaris #yunanadaları #kapıdavize #egeadaları",
-   "thumb_offset": 4500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h1/ada-rodos.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "media_id": "18007335270035163",
-   "hikaye_media_id": "17958008157303750"
-  },
-  {
-   "date": "2026-12-11",
-   "time": "09:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h1/sabah-6-rotalar.mp4",
-   "caption": "Rota düşünme, hazırını al 🗺️ Çeşme'den hafta sonu Sakız, Bodrum'dan Onikiada, ilk kez Kiklad… Gün gün planlar ve aradaki feribotlar.\negeninadalari.com/oneriler\n#adaatlama #yunanadaları #kiklad #onikiada #tatilplanı",
-   "thumb_offset": 1500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h1/sabah-6-rotalar.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "media_id": "17967437145251557",
-   "hikaye_media_id": "18444305278196636"
-  },
-  {
-   "date": "2026-12-11",
-   "time": "19:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h1/ada-kos.mp4",
-   "caption": "Bodrum'dan 20 dakika 🚲 Bisikletle gezilen düz yollar, Hipokrat'ın adası, uzun kumsallar. Turgutreis'ten de feribot var.\nBodrum ve Turgutreis hatları: egeninadalari.com\n#istanköy #bodrum #yunanadaları #kapıdavize #egeadaları",
-   "thumb_offset": 4500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h1/ada-kos.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "media_id": "18362297308172635",
-   "hikaye_media_id": "18138008593666616"
-  },
-  {
-   "date": "2026-12-12",
-   "time": "09:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h1/sabah-7-adasayfasi.mp4",
-   "caption": "Her ada için tek sayfada her şey: ne yapılır, nerede yenir, hangi plaja gidilir, oraya nasıl gidilir 📍 61 ada, 61 rehber sayfası.\negeninadalari.com\n#yunanadaları #santorini #gezirehberi #egeadaları #tatil",
-   "thumb_offset": 1500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h1/sabah-7-adasayfasi.mp4"
-   },
-   "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
-  },
-  {
-   "date": "2026-12-12",
-   "time": "19:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h1/ada-naxos.mp4",
-   "caption": "Kikladlar'ın en yeşili ve en büyüğü 🏛️ Limanda dev mermer kapı Portara, dağda Halki ve Apiranthos köyleri, kilometrelerce plaj. Aileler ve yemek severler için ideal.\nNaksos'a nasıl gidilir: egeninadalari.com\n#naksos #kiklad #yunanadaları #egeadaları #gezirehberi",
-   "thumb_offset": 4500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h1/ada-naxos.mp4"
-   },
-   "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
-  }
- ],
- "not": "Saatler Europe/Istanbul. Medya dosyaları egeninadalari.com/ig/h1/ altında (kaynak: src/static/ig/h1/). Durum yalnızca bu dosyada tutulur."
+  "account": "17841450570933833",
+  "connector": "instagram",
+  "timezone": "Europe/Istanbul",
+  "items": [
+    {
+      "date": "2026-12-06",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h1/sabah-1-acilis.mp4",
+      "caption": "Bugüne kadar yapılmış en kapsamlı Yunan adaları ulaşım rehberi burada 🌊 61 ada, 182 feribot hattı, 13 Türk limanı tek haritada. Uçuş arar gibi ada rotası ara. Ücretsiz, Türkçe.\negeninadalari.com (bağlantı profilde)\n#yunanadaları #egeadaları #feribot #kapıdavize #tatil",
+      "thumb_offset": 6500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h1/sabah-1-acilis.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18112780622340257",
+      "hikaye_media_id": "18100083143141995"
+    },
+    {
+      "date": "2026-12-06",
+      "time": "12:30",
+      "type": "carousel",
+      "image_urls": [
+        "https://egeninadalari.com/ig/h1/car-feribot-1.jpg",
+        "https://egeninadalari.com/ig/h1/car-feribot-2.jpg",
+        "https://egeninadalari.com/ig/h1/car-feribot-3.jpg",
+        "https://egeninadalari.com/ig/h1/car-feribot-4.jpg",
+        "https://egeninadalari.com/ig/h1/car-feribot-5.jpg"
+      ],
+      "caption": "13 limandan 18 hat, tek listede 🔖 Yaz planı yapacaksan kaydet. Ayvalık'tan Kaş'a hangi limandan hangi adaya gidilir, yolculuk ne kadar sürer.\nFirmalar ve hat sayfaları: egeninadalari.com/feribot\n#feribot #yunanadaları #kapıdavize #egeadaları #tatil",
+      "story": {
+        "image_url": "https://egeninadalari.com/ig/h1/story-feribot.jpg"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "17979370283940552",
+      "hikaye_media_id": "18136652920792026"
+    },
+    {
+      "date": "2026-12-06",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h1/ada-sakiz.mp4",
+      "caption": "Çeşme'den bir saatten kısa sürede başka bir ülkedesin 🌊 Desenli duvarlı köyler, sakız ağaçları ve limanda balık. Hafta sonu kaçamağı için en yakın Yunan adası.\nÇeşme → Sakız feribotları, süreler ve firmalar: egeninadalari.com (bağlantı profilde)\n#sakız #çeşme #yunanadaları #kapıdavize #egeadaları",
+      "thumb_offset": 4500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h1/ada-sakiz.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18323729539304144",
+      "hikaye_media_id": "18030688619874582"
+    },
+    {
+      "date": "2026-12-07",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h1/sabah-2-planlayici.mp4",
+      "caption": "Çeşme'den Santorini'ye nasıl gidilir? Nereden ve nereye yaz, rotan haritada çizilsin ✈️⛴️ Aktarmalar, süreler, firmalar tek ekranda.\nDene: egeninadalari.com\n#yunanadaları #santorini #çeşme #feribot #adaatlama",
+      "thumb_offset": 1500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h1/sabah-2-planlayici.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18028084268947100",
+      "hikaye_media_id": "18064580927546760"
+    },
+    {
+      "date": "2026-12-07",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h1/ada-santorini.mp4",
+      "caption": "Kalderanın kenarına tünemiş beyaz köyler ve dünyanın en ünlü gün batımı 🌅 Kalabalıktır ama hak eder. Pire'den feribotla 5–12 saat; Naksos ve Paros'la birleştirmek için rotalar sitede.\negeninadalari.com (bağlantı profilde)\n#santorini #kiklad #yunanadaları #egeadaları #gezirehberi",
+      "thumb_offset": 4500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h1/ada-santorini.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18275047783305400",
+      "hikaye_media_id": "18124515800056553"
+    },
+    {
+      "date": "2026-12-08",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h1/sabah-3-kartpostal.mp4",
+      "caption": "Her adanın kendi çizimi, kendi rehberi 🎨 Santorini'nin kalderasından Meis'in renkli limanına 61 adanın hepsi tek sitede.\nHangisi sana göre? egeninadalari.com\n#yunanadaları #egeadaları #kiklad #onikiada #gezirehberi",
+      "thumb_offset": 3500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h1/sabah-3-kartpostal.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18122355275088124",
+      "hikaye_media_id": "18041953295849884"
+    },
+    {
+      "date": "2026-12-08",
+      "time": "12:30",
+      "type": "carousel",
+      "image_urls": [
+        "https://egeninadalari.com/ig/h1/car-vize-1.jpg",
+        "https://egeninadalari.com/ig/h1/car-vize-2.jpg",
+        "https://egeninadalari.com/ig/h1/car-vize-3.jpg",
+        "https://egeninadalari.com/ig/h1/car-vize-4.jpg"
+      ],
+      "caption": "Schengen vizesi olmadan gidebileceğin 12 Yunan adası, en yakın limanlar ve bilmen gereken kurallar 🛂 Program 31 Mart 2026'da bir yıl uzatıldı; yola çıkmadan güncel durumu kontrol et.\nRotanı planla: egeninadalari.com\n#kapıdavize #yunanadaları #schengen #egeadaları #tatil",
+      "story": {
+        "image_url": "https://egeninadalari.com/ig/h1/story-vize.jpg"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18122609954001078",
+      "hikaye_media_id": "17929894089202231"
+    },
+    {
+      "date": "2026-12-08",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h1/ada-midilli.mp4",
+      "caption": "Ayvalık'ın tam karşısı 🫒 Zeytinlikler, taş köyler, uzo ve sardalya; Molivos kalesinden gün batımı. Ayvalık, Dikili, Aliağa ve Akçay'dan feribot var.\nHangi limandan ne kadar sürüyor: egeninadalari.com\n#midilli #ayvalık #yunanadaları #kapıdavize #egeadaları",
+      "thumb_offset": 4500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h1/ada-midilli.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "media_id": "18140838124789984",
+      "hikaye_paylasildi": true,
+      "hikaye_media_id": "18123226609953491"
+    },
+    {
+      "date": "2026-12-09",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h1/sabah-4-limanlar.mp4",
+      "caption": "Ayvalık'tan Kaş'a: hangi limandan hangi adaya gidilir? 🇹🇷→🇬🇷 13 Türk limanından 18 feribot hattı haritada, süreleri ve firmalarıyla.\negeninadalari.com/feribot\n#feribot #yunanadaları #kapıdavize #bodrum #çeşme",
+      "thumb_offset": 1500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h1/sabah-4-limanlar.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18102520040542810",
+      "hikaye_media_id": "17917229256487145"
+    },
+    {
+      "date": "2026-12-09",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h1/ada-mikonos.mp4",
+      "caption": "Yel değirmenleri, denize sarkan Küçük Venedik balkonları ve sabaha kadar süren geceler 🌬️ Pahalı ama enerjisi eşsiz. İkinci gün Delos'a tekne turunu kaçırma.\nMikonos'tan Paros ve Naksos'a feribotlar: egeninadalari.com\n#mikonos #kiklad #yunanadaları #egeadaları #gezirehberi",
+      "thumb_offset": 4500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h1/ada-mikonos.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18157765285546148",
+      "hikaye_media_id": "18121241081011248"
+    },
+    {
+      "date": "2026-12-10",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h1/sabah-5-vize.mp4",
+      "caption": "Schengen vizesi olmadan gidebileceğin 12 Yunan adası 🛂 7 gün, 85 €, girişte ödenir. Hangi adaya hangi limandan gidildiği sitede.\nProgram 31 Mart 2026'da bir yıl uzatıldı; yola çıkmadan güncel durumu kontrol et.\n#kapıdavize #yunanadaları #midilli #rodos #sakız",
+      "thumb_offset": 6000,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h1/sabah-5-vize.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18122971021993974",
+      "hikaye_media_id": "18143631472713887"
+    },
+    {
+      "date": "2026-12-10",
+      "time": "12:30",
+      "type": "carousel",
+      "image_urls": [
+        "https://egeninadalari.com/ig/h1/car-kiklad-1.jpg",
+        "https://egeninadalari.com/ig/h1/car-kiklad-2.jpg",
+        "https://egeninadalari.com/ig/h1/car-kiklad-3.jpg",
+        "https://egeninadalari.com/ig/h1/car-kiklad-4.jpg",
+        "https://egeninadalari.com/ig/h1/car-kiklad-5.jpg",
+        "https://egeninadalari.com/ig/h1/car-kiklad-6.jpg"
+      ],
+      "caption": "Mikonos, Paros, Naksos ve Santorini tek rotada 🗺️ Gün gün plan ve aradaki feribotlar. İlk Kiklad tatilin için kaydet.\nRotanın tamamı: egeninadalari.com/oneriler\n#kiklad #santorini #mikonos #yunanadaları #adaatlama",
+      "story": {
+        "image_url": "https://egeninadalari.com/ig/h1/story-kiklad.jpg"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18477795289184712",
+      "hikaye_media_id": "18143462740727314"
+    },
+    {
+      "date": "2026-12-10",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h1/ada-rodos.mp4",
+      "caption": "Marmaris'ten 1 saat ⛴️ Surlarla çevrili UNESCO eski şehri, Şövalyeler Sokağı ve Lindos'un beyaz evleri. Türkiye'ye en yakın büyük ada.\nMarmaris ve Fethiye'den feribotlar: egeninadalari.com\n#rodos #marmaris #yunanadaları #kapıdavize #egeadaları",
+      "thumb_offset": 4500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h1/ada-rodos.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18007335270035163",
+      "hikaye_media_id": "17958008157303750"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h1/sabah-6-rotalar.mp4",
+      "caption": "Rota düşünme, hazırını al 🗺️ Çeşme'den hafta sonu Sakız, Bodrum'dan Onikiada, ilk kez Kiklad… Gün gün planlar ve aradaki feribotlar.\negeninadalari.com/oneriler\n#adaatlama #yunanadaları #kiklad #onikiada #tatilplanı",
+      "thumb_offset": 1500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h1/sabah-6-rotalar.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "17967437145251557",
+      "hikaye_media_id": "18444305278196636"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h1/ada-kos.mp4",
+      "caption": "Bodrum'dan 20 dakika 🚲 Bisikletle gezilen düz yollar, Hipokrat'ın adası, uzun kumsallar. Turgutreis'ten de feribot var.\nBodrum ve Turgutreis hatları: egeninadalari.com\n#istanköy #bodrum #yunanadaları #kapıdavize #egeadaları",
+      "thumb_offset": 4500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h1/ada-kos.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18362297308172635",
+      "hikaye_media_id": "18138008593666616"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h1/sabah-7-adasayfasi.mp4",
+      "caption": "Her ada için tek sayfada her şey: ne yapılır, nerede yenir, hangi plaja gidilir, oraya nasıl gidilir 📍 61 ada, 61 rehber sayfası.\negeninadalari.com\n#yunanadaları #santorini #gezirehberi #egeadaları #tatil",
+      "thumb_offset": 1500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h1/sabah-7-adasayfasi.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "17888820303627020",
+      "hikaye_media_id": "18005127240042047"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h1/ada-naxos.mp4",
+      "caption": "Kikladlar'ın en yeşili ve en büyüğü 🏛️ Limanda dev mermer kapı Portara, dağda Halki ve Apiranthos köyleri, kilometrelerce plaj. Aileler ve yemek severler için ideal.\nNaksos'a nasıl gidilir: egeninadalari.com\n#naksos #kiklad #yunanadaları #egeadaları #gezirehberi",
+      "thumb_offset": 4500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h1/ada-naxos.mp4"
+      },
+      "onay": true,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    }
+  ],
+  "not": "Saatler Europe/Istanbul. Medya dosyaları egeninadalari.com/ig/h1/ altında (kaynak: src/static/ig/h1/). Durum yalnızca bu dosyada tutulur."
 }
