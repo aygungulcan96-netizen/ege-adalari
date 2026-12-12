@@ -1,0 +1,260 @@
+{
+  "account": "17841450570933833",
+  "connector": "instagram",
+  "timezone": "Europe/Istanbul",
+  "items": [
+    {
+      "date": "2026-12-13",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h2/sabah-kusadasi-mikonos.mp4",
+      "caption": "Kuşadası'ndan Mikonos'a nasıl gidilir? 🇹🇷→🇬🇷 Önce Sisam'a 35 dk – 1,5 sa, oradan Mikonos'a yaklaşık 5 saat. Her ayağın firması, süresi ve sezonu tek ekranda. Not: Mikonos kapıda vize kapsamında değil, Schengen vizesi gerekir.\nKendi rotanı planla: egeninadalari.com (bağlantı profilde)\n#mikonos #kuşadası #sisam #feribot #yunanadaları",
+      "thumb_offset": 1500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h2/sabah-kusadasi-mikonos.mp4"
+      },
+      "onay": false,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    },
+    {
+      "date": "2026-12-13",
+      "time": "12:30",
+      "type": "carousel",
+      "image_urls": [
+        "https://egeninadalari.com/ig/h2/car-kis-1.jpg",
+        "https://egeninadalari.com/ig/h2/car-kis-2.jpg",
+        "https://egeninadalari.com/ig/h2/car-kis-3.jpg",
+        "https://egeninadalari.com/ig/h2/car-kis-4.jpg"
+      ],
+      "caption": "Kışın da Yunan adalarına feribot var ⛴️ Ayvalık'tan Kaş'a, kış tarifesinde çalışan 7 hat; süreleri ve sefer sıklığıyla. Kaydet, kış kaçamağı planlarken lazım olur.\nTüm hatlar ve firmalar: egeninadalari.com/feribot\n#feribot #yunanadaları #kapıdavize #kıştatili #egeadaları",
+      "story": {
+        "image_url": "https://egeninadalari.com/ig/h2/story-kis.jpg"
+      },
+      "onay": false,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    },
+    {
+      "date": "2026-12-13",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h2/ada-sisam.mp4",
+      "caption": "Kuşadası'nın tam karşısı 🏛️ Pisagor'un doğduğu yeşil ve dağlık ada: Pisagorio limanı, antik Eupalinos Tüneli, Potami şelaleleri ve muskat şarabı.\nKuşadası → Sisam feribotları, süreler ve firmalar: egeninadalari.com (bağlantı profilde)\n#sisam #kuşadası #yunanadaları #kapıdavize #egeadaları",
+      "thumb_offset": 4500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h2/ada-sisam.mp4"
+      },
+      "onay": false,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    },
+    {
+      "date": "2026-12-14",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h2/sabah-kas-rodos.mp4",
+      "caption": "Kaş'tan Rodos'a nasıl gidilir? 🇹🇷→🇬🇷 Kaş'tan Meis'e 15–30 dakika, Meis'ten Rodos'a 3 sa 20 dk – 5 sa. Aktarmalı rota, firmalar ve sezonlar tek ekranda.\nKendi rotanı planla: egeninadalari.com (bağlantı profilde)\n#rodos #kaş #meis #feribot #kapıdavize",
+      "thumb_offset": 1500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h2/sabah-kas-rodos.mp4"
+      },
+      "onay": false,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    },
+    {
+      "date": "2026-12-14",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h2/ada-meis.mp4",
+      "caption": "Kaş'ın tam karşısı 🏝️ Renkli liman evleri, Kırmızı Kale ve tekneyle girilen Mavi Mağara. Yunanistan'ın en doğu ucu, Kaş'tan 15–30 dakika.\nKaş → Meis feribotları: egeninadalari.com (bağlantı profilde)\n#meis #kaş #kastellorizo #kapıdavize #yunanadaları",
+      "thumb_offset": 4500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h2/ada-meis.mp4"
+      },
+      "onay": false,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    },
+    {
+      "date": "2026-12-15",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h2/sabah-marmaris-simi.mp4",
+      "caption": "Marmaris'ten Simi'ye nasıl gidilir? 🇹🇷→🇬🇷 Kışın Marmaris'ten Rodos'a 1 saat, Rodos'tan Simi'ye 45 dk – 1 sa 25 dk. 2026 yazında Datça'dan doğrudan sefer de vardı.\nKendi rotanı planla: egeninadalari.com (bağlantı profilde)\n#simi #marmaris #rodos #feribot #kapıdavize",
+      "thumb_offset": 1500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h2/sabah-marmaris-simi.mp4"
+      },
+      "onay": false,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    },
+    {
+      "date": "2026-12-15",
+      "time": "12:30",
+      "type": "carousel",
+      "image_urls": [
+        "https://egeninadalari.com/ig/h2/car-kas-1.jpg",
+        "https://egeninadalari.com/ig/h2/car-kas-2.jpg",
+        "https://egeninadalari.com/ig/h2/car-kas-3.jpg",
+        "https://egeninadalari.com/ig/h2/car-kas-4.jpg",
+        "https://egeninadalari.com/ig/h2/car-kas-5.jpg"
+      ],
+      "caption": "Kaş'tan 5 günde Meis, Rodos ve Simi 🗺️ Gün gün plan ve aradaki feribotlar; dönüş Marmaris'ten. Kaydet, yaz planına ekle.\nRotanın tamamı: egeninadalari.com/oneriler\n#kaş #meis #rodos #simi #adaatlama",
+      "story": {
+        "image_url": "https://egeninadalari.com/ig/h2/story-kas.jpg"
+      },
+      "onay": false,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    },
+    {
+      "date": "2026-12-15",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h2/ada-simi.mp4",
+      "caption": "Datça'nın karşısında 🎨 Renkli neoklasik kaptan konakları, Kali Strata merdivenleri ve Panormitis Manastırı. Ege'nin en fotojenik limanlarından biri. Yazın Datça'dan 45 dakika, yıl boyu Rodos üzerinden.\nSimi'ye nasıl gidilir: egeninadalari.com (bağlantı profilde)\n#simi #symi #datça #kapıdavize #yunanadaları",
+      "thumb_offset": 4500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h2/ada-simi.mp4"
+      },
+      "onay": false,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    },
+    {
+      "date": "2026-12-16",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h2/sabah-cesme-paros.mp4",
+      "caption": "Çeşme'den Paros'a nasıl gidilir? 🇹🇷→🇬🇷 Üç ayak: Çeşme → Sakız → Mikonos → Paros (Mikonos–Paros ayağı Mart–Ekim). Uzun aktarmalarda Atina üzerinden uçak çoğu zaman daha hızlı. Not: Paros kapıda vize kapsamında değil, Schengen vizesi gerekir.\nKendi rotanı planla: egeninadalari.com (bağlantı profilde)\n#paros #çeşme #sakız #mikonos #adaatlama",
+      "thumb_offset": 1500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h2/sabah-cesme-paros.mp4"
+      },
+      "onay": false,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    },
+    {
+      "date": "2026-12-16",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h2/ada-paros.mp4",
+      "caption": "Mikonos'un daha rahat kardeşi ⛵ Naoussa'nın şirin limanı, Lefkes'ten mermer döşeli Bizans yolu ve 10 dakikada Antiparos. Pire'den 3–5 saat.\nParos'a nasıl gidilir: egeninadalari.com (bağlantı profilde)\n#paros #kiklad #yunanadaları #egeadaları #gezirehberi",
+      "thumb_offset": 4500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h2/ada-paros.mp4"
+      },
+      "onay": false,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    },
+    {
+      "date": "2026-12-17",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h2/sabah-fethiye-girit.mp4",
+      "caption": "Fethiye'den Girit'e feribotla nasıl gidilir? 🇹🇷→🇬🇷 Önce Rodos'a 1,5 saat, oradan Girit'e (Kandiye) 11–12 saat; kış tarifesinde Rodos–Girit haftada 2. Not: Girit kapıda vize kapsamında değil, Schengen vizesi gerekir.\nKendi rotanı planla: egeninadalari.com (bağlantı profilde)\n#girit #fethiye #rodos #feribot #yunanadaları",
+      "thumb_offset": 1500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h2/sabah-fethiye-girit.mp4"
+      },
+      "onay": false,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    },
+    {
+      "date": "2026-12-17",
+      "time": "12:30",
+      "type": "carousel",
+      "image_urls": [
+        "https://egeninadalari.com/ig/h2/car-fiyat-1.jpg",
+        "https://egeninadalari.com/ig/h2/car-fiyat-2.jpg",
+        "https://egeninadalari.com/ig/h2/car-fiyat-3.jpg",
+        "https://egeninadalari.com/ig/h2/car-fiyat-4.jpg",
+        "https://egeninadalari.com/ig/h2/car-fiyat-5.jpg"
+      ],
+      "caption": "Türkiye'den adalara feribot bileti ne kadar? 💶 12 hattın tek yön ve gidiş-dönüş yetişkin fiyatları, firmaların kendi sitelerinden (7 Aralık 2026). Kaydet, bütçe yaparken lazım olur.\nHat sayfaları: egeninadalari.com/feribot\n#feribot #biletfiyatları #yunanadaları #kapıdavize #egeadaları",
+      "story": {
+        "image_url": "https://egeninadalari.com/ig/h2/story-fiyat.jpg"
+      },
+      "onay": false,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    },
+    {
+      "date": "2026-12-17",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h2/ada-patmos.mp4",
+      "caption": "Vahiy Mağarası'nın adası 🏰 Tepede kale gibi Aziz Yuhanna Manastırı (UNESCO), beyaz konaklı Hora ve Psili Ammos kumsalı. Sakin ve şık bir ada; 2026 yazında Kuşadası'ndan doğrudan sefer vardı (2 sa 15 dk).\nPatmos'a nasıl gidilir: egeninadalari.com (bağlantı profilde)\n#patmos #kuşadası #onikiada #kapıdavize #yunanadaları",
+      "thumb_offset": 4500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h2/ada-patmos.mp4"
+      },
+      "onay": false,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    },
+    {
+      "date": "2026-12-18",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h2/sabah-cesme-pire.mp4",
+      "caption": "Çeşme'den Atina'ya feribotla ⛴️ Çeşme'den Sakız'a 17 dk – 1 sa, Sakız'dan Pire'ye 8–14,5 saat (günde ~1 sefer). Uçaksız Yunanistan rotası tek ekranda. Not: Atina kapıda vize kapsamında değil, Schengen vizesi gerekir.\nKendi rotanı planla: egeninadalari.com (bağlantı profilde)\n#atina #pire #çeşme #sakız #feribot",
+      "thumb_offset": 1500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h2/sabah-cesme-pire.mp4"
+      },
+      "onay": false,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    },
+    {
+      "date": "2026-12-18",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h2/ada-milos.mp4",
+      "caption": "Ay yüzeyini andıran beyaz kayalar 🌕 Sarakiniko, Kleftiko'nun korsan mağaraları, Klima'nın renkli kayıkhaneleri ve 70'ten fazla plaj. Venüs heykeli burada bulundu.\nMilos'a nasıl gidilir: egeninadalari.com (bağlantı profilde)\n#milos #kiklad #sarakiniko #yunanadaları #egeadaları",
+      "thumb_offset": 4500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h2/ada-milos.mp4"
+      },
+      "onay": false,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    },
+    {
+      "date": "2026-12-19",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h2/sabah-bodrum-kalimnos.mp4",
+      "caption": "Bodrum'dan Kalimnos'a nasıl gidilir? 🇹🇷→🇬🇷 Bodrum'dan İstanköy'e 20–45 dk (yıl boyu), İstanköy'den Kalimnos'a 35 dk – 1 sa 10 dk (günde 1–2). Yazın Turgutreis'ten doğrudan sefer de var.\nKendi rotanı planla: egeninadalari.com (bağlantı profilde)\n#kalimnos #bodrum #istanköy #feribot #kapıdavize",
+      "thumb_offset": 1500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h2/sabah-bodrum-kalimnos.mp4"
+      },
+      "onay": false,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    },
+    {
+      "date": "2026-12-19",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h2/ada-leros.mp4",
+      "caption": "Kalabalıktan uzak 🏰 İtalyan dönemi art deco kasabası Lakki, yel değirmenlerinin üstünde Pandeli Kalesi ve sakin koylar. Yazın Turgutreis'ten 45 dakika.\nLeros'a nasıl gidilir: egeninadalari.com (bağlantı profilde)\n#leros #turgutreis #bodrum #kapıdavize #yunanadaları",
+      "thumb_offset": 4500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h2/ada-leros.mp4"
+      },
+      "onay": false,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    }
+  ],
+  "not": "Saatler Europe/Istanbul. Medya dosyaları egeninadalari.com/ig/h2/ altında (kaynak: src/static/ig/h2/). Durum yalnızca bu dosyada tutulur. Kayıtlar Can onaylayana kadar onay:false."
+}
