@@ -66,8 +66,10 @@
         "video_url": "https://egeninadalari.com/ig/h2/sabah-kas-rodos.mp4"
       },
       "onay": true,
-      "paylasildi": false,
-      "hikaye_paylasildi": false
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18112912658245122",
+      "hikaye_media_id": "18113000498192037"
     },
     {
       "date": "2026-12-14",
