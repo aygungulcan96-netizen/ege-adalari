@@ -82,8 +82,10 @@
         "video_url": "https://egeninadalari.com/ig/h2/ada-meis.mp4"
       },
       "onay": true,
-      "paylasildi": false,
-      "hikaye_paylasildi": false
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18187903819427343",
+      "hikaye_media_id": "18169706071489663"
     },
     {
       "date": "2026-12-15",
