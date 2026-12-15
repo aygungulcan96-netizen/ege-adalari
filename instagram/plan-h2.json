@@ -119,8 +119,10 @@
         "image_url": "https://egeninadalari.com/ig/h2/story-kas.jpg"
       },
       "onay": true,
-      "paylasildi": false,
-      "hikaye_paylasildi": false
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18011962583990752",
+      "hikaye_media_id": "18126383284977560"
     },
     {
       "date": "2026-12-15",
