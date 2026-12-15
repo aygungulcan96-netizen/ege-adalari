@@ -98,8 +98,10 @@
         "video_url": "https://egeninadalari.com/ig/h2/sabah-marmaris-simi.mp4"
       },
       "onay": true,
-      "paylasildi": false,
-      "hikaye_paylasildi": false
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18123580421055482",
+      "hikaye_media_id": "17897167515653691"
     },
     {
       "date": "2026-12-15",
