@@ -167,8 +167,10 @@
         "video_url": "https://egeninadalari.com/ig/h2/ada-paros.mp4"
       },
       "onay": true,
-      "paylasildi": false,
-      "hikaye_paylasildi": false
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "17956121346341936",
+      "hikaye_media_id": "18103170029440339"
     },
     {
       "date": "2026-12-17",
