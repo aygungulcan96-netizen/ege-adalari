@@ -538,8 +538,8 @@ const TRR=[
 ['seferihisar','sisam','yaklaşık 1 sa','İDO','2026\'da 1 Mayıs–Eylül sonu, Vathi limanına; 2027 tarifesi henüz açıklanmadı','','vathysamosport'],
 ['kusadasi','patmos','2 sa 15 dk','İDO','2026\'da 26 Mayıs\'tan itibaren yaz sezonu; 2027 tarifesi henüz açıklanmadı','']
 ];
-// Türk hatlarında yetişkin bilet fiyatı (euro): [tek yön en az, en çok, gidiş-dönüş en az, en çok, araç tek yön]. Kaynak: firmaların kendi siteleri, 7 Aralık 2026.
-const TRP={'cesme-sakiz':[38,40,50,50],'bodrum-kos':[25,25,35,35],'kusadasi-sisam':[37,45,55,60],'ayvalik-midilli':[30,35,40,45,75],'dikili-midilli':[35,35,45,45],'akcay-midilli':[35,35,45,45],'kas-meis':[25,25,30,40],'fethiye-rodos':[45,55,70,80],'turgutreis-leros':[50,50,60,80],'bodrum-leros':[50,50],'seferihisar-sisam':[35,35,45,60],'kusadasi-patmos':[50,50,70,90]};
+// Türk hatlarında yetişkin bilet fiyatı (euro): [tek yön en az, en çok, gidiş-dönüş en az, en çok, araç tek yön]. Kaynak: firmaların kendi siteleri, 17 Aralık 2026.
+const TRP={'cesme-sakiz':[38,40,50,50],'bodrum-kos':[25,25,35,40],'kusadasi-sisam':[37,37,45,55],'ayvalik-midilli':[25,35,40,45,75],'dikili-midilli':[35,35,45,45],'akcay-midilli':[35,35,45,45],'kas-meis':[25,25,30,40],'fethiye-rodos':[60,60,85,85],'turgutreis-leros':[50,50,60,80],'bodrum-leros':[50,50],'seferihisar-sisam':[35,35,45,60],'kusadasi-patmos':[50,50,70,90]};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
 // Kartpostal çizimi
 // Dil uygulama: Türkçe veriyi seçilen dile çevirir (N: names.json[dil], C: dil.json içerikleri)
