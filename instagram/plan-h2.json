@@ -236,8 +236,10 @@
         "video_url": "https://egeninadalari.com/ig/h2/sabah-cesme-pire.mp4"
       },
       "onay": true,
-      "paylasildi": false,
-      "hikaye_paylasildi": false
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18113031592942900",
+      "hikaye_media_id": "18137842739501587"
     },
     {
       "date": "2026-12-18",
