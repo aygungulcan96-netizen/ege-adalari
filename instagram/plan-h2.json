@@ -284,8 +284,10 @@
         "video_url": "https://egeninadalari.com/ig/h2/ada-leros.mp4"
       },
       "onay": true,
-      "paylasildi": false,
-      "hikaye_paylasildi": false
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18121440476015449",
+      "hikaye_media_id": "17980334993942483"
     }
   ],
   "not": "Saatler Europe/Istanbul. Medya dosyaları egeninadalari.com/ig/h2/ altında (kaynak: src/static/ig/h2/). Durum yalnızca bu dosyada tutulur. Can 12 Aralık 2026'da hepsini onayladı."
