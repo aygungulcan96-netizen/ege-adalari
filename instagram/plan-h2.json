@@ -268,8 +268,10 @@
         "video_url": "https://egeninadalari.com/ig/h2/sabah-bodrum-kalimnos.mp4"
       },
       "onay": true,
-      "paylasildi": false,
-      "hikaye_paylasildi": false
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "18137382841818051",
+      "hikaye_media_id": "18123586897974871"
     },
     {
       "date": "2026-12-19",
