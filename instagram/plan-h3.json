@@ -38,8 +38,10 @@
     "image_url": "https://egeninadalari.com/ig/h3/story-vize.jpg"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "17936205600165104",
+   "hikaye_media_id": "18141710284655790"
   },
   {
    "date": "2026-12-20",
