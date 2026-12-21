@@ -70,8 +70,10 @@
     "video_url": "https://egeninadalari.com/ig/h3/uyari-sakiz-atina.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "metricool_id": 477980263,
+   "hikaye_metricool_id": 477980328
   },
   {
    "date": "2026-12-21",
