@@ -125,8 +125,10 @@
     "image_url": "https://egeninadalari.com/ig/h3/story-yakin.jpg"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "metricool_id": 480091631,
+   "hikaye_metricool_id": 480091663
   },
   {
    "date": "2026-12-22",
