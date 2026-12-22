@@ -141,8 +141,10 @@
     "video_url": "https://egeninadalari.com/ig/h3/fiyat-kas-meis.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "metricool_id": 480803289,
+   "hikaye_metricool_id": 480803393
   },
   {
    "date": "2026-12-23",
