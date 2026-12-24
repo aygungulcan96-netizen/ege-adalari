@@ -189,8 +189,10 @@
     "video_url": "https://egeninadalari.com/ig/h3/mevsim-bodrum.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "metricool_id": 483745823,
+   "hikaye_metricool_id": 483745833
   },
   {
    "date": "2026-12-24",
