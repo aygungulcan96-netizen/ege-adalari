@@ -241,8 +241,10 @@
     "video_url": "https://egeninadalari.com/ig/h3/fiyat-fethiye-rodos.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "metricool_id": 485212934,
+   "hikaye_metricool_id": 485212997
   },
   {
    "date": "2026-12-25",
