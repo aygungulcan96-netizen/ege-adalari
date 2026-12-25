@@ -2,7 +2,7 @@
  "account": "17841450570933833",
  "connector": "instagram",
  "timezone": "Europe/Istanbul",
- "not": "Saatler Europe/Istanbul. Medya egeninadalari.com/ig/h4/ altında (kaynak: src/static/ig/h4/). Fotoğraflar canlı/sıcak seçildi ve tools/renk.py ile düzeltildi. Can onaylayana kadar onay:false.",
+ "not": "Saatler Europe/Istanbul. Medya egeninadalari.com/ig/h4/ altında (kaynak: src/static/ig/h4/). Fotoğraflar canlı/sıcak seçildi ve tools/renk.py ile düzeltildi. Can 25 Aralık 2026'da hepsini onayladı.",
  "items": [
   {
    "date": "2026-12-27",
@@ -14,7 +14,7 @@
    "story": {
     "video_url": "https://egeninadalari.com/ig/h4/bilmece-mikonos.mp4"
    },
-   "onay": false,
+   "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
   },
@@ -35,7 +35,7 @@
    "story": {
     "image_url": "https://egeninadalari.com/ig/h4/story-kiklad.jpg"
    },
-   "onay": false,
+   "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
   },
@@ -49,7 +49,7 @@
    "story": {
     "video_url": "https://egeninadalari.com/ig/h4/rota-bodrum-simi.mp4"
    },
-   "onay": false,
+   "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
   },
@@ -63,7 +63,7 @@
    "story": {
     "video_url": "https://egeninadalari.com/ig/h4/fiyat-ayvalik-midilli.mp4"
    },
-   "onay": false,
+   "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
   },
@@ -77,7 +77,7 @@
    "story": {
     "video_url": "https://egeninadalari.com/ig/h4/bilgi-naksos-paros.mp4"
    },
-   "onay": false,
+   "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
   },
@@ -91,7 +91,7 @@
    "story": {
     "video_url": "https://egeninadalari.com/ig/h4/bilmece-milos.mp4"
    },
-   "onay": false,
+   "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
   },
@@ -109,7 +109,7 @@
    "story": {
     "image_url": "https://egeninadalari.com/ig/h4/story-vize12.jpg"
    },
-   "onay": false,
+   "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
   },
@@ -123,7 +123,7 @@
    "story": {
     "video_url": "https://egeninadalari.com/ig/h4/uyari-mikonos-vize.mp4"
    },
-   "onay": false,
+   "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
   },
@@ -137,7 +137,7 @@
    "story": {
     "video_url": "https://egeninadalari.com/ig/h4/liste-rodos-yakin.mp4"
    },
-   "onay": false,
+   "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
   },
@@ -151,7 +151,7 @@
    "story": {
     "video_url": "https://egeninadalari.com/ig/h4/rota-cesme-mikonos.mp4"
    },
-   "onay": false,
+   "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
   },
@@ -165,7 +165,7 @@
    "story": {
     "video_url": "https://egeninadalari.com/ig/h4/bilgi-santorini-kis.mp4"
    },
-   "onay": false,
+   "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
   },
@@ -187,7 +187,7 @@
    "story": {
     "image_url": "https://egeninadalari.com/ig/h4/story-yeniyil.jpg"
    },
-   "onay": false,
+   "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
   },
@@ -201,7 +201,7 @@
    "story": {
     "video_url": "https://egeninadalari.com/ig/h4/kutlama-yeni-yil.mp4"
    },
-   "onay": false,
+   "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
   },
@@ -215,7 +215,7 @@
    "story": {
     "video_url": "https://egeninadalari.com/ig/h4/bilmece-kokkari.mp4"
    },
-   "onay": false,
+   "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
   },
@@ -229,7 +229,7 @@
    "story": {
     "video_url": "https://egeninadalari.com/ig/h4/fiyat-cesme-sakiz.mp4"
    },
-   "onay": false,
+   "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
   },
@@ -243,7 +243,7 @@
    "story": {
     "video_url": "https://egeninadalari.com/ig/h4/mevsim-kikladlar.mp4"
    },
-   "onay": false,
+   "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
   },
@@ -257,7 +257,7 @@
    "story": {
     "video_url": "https://egeninadalari.com/ig/h4/liste-pire-hizli.mp4"
    },
-   "onay": false,
+   "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
   }
