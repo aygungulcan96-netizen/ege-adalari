@@ -1,0 +1,265 @@
+{
+ "account": "17841450570933833",
+ "connector": "instagram",
+ "timezone": "Europe/Istanbul",
+ "not": "Saatler Europe/Istanbul. Medya egeninadalari.com/ig/h4/ altında (kaynak: src/static/ig/h4/). Fotoğraflar canlı/sıcak seçildi ve tools/renk.py ile düzeltildi. Can onaylayana kadar onay:false.",
+ "items": [
+  {
+   "date": "2026-12-27",
+   "time": "09:30",
+   "type": "reel",
+   "video_url": "https://egeninadalari.com/ig/h4/bilmece-mikonos.mp4",
+   "caption": "Bu hangi ada? 👀 Cevabı yoruma yaz, sonra videonun sonuna bak. İpucu: Sakız'dan feribotla yaklaşık 9 saat.\nTürkiye'den aktarmalı rotası: egeninadalari.com\n#mikonos #mykonos #çeşme #yunanadaları #feribot #egeadaları #kikladlar",
+   "thumb_offset": 6000,
+   "story": {
+    "video_url": "https://egeninadalari.com/ig/h4/bilmece-mikonos.mp4"
+   },
+   "onay": false,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
+  },
+  {
+   "date": "2026-12-27",
+   "time": "12:30",
+   "type": "carousel",
+   "image_urls": [
+    "https://egeninadalari.com/ig/h4/car-kiklad-1.jpg",
+    "https://egeninadalari.com/ig/h4/car-kiklad-2.jpg",
+    "https://egeninadalari.com/ig/h4/car-kiklad-3.jpg",
+    "https://egeninadalari.com/ig/h4/car-kiklad-4.jpg",
+    "https://egeninadalari.com/ig/h4/car-kiklad-5.jpg",
+    "https://egeninadalari.com/ig/h4/car-kiklad-6.jpg",
+    "https://egeninadalari.com/ig/h4/car-kiklad-7.jpg"
+   ],
+   "caption": "Türkiye'den aktarmayla gidilen 5 Kiklad adası: Mikonos, Santorini, Naksos, Paros, Milos. Önce Türk limanından adaya, oradan Pire'ye, Pire'den Kikladlar'a. Not: aktarmalı rotalarda kapıda vize yetmez, Schengen vizesi gerekir.\nHer ayak tek ekranda: egeninadalari.com\n#mikonos #santorini #naksos #paros #milos #yunanadaları #feribot #egeadaları #kikladlar",
+   "story": {
+    "image_url": "https://egeninadalari.com/ig/h4/story-kiklad.jpg"
+   },
+   "onay": false,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
+  },
+  {
+   "date": "2026-12-27",
+   "time": "19:30",
+   "type": "reel",
+   "video_url": "https://egeninadalari.com/ig/h4/rota-bodrum-simi.mp4",
+   "caption": "Bodrum'dan Simi'ye kışın da gidilir: önce İstanköy'e 20–45 dk, oradan Simi'ye 1 sa 20 dk – 5 sa 25 dk (kışın günde ~1 sefer). Not: aktarmalı rotalarda kapıda vize yetmez, Schengen vizesi gerekir.\nKendi rotanı planla: egeninadalari.com\n#simi #bodrum #istanköy #yunanadaları #feribot #egeadaları #kikladlar",
+   "thumb_offset": 6500,
+   "story": {
+    "video_url": "https://egeninadalari.com/ig/h4/rota-bodrum-simi.mp4"
+   },
+   "onay": false,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
+  },
+  {
+   "date": "2026-12-28",
+   "time": "09:30",
+   "type": "reel",
+   "video_url": "https://egeninadalari.com/ig/h4/fiyat-ayvalik-midilli.mp4",
+   "caption": "Ayvalık'tan Midilli'ye feribot kaç €? Tek yön 25–35 €, gidiş-dönüş 40–45 €. Yolculuk 40 dk – 1,5 saat, yıl boyu sefer var. Fiyatlar firmaların kendi sitelerinden, 17 Aralık 2026.\nTüm hatlar: egeninadalari.com\n#midilli #ayvalık #lesvos #yunanadaları #feribot #egeadaları #kikladlar",
+   "thumb_offset": 3500,
+   "story": {
+    "video_url": "https://egeninadalari.com/ig/h4/fiyat-ayvalik-midilli.mp4"
+   },
+   "onay": false,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
+  },
+  {
+   "date": "2026-12-28",
+   "time": "19:30",
+   "type": "reel",
+   "video_url": "https://egeninadalari.com/ig/h4/bilgi-naksos-paros.mp4",
+   "caption": "Naksos ile Paros arası feribotla 25 dk – 1 sa 10 dk. Kışın günde ~2, yazın 4–5 sefer var; tek tatilde iki ada. Pire'den ikisine de 3–6,5 saat.\nAktarmalı rotalar: egeninadalari.com\n#naksos #paros #naxos #yunanadaları #feribot #egeadaları #kikladlar",
+   "thumb_offset": 6000,
+   "story": {
+    "video_url": "https://egeninadalari.com/ig/h4/bilgi-naksos-paros.mp4"
+   },
+   "onay": false,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
+  },
+  {
+   "date": "2026-12-29",
+   "time": "09:30",
+   "type": "reel",
+   "video_url": "https://egeninadalari.com/ig/h4/bilmece-milos.mp4",
+   "caption": "Bu hangi ada? 👀 Cevabı yoruma yaz, sonra videonun sonuna bak. İpucu: renkli kapılı balıkçı evleri, Pire'den 3,5 – 7 saat.\nTürkiye'den aktarmalı rotası: egeninadalari.com\n#milos #klima #yunanadaları #feribot #egeadaları #kikladlar",
+   "thumb_offset": 6000,
+   "story": {
+    "video_url": "https://egeninadalari.com/ig/h4/bilmece-milos.mp4"
+   },
+   "onay": false,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
+  },
+  {
+   "date": "2026-12-29",
+   "time": "12:30",
+   "type": "carousel",
+   "image_urls": [
+    "https://egeninadalari.com/ig/h4/car-vize12-1.jpg",
+    "https://egeninadalari.com/ig/h4/car-vize12-2.jpg",
+    "https://egeninadalari.com/ig/h4/car-vize12-3.jpg",
+    "https://egeninadalari.com/ig/h4/car-vize12-4.jpg"
+   ],
+   "caption": "Kapıda vizeyle gidilen 12 ada ve Türkiye'den hangi limandan gidildiği. Limni ve Semadirek de kapsamda ama Türk limanından doğrudan feribot yok. Kural: tek giriş, en fazla 7 gün, 85 €, yalnızca girdiğin ada.\nRehber: egeninadalari.com/rehber\n#kapıdavize #midilli #sakız #rodos #meis #yunanadaları",
+   "story": {
+    "image_url": "https://egeninadalari.com/ig/h4/story-vize12.jpg"
+   },
+   "onay": false,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
+  },
+  {
+   "date": "2026-12-29",
+   "time": "19:30",
+   "type": "reel",
+   "video_url": "https://egeninadalari.com/ig/h4/uyari-mikonos-vize.mp4",
+   "caption": "Kapıda vizeyle Mikonos'a gidilir mi? Hayır. Mikonos kapıda vize kapsamındaki 12 adadan biri değil; Kikladlar için Schengen vizesi gerekir.\nKapıda vize rehberi: egeninadalari.com/rehber\n#mikonos #kapıdavize #yunanadaları #feribot #egeadaları #kikladlar",
+   "thumb_offset": 3000,
+   "story": {
+    "video_url": "https://egeninadalari.com/ig/h4/uyari-mikonos-vize.mp4"
+   },
+   "onay": false,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
+  },
+  {
+   "date": "2026-12-30",
+   "time": "09:30",
+   "type": "reel",
+   "video_url": "https://egeninadalari.com/ig/h4/liste-rodos-yakin.mp4",
+   "caption": "Rodos'tan feribotla en yakın 3 ada: Simi 45 dk – 1,5 sa, İstanköy 2 – 6 sa, Meis 3 sa 20 dk – 5 sa. Not: aktarmalı rotalarda kapıda vize yetmez, Schengen vizesi gerekir.\nTüm hatlar: egeninadalari.com\n#rodos #simi #istanköy #meis #yunanadaları #feribot #egeadaları #kikladlar",
+   "thumb_offset": 7000,
+   "story": {
+    "video_url": "https://egeninadalari.com/ig/h4/liste-rodos-yakin.mp4"
+   },
+   "onay": false,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
+  },
+  {
+   "date": "2026-12-30",
+   "time": "19:30",
+   "type": "reel",
+   "video_url": "https://egeninadalari.com/ig/h4/rota-cesme-mikonos.mp4",
+   "caption": "Çeşme'den Mikonos'a deniz yoluyla: önce Sakız'a 17 dk – 1 sa, oradan Mikonos'a yaklaşık 9 saat (kışın haftada ~2 sefer). Not: aktarmalı rotalarda kapıda vize yetmez, Schengen vizesi gerekir.\nKendi rotanı planla: egeninadalari.com\n#mikonos #çeşme #sakız #yunanadaları #feribot #egeadaları #kikladlar",
+   "thumb_offset": 6500,
+   "story": {
+    "video_url": "https://egeninadalari.com/ig/h4/rota-cesme-mikonos.mp4"
+   },
+   "onay": false,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
+  },
+  {
+   "date": "2026-12-31",
+   "time": "09:30",
+   "type": "reel",
+   "video_url": "https://egeninadalari.com/ig/h4/bilgi-santorini-kis.mp4",
+   "caption": "Santorini'ye kışın da feribot var: Pire'den 5–12 saat, kışın günde ~2, yazın ~6 sefer. Türkiye'den aktarmalı gidilir, Schengen vizesi gerekir.\nAktarmalı rotalar: egeninadalari.com\n#santorini #oia #pire #yunanadaları #feribot #egeadaları #kikladlar",
+   "thumb_offset": 6000,
+   "story": {
+    "video_url": "https://egeninadalari.com/ig/h4/bilgi-santorini-kis.mp4"
+   },
+   "onay": false,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
+  },
+  {
+   "date": "2026-12-31",
+   "time": "12:30",
+   "type": "carousel",
+   "image_urls": [
+    "https://egeninadalari.com/ig/h4/car-yeniyil-1.jpg",
+    "https://egeninadalari.com/ig/h4/car-yeniyil-2.jpg",
+    "https://egeninadalari.com/ig/h4/car-yeniyil-3.jpg",
+    "https://egeninadalari.com/ig/h4/car-yeniyil-4.jpg",
+    "https://egeninadalari.com/ig/h4/car-yeniyil-5.jpg",
+    "https://egeninadalari.com/ig/h4/car-yeniyil-6.jpg",
+    "https://egeninadalari.com/ig/h4/car-yeniyil-7.jpg",
+    "https://egeninadalari.com/ig/h4/car-yeniyil-8.jpg"
+   ],
+   "caption": "2027'de gidilecek 6 ada ve Türkiye'den nasıl gidilir: Simi, Milos, Paros, Naksos, Sisam, Rodos. Senin listende hangi ada var? Yorumlara yaz.\nBütün rotalar: egeninadalari.com\n#yeniyıl #2027 #simi #milos #paros #naksos #sisam #rodos",
+   "story": {
+    "image_url": "https://egeninadalari.com/ig/h4/story-yeniyil.jpg"
+   },
+   "onay": false,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
+  },
+  {
+   "date": "2026-12-31",
+   "time": "19:30",
+   "type": "reel",
+   "video_url": "https://egeninadalari.com/ig/h4/kutlama-yeni-yil.mp4",
+   "caption": "İyi yıllar! 🎉 Bu yıl bizi takip ettiğin için teşekkürler. 2027'de hangi adaya gitmek istiyorsun? Yorumlara yaz, rotasını birlikte çıkaralım.\negeninadalari.com\n#iyiyıllar #yeniyıl #santorini #yunanadaları #feribot #egeadaları #kikladlar",
+   "thumb_offset": 6000,
+   "story": {
+    "video_url": "https://egeninadalari.com/ig/h4/kutlama-yeni-yil.mp4"
+   },
+   "onay": false,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
+  },
+  {
+   "date": "2027-01-01",
+   "time": "09:30",
+   "type": "reel",
+   "video_url": "https://egeninadalari.com/ig/h4/bilmece-kokkari.mp4",
+   "caption": "Bu hangi ada? 👀 Cevabı yoruma yaz, sonra videonun sonuna bak. İpucu: Kuşadası'ndan feribotla 35 dk – 1,5 saat.\nTürk limanından adaya bütün rotalar: egeninadalari.com\n#sisam #samos #kokkari #kuşadası #yunanadaları #feribot #egeadaları #kikladlar",
+   "thumb_offset": 6000,
+   "story": {
+    "video_url": "https://egeninadalari.com/ig/h4/bilmece-kokkari.mp4"
+   },
+   "onay": false,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
+  },
+  {
+   "date": "2027-01-01",
+   "time": "19:30",
+   "type": "reel",
+   "video_url": "https://egeninadalari.com/ig/h4/fiyat-cesme-sakiz.mp4",
+   "caption": "Çeşme'den Sakız'a feribot kaç €? Tek yön 38–40 €, gidiş-dönüş 50 €. Yolculuk 17 dk – 1 saat, kışın haftada 3–4 sefer. Fiyatlar firmaların kendi sitelerinden, 17 Aralık 2026.\nTüm hatlar: egeninadalari.com\n#sakız #çeşme #chios #yunanadaları #feribot #egeadaları #kikladlar",
+   "thumb_offset": 3500,
+   "story": {
+    "video_url": "https://egeninadalari.com/ig/h4/fiyat-cesme-sakiz.mp4"
+   },
+   "onay": false,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
+  },
+  {
+   "date": "2027-01-02",
+   "time": "09:30",
+   "type": "reel",
+   "video_url": "https://egeninadalari.com/ig/h4/mevsim-kikladlar.mp4",
+   "caption": "Pire'den Kikladlar'a günde kaç sefer? Kışın Mikonos ~1, Santorini ~2, Naksos ve Paros 1–2. Yazın Mikonos ~3, Santorini ~6, Naksos 5–6, Paros 4–5.\nAktarmalı rotalar: egeninadalari.com\n#mikonos #santorini #naksos #paros #yunanadaları #feribot #egeadaları #kikladlar",
+   "thumb_offset": 6000,
+   "story": {
+    "video_url": "https://egeninadalari.com/ig/h4/mevsim-kikladlar.mp4"
+   },
+   "onay": false,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
+  },
+  {
+   "date": "2027-01-02",
+   "time": "19:30",
+   "type": "reel",
+   "video_url": "https://egeninadalari.com/ig/h4/liste-pire-hizli.mp4",
+   "caption": "Pire'den en hızlı varılan Kiklad adaları: Mikonos 2 sa 45 dk, Paros 3 sa 10 dk, Milos 3 sa 25 dk, Naksos 3 sa 35 dk, Santorini 5 sa 5 dk (en hızlı seferler).\nKendi rotanı planla: egeninadalari.com\n#pire #mikonos #paros #milos #naksos #santorini #yunanadaları #feribot #egeadaları #kikladlar",
+   "thumb_offset": 7000,
+   "story": {
+    "video_url": "https://egeninadalari.com/ig/h4/liste-pire-hizli.mp4"
+   },
+   "onay": false,
+   "paylasildi": false,
+   "hikaye_paylasildi": false
+  }
+ ]
+}
