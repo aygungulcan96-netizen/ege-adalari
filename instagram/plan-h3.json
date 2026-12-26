@@ -225,10 +225,11 @@
     "video_url": "https://egeninadalari.com/ig/h3/bilgi-sakiz-pire.mp4"
    },
    "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false,
    "metricool_id": 484461118,
-   "hikaye_metricool_id": 484461263
+   "hikaye_metricool_id": 484461263,
+   "hata": "Metricool hesap limiti doldu (You have reached your Metricool account limit); Instagram'a çıkmadı"
   },
   {
    "date": "2026-12-25",
@@ -241,10 +242,11 @@
     "video_url": "https://egeninadalari.com/ig/h3/fiyat-fethiye-rodos.mp4"
    },
    "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false,
    "metricool_id": 485212934,
-   "hikaye_metricool_id": 485212997
+   "hikaye_metricool_id": 485212997,
+   "hata": "Metricool hesap limiti doldu (You have reached your Metricool account limit); Instagram'a çıkmadı"
   },
   {
    "date": "2026-12-25",
@@ -257,10 +259,11 @@
     "video_url": "https://egeninadalari.com/ig/h3/bilmece-portara.mp4"
    },
    "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false,
    "metricool_id": 485717793,
-   "hikaye_metricool_id": 485717937
+   "hikaye_metricool_id": 485717937,
+   "hata": "Metricool hesap limiti doldu (You have reached your Metricool account limit); Instagram'a çıkmadı"
   },
   {
    "date": "2026-12-26",
@@ -273,10 +276,11 @@
     "video_url": "https://egeninadalari.com/ig/h3/liste-ucuz-3.mp4"
    },
    "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false,
    "metricool_id": 486412237,
-   "hikaye_metricool_id": 486412314
+   "hikaye_metricool_id": 486412314,
+   "hata": "Metricool hesap limiti doldu (You have reached your Metricool account limit); Instagram'a çıkmadı"
   },
   {
    "date": "2026-12-26",
