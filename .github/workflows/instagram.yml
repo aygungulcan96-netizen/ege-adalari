@@ -1,0 +1,41 @@
+name: instagram
+# Plan dosyalarındaki onaylı gönderileri saati gelince paylaşır (Instagram API).
+on:
+  schedule:
+    - cron: '35 6,9,16 * * *'    # 09:35 / 12:35 / 19:35 İstanbul
+    - cron: '20 7,10,17 * * *'   # gecikmeye karşı ikinci deneme
+    - cron: '7 3 * * 1'          # pazartesi: anahtarı yenile
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: 'check | run | refresh'
+        default: check
+permissions:
+  contents: write
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+jobs:
+  ig:
+    runs-on: ubuntu-latest
+    if: ${{ vars.IG_DISABLED != 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: komut
+        id: c
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "cmd=${{ inputs.cmd }}" >> $GITHUB_OUTPUT;
+          elif [ "${{ github.event.schedule }}" = "7 3 * * 1" ]; then echo "cmd=refresh" >> $GITHUB_OUTPUT;
+          else echo "cmd=run" >> $GITHUB_OUTPUT; fi
+      - name: paylaş
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 tools/ig/publish.py ${{ steps.c.outputs.cmd }}
+      - name: kaydet
+        if: always()
+        run: |
+          git add instagram/ || true
+          if ! git diff --cached --quiet; then
+            git -c user.name='ege-instagram' -c user.email='actions@users.noreply.github.com' commit -qm "Instagram: paylaşım durumu (${{ steps.c.outputs.cmd }})"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi
