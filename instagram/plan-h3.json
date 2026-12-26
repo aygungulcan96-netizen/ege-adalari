@@ -1,294 +1,296 @@
 {
- "account": "17841450570933833",
- "connector": "instagram",
- "timezone": "Europe/Istanbul",
- "not": "Saatler Europe/Istanbul. Medya dosyaları egeninadalari.com/ig/h3/ altında (kaynak: src/static/ig/h3/). Durum yalnızca bu dosyada tutulur. Fiyatlar 17 Aralık 2026'da firmaların kendi sitelerinden doğrulandı. Can 17 Aralık 2026'da hepsini onayladı.",
- "items": [
-  {
-   "date": "2026-12-20",
-   "time": "09:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h3/bilmece-molivos.mp4",
-   "caption": "Bu hangi ada? 👀 Cevabı yoruma yaz, sonra videonun sonuna bak. İpucu: Ayvalık'tan feribotla 40 dakika – 1,5 saat.\nTürk limanından adaya bütün rotalar: egeninadalari.com (bağlantı profilde)\n#midilli #ayvalık #molivos #yunanadaları #feribot #egeadaları #kapıdavize",
-   "thumb_offset": 6000,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h3/bilmece-molivos.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "media_id": "17997080286120345",
-   "hikaye_media_id": "18082509875767771"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "12:30",
-   "type": "carousel",
-   "image_urls": [
-    "https://egeninadalari.com/ig/h3/car-vize-1.jpg",
-    "https://egeninadalari.com/ig/h3/car-vize-2.jpg",
-    "https://egeninadalari.com/ig/h3/car-vize-3.jpg",
-    "https://egeninadalari.com/ig/h3/car-vize-4.jpg",
-    "https://egeninadalari.com/ig/h3/car-vize-5.jpg",
-    "https://egeninadalari.com/ig/h3/car-vize-6.jpg",
-    "https://egeninadalari.com/ig/h3/car-vize-7.jpg"
-   ],
-   "caption": "Kapıda vizede en sık yapılan 5 hata 📌 Ada değiştirmek, uçakla gitmek, son güne bırakmak, eski pasaport ve çocuğun başvurusunu unutmak. Kaydet, gitmeden önce bir daha bak.\nAdım adım rehber: egeninadalari.com/rehber\n#kapıdavize #rodos #sakız #midilli #yunanadaları",
-   "story": {
-    "image_url": "https://egeninadalari.com/ig/h3/story-vize.jpg"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "media_id": "17936205600165104",
-   "hikaye_media_id": "18141710284655790"
-  },
-  {
-   "date": "2026-12-20",
-   "time": "19:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h3/fiyat-bodrum-istankoy.mp4",
-   "caption": "Bodrum'dan İstanköy'e feribot kaç €? Tek yön 25 €, gidiş-dönüş 35–40 €. Yolculuk 20–45 dakika, kışın da günde 1–2 sefer var. Fiyatlar firmaların kendi sitelerinden, 17 Aralık 2026.\nTüm hatlar: egeninadalari.com\n#istanköy #kos #bodrum #yunanadaları #feribot #egeadaları #kapıdavize",
-   "thumb_offset": 3500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h3/fiyat-bodrum-istankoy.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "metricool_id": 477198718,
-   "hikaye_metricool_id": 477198810
-  },
-  {
-   "date": "2026-12-21",
-   "time": "09:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h3/uyari-sakiz-atina.mp4",
-   "caption": "Kapıda vizeyle Sakız'dan Atina'ya geçilir mi? Hayır. Kapıda vize yalnızca girdiğin adada geçerli; en fazla 7 gün, 2026 ücreti 85 €. Atina ya da başka ada için Schengen vizesi gerekir.\nRehber ve rotalar: egeninadalari.com\n#sakız #çeşme #atina #yunanadaları #feribot #egeadaları #kapıdavize",
-   "thumb_offset": 3000,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h3/uyari-sakiz-atina.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "metricool_id": 477980263,
-   "hikaye_metricool_id": 477980328
-  },
-  {
-   "date": "2026-12-21",
-   "time": "19:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h3/bilgi-sisam-limanlar.mp4",
-   "caption": "Sisam'ın iki feribot limanı var: kuzeydoğuda Vathi, güneydoğuda Pisagorio. Kuşadası hattında yaz tarifesinde ikisine de sefer var; bilet alırken iniş limanına bak.\nHangi hat hangi limana iniyor: egeninadalari.com\n#sisam #samos #kuşadası #yunanadaları #feribot #egeadaları #kapıdavize",
-   "thumb_offset": 5500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h3/bilgi-sisam-limanlar.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "metricool_id": 478872570,
-   "hikaye_metricool_id": 478872725
-  },
-  {
-   "date": "2026-12-22",
-   "time": "09:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h3/liste-bodrum-1saat.mp4",
-   "caption": "Bodrum'dan 1 saatte varılan 3 ada ⛴ İstanköy 20–45 dk (yıl boyu), Leros 45 dk ve Kalimnos yaklaşık 1 saat (yazın, Turgutreis'ten). Kaydet, yaz planına lazım olur.\nTüm hatlar: egeninadalari.com\n#bodrum #turgutreis #istanköy #leros #kalimnos #yunanadaları #feribot #egeadaları #kapıdavize",
-   "thumb_offset": 6000,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h3/liste-bodrum-1saat.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "metricool_id": 479882318,
-   "hikaye_metricool_id": 479882331
-  },
-  {
-   "date": "2026-12-22",
-   "time": "12:30",
-   "type": "carousel",
-   "image_urls": [
-    "https://egeninadalari.com/ig/h3/car-yakin-1.jpg",
-    "https://egeninadalari.com/ig/h3/car-yakin-2.jpg",
-    "https://egeninadalari.com/ig/h3/car-yakin-3.jpg",
-    "https://egeninadalari.com/ig/h3/car-yakin-4.jpg",
-    "https://egeninadalari.com/ig/h3/car-yakin-5.jpg",
-    "https://egeninadalari.com/ig/h3/car-yakin-6.jpg",
-    "https://egeninadalari.com/ig/h3/car-yakin-7.jpg"
-   ],
-   "caption": "Türkiye'den feribotla en hızlı varılan 5 ada: Meis 15–30 dk, Sakız 17 dk – 1 sa, İstanköy 20–45 dk, Midilli 30–40 dk, Sisam 35 dk – 1,5 sa. Hepsi kapıda vize kapsamında.\nSefer günleri ve firmalar: egeninadalari.com\n#meis #sakız #istanköy #midilli #sisam #yunanadaları",
-   "story": {
-    "image_url": "https://egeninadalari.com/ig/h3/story-yakin.jpg"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "metricool_id": 480091631,
-   "hikaye_metricool_id": 480091663
-  },
-  {
-   "date": "2026-12-22",
-   "time": "19:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h3/fiyat-kas-meis.mp4",
-   "caption": "Kaş'tan Meis'e feribot kaç €? Tek yön 25 €, gidiş-dönüş 30–40 €. Yolculuk 15–30 dakika, yıl boyu sefer var. Fiyatlar firmaların kendi sitelerinden, 17 Aralık 2026.\nTüm hatlar: egeninadalari.com\n#meis #kaş #kastellorizo #yunanadaları #feribot #egeadaları #kapıdavize",
-   "thumb_offset": 3500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h3/fiyat-kas-meis.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "metricool_id": 480803289,
-   "hikaye_metricool_id": 480803393
-  },
-  {
-   "date": "2026-12-23",
-   "time": "09:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h3/bilmece-lindos.mp4",
-   "caption": "Bu hangi ada? 👀 Cevabı yoruma yaz, sonra videonun sonuna bak. İpucu: Marmaris'ten feribotla yaklaşık 1 saat.\nTürk limanından adaya bütün rotalar: egeninadalari.com\n#rodos #lindos #marmaris #yunanadaları #feribot #egeadaları #kapıdavize",
-   "thumb_offset": 6000,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h3/bilmece-lindos.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "metricool_id": 481830288,
-   "hikaye_metricool_id": 481830362
-  },
-  {
-   "date": "2026-12-23",
-   "time": "19:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h3/rota-ayvalik-pire.mp4",
-   "caption": "Ayvalık'tan Atina'ya deniz yoluyla: önce Midilli'ye 40 dk – 1,5 sa, oradan Pire'ye 12–17 saat (günde ~1 sefer). Not: Pire için kapıda vize yetmez, Schengen vizesi gerekir.\nKendi rotanı planla: egeninadalari.com\n#ayvalık #midilli #pire #atina #yunanadaları #feribot #egeadaları #kapıdavize",
-   "thumb_offset": 6500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h3/rota-ayvalik-pire.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "metricool_id": 482721437,
-   "hikaye_metricool_id": 482721603
-  },
-  {
-   "date": "2026-12-24",
-   "time": "09:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h3/mevsim-bodrum.mp4",
-   "caption": "Bodrum'dan kışın ve yazın hangi adaya feribot var? Kışın İstanköy (günde 1–2 sefer). Yazın İstanköy'e ek olarak Turgutreis'ten Leros ve Kalimnos. 2027 yaz tarifeleri henüz açıklanmadı.\nTüm hatlar: egeninadalari.com\n#bodrum #turgutreis #istanköy #leros #kalimnos #yunanadaları #feribot #egeadaları #kapıdavize",
-   "thumb_offset": 6000,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h3/mevsim-bodrum.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "metricool_id": 483745823,
-   "hikaye_metricool_id": 483745833
-  },
-  {
-   "date": "2026-12-24",
-   "time": "12:30",
-   "type": "carousel",
-   "image_urls": [
-    "https://egeninadalari.com/ig/h3/car-yilbasi-1.jpg",
-    "https://egeninadalari.com/ig/h3/car-yilbasi-2.jpg",
-    "https://egeninadalari.com/ig/h3/car-yilbasi-3.jpg",
-    "https://egeninadalari.com/ig/h3/car-yilbasi-4.jpg"
-   ],
-   "caption": "Yılbaşında da feribot var 🎄⛴ Kaş–Meis ve Bodrum–İstanköy 25 €, Ayvalık–Midilli 25–35 €, Çeşme–Sakız 38–40 €, Fethiye–Rodos 60 € (tek yön). Kışın sefer günleri seyrek; tarihi firmanın sitesinden kontrol et.\nTüm hatlar: egeninadalari.com/feribot\n#yılbaşı #kıştatili #kapıdavize #feribot #yunanadaları",
-   "story": {
-    "image_url": "https://egeninadalari.com/ig/h3/story-yilbasi.jpg"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "metricool_id": 483916564,
-   "hikaye_metricool_id": 483916704
-  },
-  {
-   "date": "2026-12-24",
-   "time": "19:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h3/bilgi-sakiz-pire.mp4",
-   "caption": "Sakız'dan Pire'ye yıl boyu feribot var: 8 – 14,5 saat, günde ~1 sefer (Blue Star, Hellenic Seaways). Çeşme'den Sakız'a 17 dk – 1 sa. Pire için Schengen vizesi gerekir.\nAktarmalı rotalar: egeninadalari.com\n#sakız #çeşme #pire #atina #yunanadaları #feribot #egeadaları #kapıdavize",
-   "thumb_offset": 6000,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h3/bilgi-sakiz-pire.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "metricool_id": 484461118,
-   "hikaye_metricool_id": 484461263
-  },
-  {
-   "date": "2026-12-25",
-   "time": "09:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h3/fiyat-fethiye-rodos.mp4",
-   "caption": "Fethiye'den Rodos'a feribot kaç €? Tek yön 60 €, gidiş-dönüş 85 €. Yolculuk 1 saat 30 dakika, kışın haftada 3 sefer. Fiyatlar firmanın kendi sitesinden, 17 Aralık 2026.\nTüm hatlar: egeninadalari.com\n#rodos #fethiye #yunanadaları #feribot #egeadaları #kapıdavize",
-   "thumb_offset": 3500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h3/fiyat-fethiye-rodos.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "metricool_id": 485212934,
-   "hikaye_metricool_id": 485212997
-  },
-  {
-   "date": "2026-12-25",
-   "time": "19:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h3/bilmece-portara.mp4",
-   "caption": "Bu hangi ada? 👀 Cevabı yoruma yaz, sonra videonun sonuna bak. İpucu: Kikladlar'ın en büyük adası.\nTürkiye'den aktarmalı rotası: egeninadalari.com\n#naksos #naxos #kikladlar #yunanadaları #feribot #egeadaları #kapıdavize",
-   "thumb_offset": 6000,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h3/bilmece-portara.mp4"
-   },
-   "onay": true,
-   "paylasildi": true,
-   "hikaye_paylasildi": true,
-   "metricool_id": 485717793,
-   "hikaye_metricool_id": 485717937
-  },
-  {
-   "date": "2026-12-26",
-   "time": "09:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h3/liste-ucuz-3.mp4",
-   "caption": "Gidiş-dönüşte en ucuz 3 hat 💸 Kaş–Meis 30 €, Bodrum–İstanköy 35 €, Ayvalık–Midilli 40 €. Kampanyasız yetişkin fiyatları, firmaların kendi sitelerinden (17 Aralık 2026).\nTüm hatlar: egeninadalari.com\n#meis #istanköy #midilli #yunanadaları #feribot #egeadaları #kapıdavize",
-   "thumb_offset": 7000,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h3/liste-ucuz-3.mp4"
-   },
-   "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
-  },
-  {
-   "date": "2026-12-26",
-   "time": "19:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h3/uyari-yaz-hatlari.mp4",
-   "caption": "Bu hatlar kışın çalışmıyor ⚠️ Dikili–Midilli, Datça–Simi, Turgutreis–Leros/Kalimnos, Seferihisar–Sisam ve Kuşadası–Patmos yalnızca yaz sezonunda. 2027 tarifeleri henüz açıklanmadı.\nKışın çalışan hatlar: egeninadalari.com/feribot\n#simi #datça #dikili #feribot #yunanadaları #feribot #egeadaları #kapıdavize",
-   "thumb_offset": 7000,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h3/uyari-yaz-hatlari.mp4"
-   },
-   "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
-  }
- ]
+  "account": "17841450570933833",
+  "connector": "instagram",
+  "timezone": "Europe/Istanbul",
+  "not": "Saatler Europe/Istanbul. Medya dosyaları egeninadalari.com/ig/h3/ altında (kaynak: src/static/ig/h3/). Durum yalnızca bu dosyada tutulur. Fiyatlar 17 Aralık 2026'da firmaların kendi sitelerinden doğrulandı. Can 17 Aralık 2026'da hepsini onayladı.",
+  "items": [
+    {
+      "date": "2026-12-20",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h3/bilmece-molivos.mp4",
+      "caption": "Bu hangi ada? 👀 Cevabı yoruma yaz, sonra videonun sonuna bak. İpucu: Ayvalık'tan feribotla 40 dakika – 1,5 saat.\nTürk limanından adaya bütün rotalar: egeninadalari.com (bağlantı profilde)\n#midilli #ayvalık #molivos #yunanadaları #feribot #egeadaları #kapıdavize",
+      "thumb_offset": 6000,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h3/bilmece-molivos.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "17997080286120345",
+      "hikaye_media_id": "18082509875767771"
+    },
+    {
+      "date": "2026-12-20",
+      "time": "12:30",
+      "type": "carousel",
+      "image_urls": [
+        "https://egeninadalari.com/ig/h3/car-vize-1.jpg",
+        "https://egeninadalari.com/ig/h3/car-vize-2.jpg",
+        "https://egeninadalari.com/ig/h3/car-vize-3.jpg",
+        "https://egeninadalari.com/ig/h3/car-vize-4.jpg",
+        "https://egeninadalari.com/ig/h3/car-vize-5.jpg",
+        "https://egeninadalari.com/ig/h3/car-vize-6.jpg",
+        "https://egeninadalari.com/ig/h3/car-vize-7.jpg"
+      ],
+      "caption": "Kapıda vizede en sık yapılan 5 hata 📌 Ada değiştirmek, uçakla gitmek, son güne bırakmak, eski pasaport ve çocuğun başvurusunu unutmak. Kaydet, gitmeden önce bir daha bak.\nAdım adım rehber: egeninadalari.com/rehber\n#kapıdavize #rodos #sakız #midilli #yunanadaları",
+      "story": {
+        "image_url": "https://egeninadalari.com/ig/h3/story-vize.jpg"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "media_id": "17936205600165104",
+      "hikaye_media_id": "18141710284655790"
+    },
+    {
+      "date": "2026-12-20",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h3/fiyat-bodrum-istankoy.mp4",
+      "caption": "Bodrum'dan İstanköy'e feribot kaç €? Tek yön 25 €, gidiş-dönüş 35–40 €. Yolculuk 20–45 dakika, kışın da günde 1–2 sefer var. Fiyatlar firmaların kendi sitelerinden, 17 Aralık 2026.\nTüm hatlar: egeninadalari.com\n#istanköy #kos #bodrum #yunanadaları #feribot #egeadaları #kapıdavize",
+      "thumb_offset": 3500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h3/fiyat-bodrum-istankoy.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "metricool_id": 477198718,
+      "hikaye_metricool_id": 477198810
+    },
+    {
+      "date": "2026-12-21",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h3/uyari-sakiz-atina.mp4",
+      "caption": "Kapıda vizeyle Sakız'dan Atina'ya geçilir mi? Hayır. Kapıda vize yalnızca girdiğin adada geçerli; en fazla 7 gün, 2026 ücreti 85 €. Atina ya da başka ada için Schengen vizesi gerekir.\nRehber ve rotalar: egeninadalari.com\n#sakız #çeşme #atina #yunanadaları #feribot #egeadaları #kapıdavize",
+      "thumb_offset": 3000,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h3/uyari-sakiz-atina.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "metricool_id": 477980263,
+      "hikaye_metricool_id": 477980328
+    },
+    {
+      "date": "2026-12-21",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h3/bilgi-sisam-limanlar.mp4",
+      "caption": "Sisam'ın iki feribot limanı var: kuzeydoğuda Vathi, güneydoğuda Pisagorio. Kuşadası hattında yaz tarifesinde ikisine de sefer var; bilet alırken iniş limanına bak.\nHangi hat hangi limana iniyor: egeninadalari.com\n#sisam #samos #kuşadası #yunanadaları #feribot #egeadaları #kapıdavize",
+      "thumb_offset": 5500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h3/bilgi-sisam-limanlar.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "metricool_id": 478872570,
+      "hikaye_metricool_id": 478872725
+    },
+    {
+      "date": "2026-12-22",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h3/liste-bodrum-1saat.mp4",
+      "caption": "Bodrum'dan 1 saatte varılan 3 ada ⛴ İstanköy 20–45 dk (yıl boyu), Leros 45 dk ve Kalimnos yaklaşık 1 saat (yazın, Turgutreis'ten). Kaydet, yaz planına lazım olur.\nTüm hatlar: egeninadalari.com\n#bodrum #turgutreis #istanköy #leros #kalimnos #yunanadaları #feribot #egeadaları #kapıdavize",
+      "thumb_offset": 6000,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h3/liste-bodrum-1saat.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "metricool_id": 479882318,
+      "hikaye_metricool_id": 479882331
+    },
+    {
+      "date": "2026-12-22",
+      "time": "12:30",
+      "type": "carousel",
+      "image_urls": [
+        "https://egeninadalari.com/ig/h3/car-yakin-1.jpg",
+        "https://egeninadalari.com/ig/h3/car-yakin-2.jpg",
+        "https://egeninadalari.com/ig/h3/car-yakin-3.jpg",
+        "https://egeninadalari.com/ig/h3/car-yakin-4.jpg",
+        "https://egeninadalari.com/ig/h3/car-yakin-5.jpg",
+        "https://egeninadalari.com/ig/h3/car-yakin-6.jpg",
+        "https://egeninadalari.com/ig/h3/car-yakin-7.jpg"
+      ],
+      "caption": "Türkiye'den feribotla en hızlı varılan 5 ada: Meis 15–30 dk, Sakız 17 dk – 1 sa, İstanköy 20–45 dk, Midilli 30–40 dk, Sisam 35 dk – 1,5 sa. Hepsi kapıda vize kapsamında.\nSefer günleri ve firmalar: egeninadalari.com\n#meis #sakız #istanköy #midilli #sisam #yunanadaları",
+      "story": {
+        "image_url": "https://egeninadalari.com/ig/h3/story-yakin.jpg"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "metricool_id": 480091631,
+      "hikaye_metricool_id": 480091663
+    },
+    {
+      "date": "2026-12-22",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h3/fiyat-kas-meis.mp4",
+      "caption": "Kaş'tan Meis'e feribot kaç €? Tek yön 25 €, gidiş-dönüş 30–40 €. Yolculuk 15–30 dakika, yıl boyu sefer var. Fiyatlar firmaların kendi sitelerinden, 17 Aralık 2026.\nTüm hatlar: egeninadalari.com\n#meis #kaş #kastellorizo #yunanadaları #feribot #egeadaları #kapıdavize",
+      "thumb_offset": 3500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h3/fiyat-kas-meis.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "metricool_id": 480803289,
+      "hikaye_metricool_id": 480803393
+    },
+    {
+      "date": "2026-12-23",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h3/bilmece-lindos.mp4",
+      "caption": "Bu hangi ada? 👀 Cevabı yoruma yaz, sonra videonun sonuna bak. İpucu: Marmaris'ten feribotla yaklaşık 1 saat.\nTürk limanından adaya bütün rotalar: egeninadalari.com\n#rodos #lindos #marmaris #yunanadaları #feribot #egeadaları #kapıdavize",
+      "thumb_offset": 6000,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h3/bilmece-lindos.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "metricool_id": 481830288,
+      "hikaye_metricool_id": 481830362
+    },
+    {
+      "date": "2026-12-23",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h3/rota-ayvalik-pire.mp4",
+      "caption": "Ayvalık'tan Atina'ya deniz yoluyla: önce Midilli'ye 40 dk – 1,5 sa, oradan Pire'ye 12–17 saat (günde ~1 sefer). Not: Pire için kapıda vize yetmez, Schengen vizesi gerekir.\nKendi rotanı planla: egeninadalari.com\n#ayvalık #midilli #pire #atina #yunanadaları #feribot #egeadaları #kapıdavize",
+      "thumb_offset": 6500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h3/rota-ayvalik-pire.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "metricool_id": 482721437,
+      "hikaye_metricool_id": 482721603
+    },
+    {
+      "date": "2026-12-24",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h3/mevsim-bodrum.mp4",
+      "caption": "Bodrum'dan kışın ve yazın hangi adaya feribot var? Kışın İstanköy (günde 1–2 sefer). Yazın İstanköy'e ek olarak Turgutreis'ten Leros ve Kalimnos. 2027 yaz tarifeleri henüz açıklanmadı.\nTüm hatlar: egeninadalari.com\n#bodrum #turgutreis #istanköy #leros #kalimnos #yunanadaları #feribot #egeadaları #kapıdavize",
+      "thumb_offset": 6000,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h3/mevsim-bodrum.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "metricool_id": 483745823,
+      "hikaye_metricool_id": 483745833
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:30",
+      "type": "carousel",
+      "image_urls": [
+        "https://egeninadalari.com/ig/h3/car-yilbasi-1.jpg",
+        "https://egeninadalari.com/ig/h3/car-yilbasi-2.jpg",
+        "https://egeninadalari.com/ig/h3/car-yilbasi-3.jpg",
+        "https://egeninadalari.com/ig/h3/car-yilbasi-4.jpg"
+      ],
+      "caption": "Yılbaşında da feribot var 🎄⛴ Kaş–Meis ve Bodrum–İstanköy 25 €, Ayvalık–Midilli 25–35 €, Çeşme–Sakız 38–40 €, Fethiye–Rodos 60 € (tek yön). Kışın sefer günleri seyrek; tarihi firmanın sitesinden kontrol et.\nTüm hatlar: egeninadalari.com/feribot\n#yılbaşı #kıştatili #kapıdavize #feribot #yunanadaları",
+      "story": {
+        "image_url": "https://egeninadalari.com/ig/h3/story-yilbasi.jpg"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "metricool_id": 483916564,
+      "hikaye_metricool_id": 483916704
+    },
+    {
+      "date": "2026-12-24",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h3/bilgi-sakiz-pire.mp4",
+      "caption": "Sakız'dan Pire'ye yıl boyu feribot var: 8 – 14,5 saat, günde ~1 sefer (Blue Star, Hellenic Seaways). Çeşme'den Sakız'a 17 dk – 1 sa. Pire için Schengen vizesi gerekir.\nAktarmalı rotalar: egeninadalari.com\n#sakız #çeşme #pire #atina #yunanadaları #feribot #egeadaları #kapıdavize",
+      "thumb_offset": 6000,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h3/bilgi-sakiz-pire.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "metricool_id": 484461118,
+      "hikaye_metricool_id": 484461263
+    },
+    {
+      "date": "2026-12-25",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h3/fiyat-fethiye-rodos.mp4",
+      "caption": "Fethiye'den Rodos'a feribot kaç €? Tek yön 60 €, gidiş-dönüş 85 €. Yolculuk 1 saat 30 dakika, kışın haftada 3 sefer. Fiyatlar firmanın kendi sitesinden, 17 Aralık 2026.\nTüm hatlar: egeninadalari.com\n#rodos #fethiye #yunanadaları #feribot #egeadaları #kapıdavize",
+      "thumb_offset": 3500,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h3/fiyat-fethiye-rodos.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "metricool_id": 485212934,
+      "hikaye_metricool_id": 485212997
+    },
+    {
+      "date": "2026-12-25",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h3/bilmece-portara.mp4",
+      "caption": "Bu hangi ada? 👀 Cevabı yoruma yaz, sonra videonun sonuna bak. İpucu: Kikladlar'ın en büyük adası.\nTürkiye'den aktarmalı rotası: egeninadalari.com\n#naksos #naxos #kikladlar #yunanadaları #feribot #egeadaları #kapıdavize",
+      "thumb_offset": 6000,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h3/bilmece-portara.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "metricool_id": 485717793,
+      "hikaye_metricool_id": 485717937
+    },
+    {
+      "date": "2026-12-26",
+      "time": "09:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h3/liste-ucuz-3.mp4",
+      "caption": "Gidiş-dönüşte en ucuz 3 hat 💸 Kaş–Meis 30 €, Bodrum–İstanköy 35 €, Ayvalık–Midilli 40 €. Kampanyasız yetişkin fiyatları, firmaların kendi sitelerinden (17 Aralık 2026).\nTüm hatlar: egeninadalari.com\n#meis #istanköy #midilli #yunanadaları #feribot #egeadaları #kapıdavize",
+      "thumb_offset": 7000,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h3/liste-ucuz-3.mp4"
+      },
+      "onay": true,
+      "paylasildi": true,
+      "hikaye_paylasildi": true,
+      "metricool_id": 486412237,
+      "hikaye_metricool_id": 486412314
+    },
+    {
+      "date": "2026-12-26",
+      "time": "19:30",
+      "type": "reel",
+      "video_url": "https://egeninadalari.com/ig/h3/uyari-yaz-hatlari.mp4",
+      "caption": "Bu hatlar kışın çalışmıyor ⚠️ Dikili–Midilli, Datça–Simi, Turgutreis–Leros/Kalimnos, Seferihisar–Sisam ve Kuşadası–Patmos yalnızca yaz sezonunda. 2027 tarifeleri henüz açıklanmadı.\nKışın çalışan hatlar: egeninadalari.com/feribot\n#simi #datça #dikili #feribot #yunanadaları #feribot #egeadaları #kapıdavize",
+      "thumb_offset": 7000,
+      "story": {
+        "video_url": "https://egeninadalari.com/ig/h3/uyari-yaz-hatlari.mp4"
+      },
+      "onay": true,
+      "paylasildi": false,
+      "hikaye_paylasildi": false
+    }
+  ]
 }
