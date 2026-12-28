@@ -298,7 +298,8 @@
    },
    "onay": true,
    "paylasildi": false,
-   "hikaye_paylasildi": false
+   "hikaye_paylasildi": false,
+   "gecikti_bildirildi": true
   }
  ]
 }
