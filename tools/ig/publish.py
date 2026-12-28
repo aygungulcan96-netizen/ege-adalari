@@ -18,7 +18,7 @@ FB_API = 'https://graph.facebook.com/v22.0'    # sistem kullanıcısı anahtarı
 IG_USER_ID = '17841450570933833'               # @egeninadalari
 TZ = ZoneInfo('Europe/Istanbul')
 EXPECTED_USERNAME = 'egeninadalari'
-WINDOW_H = 3          # saati 3 saatten fazla geçmiş kayıt paylaşılmaz
+WINDOW_H = 6          # saati 6 saatten fazla geçmiş kayıt paylaşılmaz (GitHub zamanlaması gecikebiliyor)
 TOKEN_FILE = 'instagram/.token.enc'
 
 

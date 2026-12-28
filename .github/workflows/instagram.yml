@@ -3,7 +3,7 @@ name: instagram
 on:
   schedule:
     - cron: '35 6,9,16 * * *'    # 09:35 / 12:35 / 19:35 İstanbul
-    - cron: '20 7,10,17 * * *'   # gecikmeye karşı ikinci deneme
+    - cron: '5,50 6-20 * * *'    # GitHub zamanlaması saatlerce gecikebiliyor: gün boyu sık yokla (yalnızca saati gelmiş onaylı kayıtlar paylaşılır)
     - cron: '7 3 * * 1'          # pazartesi: anahtarı yenile
   workflow_dispatch:
     inputs:
