@@ -5,55 +5,6 @@
  "not": "Saatler Europe/Istanbul. Medya egeninadalari.com/ig/h4/ altında (kaynak: src/static/ig/h4/). Fotoğraflar canlı/sıcak seçildi ve tools/renk.py ile düzeltildi. Can 25 Aralık 2026'da hepsini onayladı.",
  "items": [
   {
-   "date": "2026-12-27",
-   "time": "09:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h4/bilmece-mikonos.mp4",
-   "caption": "Bu hangi ada? 👀 Cevabı yoruma yaz, sonra videonun sonuna bak. İpucu: Sakız'dan feribotla yaklaşık 9 saat.\nTürkiye'den aktarmalı rotası: egeninadalari.com\n#mikonos #mykonos #çeşme #yunanadaları #feribot #egeadaları #kikladlar",
-   "thumb_offset": 6000,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h4/bilmece-mikonos.mp4"
-   },
-   "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
-  },
-  {
-   "date": "2026-12-27",
-   "time": "12:30",
-   "type": "carousel",
-   "image_urls": [
-    "https://egeninadalari.com/ig/h4/car-kiklad-1.jpg",
-    "https://egeninadalari.com/ig/h4/car-kiklad-2.jpg",
-    "https://egeninadalari.com/ig/h4/car-kiklad-3.jpg",
-    "https://egeninadalari.com/ig/h4/car-kiklad-4.jpg",
-    "https://egeninadalari.com/ig/h4/car-kiklad-5.jpg",
-    "https://egeninadalari.com/ig/h4/car-kiklad-6.jpg",
-    "https://egeninadalari.com/ig/h4/car-kiklad-7.jpg"
-   ],
-   "caption": "Türkiye'den aktarmayla gidilen 5 Kiklad adası: Mikonos, Santorini, Naksos, Paros, Milos. Önce Türk limanından adaya, oradan Pire'ye, Pire'den Kikladlar'a. Not: aktarmalı rotalarda kapıda vize yetmez, Schengen vizesi gerekir.\nHer ayak tek ekranda: egeninadalari.com\n#mikonos #santorini #naksos #paros #milos #yunanadaları #feribot #egeadaları #kikladlar",
-   "story": {
-    "image_url": "https://egeninadalari.com/ig/h4/story-kiklad.jpg"
-   },
-   "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
-  },
-  {
-   "date": "2026-12-27",
-   "time": "19:30",
-   "type": "reel",
-   "video_url": "https://egeninadalari.com/ig/h4/rota-bodrum-simi.mp4",
-   "caption": "Bodrum'dan Simi'ye kışın da gidilir: önce İstanköy'e 20–45 dk, oradan Simi'ye 1 sa 20 dk – 5 sa 25 dk (kışın günde ~1 sefer). Not: aktarmalı rotalarda kapıda vize yetmez, Schengen vizesi gerekir.\nKendi rotanı planla: egeninadalari.com\n#simi #bodrum #istanköy #yunanadaları #feribot #egeadaları #kikladlar",
-   "thumb_offset": 6500,
-   "story": {
-    "video_url": "https://egeninadalari.com/ig/h4/rota-bodrum-simi.mp4"
-   },
-   "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
-  },
-  {
    "date": "2026-12-28",
    "time": "09:30",
    "type": "reel",
@@ -63,9 +14,10 @@
    "story": {
     "video_url": "https://egeninadalari.com/ig/h4/fiyat-ayvalik-midilli.mp4"
    },
-   "onay": true,
+   "onay": false,
    "paylasildi": false,
-   "hikaye_paylasildi": false
+   "hikaye_paylasildi": false,
+   "ertelendi": "h5 planına taşınacak (Can onayı, 28 Aralık)"
   },
   {
    "date": "2026-12-28",
@@ -140,6 +92,21 @@
    "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
+  },
+  {
+   "date": "2026-12-30",
+   "time": "12:30",
+   "type": "reel",
+   "video_url": "https://egeninadalari.com/ig/h4/bilmece-mikonos.mp4",
+   "caption": "Bu hangi ada? 👀 Cevabı yoruma yaz, sonra videonun sonuna bak. İpucu: Sakız'dan feribotla yaklaşık 9 saat.\nTürkiye'den aktarmalı rotası: egeninadalari.com\n#mikonos #mykonos #çeşme #yunanadaları #feribot #egeadaları #kikladlar",
+   "thumb_offset": 6000,
+   "story": {
+    "video_url": "https://egeninadalari.com/ig/h4/bilmece-mikonos.mp4"
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false,
+   "eski_zaman": "2026-12-27 09:30"
   },
   {
    "date": "2026-12-30",
@@ -221,6 +188,28 @@
   },
   {
    "date": "2027-01-01",
+   "time": "12:30",
+   "type": "carousel",
+   "image_urls": [
+    "https://egeninadalari.com/ig/h4/car-kiklad-1.jpg",
+    "https://egeninadalari.com/ig/h4/car-kiklad-2.jpg",
+    "https://egeninadalari.com/ig/h4/car-kiklad-3.jpg",
+    "https://egeninadalari.com/ig/h4/car-kiklad-4.jpg",
+    "https://egeninadalari.com/ig/h4/car-kiklad-5.jpg",
+    "https://egeninadalari.com/ig/h4/car-kiklad-6.jpg",
+    "https://egeninadalari.com/ig/h4/car-kiklad-7.jpg"
+   ],
+   "caption": "Türkiye'den aktarmayla gidilen 5 Kiklad adası: Mikonos, Santorini, Naksos, Paros, Milos. Önce Türk limanından adaya, oradan Pire'ye, Pire'den Kikladlar'a. Not: aktarmalı rotalarda kapıda vize yetmez, Schengen vizesi gerekir.\nHer ayak tek ekranda: egeninadalari.com\n#mikonos #santorini #naksos #paros #milos #yunanadaları #feribot #egeadaları #kikladlar",
+   "story": {
+    "image_url": "https://egeninadalari.com/ig/h4/story-kiklad.jpg"
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false,
+   "eski_zaman": "2026-12-27 12:30"
+  },
+  {
+   "date": "2027-01-01",
    "time": "19:30",
    "type": "reel",
    "video_url": "https://egeninadalari.com/ig/h4/fiyat-cesme-sakiz.mp4",
@@ -246,6 +235,21 @@
    "onay": true,
    "paylasildi": false,
    "hikaye_paylasildi": false
+  },
+  {
+   "date": "2027-01-02",
+   "time": "12:30",
+   "type": "reel",
+   "video_url": "https://egeninadalari.com/ig/h4/rota-bodrum-simi.mp4",
+   "caption": "Bodrum'dan Simi'ye kışın da gidilir: önce İstanköy'e 20–45 dk, oradan Simi'ye 1 sa 20 dk – 5 sa 25 dk (kışın günde ~1 sefer). Not: aktarmalı rotalarda kapıda vize yetmez, Schengen vizesi gerekir.\nKendi rotanı planla: egeninadalari.com\n#simi #bodrum #istanköy #yunanadaları #feribot #egeadaları #kikladlar",
+   "thumb_offset": 6500,
+   "story": {
+    "video_url": "https://egeninadalari.com/ig/h4/rota-bodrum-simi.mp4"
+   },
+   "onay": true,
+   "paylasildi": false,
+   "hikaye_paylasildi": false,
+   "eski_zaman": "2026-12-27 19:30"
   },
   {
    "date": "2027-01-02",
