@@ -8,7 +8,7 @@
    "privacy": "gizlilik",
    "ferries": "feribot",
    "ideas": "oneriler",
-   "guides": "rehber"
+   "guides": "rehber", "press": "is-birligi"
   },
   "en": {
    "prefix": "/en",
@@ -17,7 +17,7 @@
    "contact": "contact",
    "privacy": "privacy",
    "ferries": "ferries",
-   "ideas": "ideas"
+   "ideas": "ideas", "press": "partners"
   },
   "el": {
    "prefix": "/el",
@@ -26,7 +26,7 @@
    "contact": "epikoinonia",
    "privacy": "aporrito",
    "ferries": "ploia",
-   "ideas": "protaseis"
+   "ideas": "protaseis", "press": "synergasies"
   }
  },
  "en": {

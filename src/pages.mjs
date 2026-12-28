@@ -368,9 +368,9 @@ ${g.rel.length ? `<section><h2>${esc(T.gRelated)}</h2><div class="tgrid">${g.rel
   n++;
 
   const text = (h, inner) => `<section class="hero band"><div class="wrap"><h1>${h}</h1></div></section><div class="band"><div class="wrap prose">${inner}</div></div>`;
-  const G = LEGAL[L](UPDATED[L], P, LP);
-  for (const k of ['about', 'contact', 'privacy']) { write(`${LP[k]}/`, shell(ctx, { title: G[k].title, desc: G[k].desc, key: k, body: text(esc(G[k].title), G[k].html) })); n++; }
-  if (L === 'tr') SITEMAP.push(['islands', '0.9'], ['about', '0.3'], ['contact', '0.3'], ['privacy', '0.2']);
+  const G = LEGAL[L](UPDATED[L], P, LP, { isl: isl.length, routes: ROUTES.length, tr: Object.keys(TP).length });
+  for (const k of ['about', 'contact', 'press', 'privacy']) { write(`${LP[k]}/`, shell(ctx, { title: G[k].title, desc: G[k].desc, key: k, body: text(esc(G[k].title), G[k].html) })); n++; }
+  if (L === 'tr') SITEMAP.push(['islands', '0.9'], ['about', '0.3'], ['contact', '0.3'], ['press', '0.4'], ['privacy', '0.2']);
 
   if (L === 'tr' && !PHOTOS_LIVE) write('onizleme/fotograflar/', shell(ctx, { title: 'Fotoğraf önizlemesi', desc: '', key: '404', noindex: true, body: `<div class="band"><div class="wrap"><h1>Ada fotoğrafları — önizleme</h1><p>Yayına almadan önce kontrol için. Ada sayfalarında, ada başlığının hemen altında bu şeritler görünecek.</p></div></div>` + Object.keys(ctx.photos || {}).map(id => `<div class="band"><div class="wrap"><h2>${esc(byId[id].ad)}</h2></div></div>` + photoStrip(ctx, id)).join('') }));
   fs.writeFileSync(out + '404.html', shell(ctx, { title: T.nfTitle, desc: '', key: '404', noindex: true, body: text(esc(T.nfTitle), `<p>${esc(T.nfText).replace('{map}', `<a href="${P}/">${esc(T.nfMap)}</a>`).replace('{all}', `<a href="${P}/${LP.islands}/">${esc(T.nfAll)}</a>`)}</p>`) }));
@@ -388,7 +388,7 @@ export function writeSitemap(root) {
 function shell(ctx, { title, desc, key, body, ld, noindex, img }) {
   const { L, T, LP } = ctx, P = LP.prefix;
   const nav = `<header class="nav"><div class="wrap nav-in"><a class="logo" href="${P}/">${esc(T.site)}</a><nav aria-label="${esc(T.mainMenu)}"><a href="${P}/">${esc(T.navMap)}</a><a href="${P}/${LP.islands}/">${esc(T.navIslands)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/${LP.ideas}/">${esc(T.navIdeas)}</a>${T.navGuides ? `<a href="/${LP.guides}/">${esc(T.navGuides)}</a>` : ''}<a href="${P}/#rota">${esc(T.navPlanner)}</a><a href="${P}/${LP.about}/">${esc(T.navAbout)}</a>${key !== '404' ? langSwitch(ctx, key) : ''}</nav></div></header>`;
-  const foot = `<footer class="foot band"><div class="wrap foot-in"><div><b>${esc(T.site)}</b><br>${esc(T.footTag)}.</div><nav aria-label="${esc(T.footMenu)}"><a href="${P}/${LP.islands}/">${esc(T.navAll)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/${LP.ideas}/">${esc(T.navIdeas)}</a>${T.navGuides ? `<a href="/${LP.guides}/">${esc(T.navGuides)}</a>` : ''}<a href="${P}/${LP.about}/">${esc(T.navAbout)}</a><a href="${P}/${LP.contact}/">${esc(T.navContact)}</a><a href="${P}/${LP.privacy}/">${esc(T.navPrivacy)}</a></nav><div class="tiny">${esc(T.mapCredit)}</div></div></footer>`;
+  const foot = `<footer class="foot band"><div class="wrap foot-in"><div><b>${esc(T.site)}</b><br>${esc(T.footTag)}.</div><nav aria-label="${esc(T.footMenu)}"><a href="${P}/${LP.islands}/">${esc(T.navAll)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/${LP.ideas}/">${esc(T.navIdeas)}</a>${T.navGuides ? `<a href="/${LP.guides}/">${esc(T.navGuides)}</a>` : ''}<a href="${P}/${LP.about}/">${esc(T.navAbout)}</a><a href="${P}/${LP.contact}/">${esc(T.navContact)}</a><a href="${P}/${LP.press}/">${esc(T.navPress)}</a><a href="${P}/${LP.privacy}/">${esc(T.navPrivacy)}</a></nav><div class="tiny">${esc(T.mapCredit)}</div></div></footer>`;
   return `<!DOCTYPE html>
 <html lang="${T.htmlLang}"><head>
 <meta charset="utf-8"><meta name='impact-site-verification' value='ee6eb570-e056-449d-aa5b-5c2d04509f55'>
@@ -414,7 +414,7 @@ ${foot}
 
 // Yasal ve bilgi sayfaları (her dil için)
 const LEGAL = {
-  tr: (u, P, LP) => ({
+  tr: (u, P, LP, N) => ({
     about: { title: 'Hakkında', desc: 'Ege\'nin Adaları nedir, bilgiler nereden geliyor ve nasıl güncelleniyor.', html: `
 <p>Ege'nin Adaları, Türkiye'den Yunan adalarına gitmek isteyenler için hazırlanmış bağımsız bir gezi rehberidir. Kiklad ve Onikiada'nın bütün adaları ile en çok gidilen diğer adaları tek haritada toplar; her ada için ne yapılacağını, nerede yemek yeneceğini, hangi plajlara gidileceğini ve oraya nasıl ulaşılacağını anlatır. Site Türkçe, İngilizce ve Yunanca yayımlanır.</p>
 <h2>Bilgiler nereden geliyor?</h2>
@@ -426,6 +426,22 @@ const LEGAL = {
     contact: { title: 'İletişim', desc: 'Ege\'nin Adaları ile iletişim: hata bildirimi, öneri ve iş birlikleri.', html: `
 <p>Bir hata, eskimiş bir feribot bilgisi ya da eklenmesini istediğiniz bir ada veya mekân mı var? Aşağıdaki formdan bize yazın. İş birliği ve reklam teklifleri için de aynı formu kullanabilirsiniz.</p>
 ${contactForm('tr', `${P}/${LP.privacy}/`)}` },
+    press: { title: 'Basın ve iş birliği', desc: 'Ege\'nin Adaları ile iş birliği: gezi yazarları, Instagram ortak içerikleri, ada turizm kuruluşları ve basın için veri ve görseller.', html: `
+<p>Ege'nin Adaları, Türkiye limanlarından Yunan adalarına feribotla nasıl gidileceğini aktarmalı rotalarıyla birlikte gösteren bağımsız bir rehber. Sitede ${N.isl} ada, ${N.routes} feribot hattı ve ${N.tr} Türk limanı var; içerik Türkçe, İngilizce ve Yunanca. Bilet satmıyoruz: Türk hatlarında yalnızca feribot firmalarının kendi sitelerine bağlantı veriyoruz.</p>
+<h2>Gezi yazarları ve içerik üreticileri</h2>
+<ul><li><b>Hazır rota bağlantısı:</b> yazınızdaki "nasıl gidilir" bölümüne, rotayı tek tıkla açan bir bağlantı koyabilirsiniz. Örnek: <a href="/#r=kusadasi,mikonos">Kuşadası → Mikonos</a>.</li>
+<li><b>Ortak Instagram gönderisi:</b> <a href="https://www.instagram.com/egeninadalari/" rel="noopener">@egeninadalari</a> hesabında, sizin deneyiminizle bizim rota bilgimizi birleştiren ortak (Collab) gönderiler.</li>
+<li><b>Okuma önerisi:</b> ada yazılarınıza ilgili ada sayfasından bağlantı verebiliriz.</li></ul>
+<h2>Ada turizm kuruluşları ve belediyeler</h2>
+<ul><li>Adanızın Türkçe tanıtımını sizinle birlikte kontrol eder, düzeltmelerinizi işleriz.</li>
+<li>Etkinlik takviminizi ve izin verdiğiniz resmî fotoğrafları (fotoğrafçı adıyla) ada sayfasına ekleyebiliriz.</li>
+<li>Türk ziyaretçiler için sitenizden bize bağlantı vermeniz yeterli; ücret yok.</li></ul>
+<h2>Basın</h2>
+<p>Feribot hatları, süreler, kapıda vize kapsamındaki adalar ve Türk hatlarının bilet fiyatları gibi verilerimizi haberlerinizde kaynak olarak "egeninadalari.com" belirterek kullanabilirsiniz. Ada fotoğrafları Wikimedia Commons'tan gelir ve her birinin kendi lisansı vardır; fotoğrafçı ve lisansı ayrıca belirtilmelidir.</p>
+<h2>Konaklama ve tur işletmeleri</h2>
+<p>Ada sayfalarında yer alan öneriler ücretli değildir ve sıralama satılmaz. Adalardaki işletmelerden güncel bilgi ve fotoğraf almaktan memnuniyet duyarız.</p>
+<h2>İletişim</h2>
+<p>E-posta: <a href="mailto:merhaba@egeninadalari.com">merhaba@egeninadalari.com</a><br>Instagram: <a href="https://www.instagram.com/egeninadalari/" rel="noopener">@egeninadalari</a><br>Ya da <a href="${P}/${LP.contact}/">iletişim formu</a>.</p>` },
     privacy: { title: 'Gizlilik ve çerez politikası', desc: 'Ege\'nin Adaları hangi verileri işler, hangi çerezleri kullanır ve haklarınız nelerdir.', html: `
 <p class="tiny">Yürürlük tarihi: ${u}</p>
 <p>Bu politika, Ege'nin Adaları sitesini ziyaret ettiğinizde hangi kişisel verilerin işlendiğini ve haklarınızı açıklar. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) esas alınmıştır.</p>
@@ -450,7 +466,7 @@ ${contactForm('tr', `${P}/${LP.privacy}/`)}` },
 <h2>Değişiklikler</h2>
 <p>Bu politika gerektiğinde güncellenir; güncel hâli her zaman bu sayfadadır.</p>` }
   }),
-  en: (u, P, LP) => ({
+  en: (u, P, LP, N) => ({
     about: { title: 'About', desc: 'What Aegean Islands is, where the information comes from and how it is kept up to date.', html: `
 <p>Aegean Islands is an independent travel guide to the Greek islands. It brings every island of the Cyclades and the Dodecanese, plus the most visited other islands, together on one map, and tells you what to do on each island, where to eat, which beaches to visit and how to get there. The site is published in Turkish, English and Greek, and pays special attention to crossings from the Turkish coast.</p>
 <h2>Where does the information come from?</h2>
@@ -462,6 +478,22 @@ ${contactForm('tr', `${P}/${LP.privacy}/`)}` },
     contact: { title: 'Contact', desc: 'Contact Aegean Islands: corrections, suggestions and partnerships.', html: `
 <p>Found a mistake, an out-of-date ferry detail, or an island or place you would like us to add? Write to us using the form below. You can use the same form for partnership and advertising enquiries.</p>
 ${contactForm('en', `${P}/${LP.privacy}/`)}` },
+    press: { title: 'Press and partners', desc: 'Work with Aegean Islands: travel writers, Instagram collaborations, island tourism bodies, and data and visuals for the press.', html: `
+<p>Aegean Islands (Ege'nin Adaları) is an independent guide that shows how to reach the Greek islands by ferry from Turkish ports, including routes with connections. It covers ${N.isl} islands, ${N.routes} ferry routes and ${N.tr} Turkish ports, in Turkish, English and Greek. We do not sell tickets: for sailings from Turkey we link only to the ferry operators' own websites.</p>
+<h2>Travel writers and creators</h2>
+<ul><li><b>Ready-made route links:</b> add a link that opens the whole route in one click to the "how to get there" part of your article. Example: <a href="/#r=kusadasi,mikonos">Kuşadası → Mykonos</a>.</li>
+<li><b>Instagram collaborations:</b> joint (Collab) posts on <a href="https://www.instagram.com/egeninadalari/" rel="noopener">@egeninadalari</a> that combine your experience with our route information.</li>
+<li><b>Further reading:</b> we can link to your island articles from the island's page.</li></ul>
+<h2>Island tourism bodies and municipalities</h2>
+<ul><li>We will review the Turkish-language description of your island with you and apply your corrections.</li>
+<li>We can add your events calendar and official photos you allow us to use (credited) to the island page.</li>
+<li>All we ask is a link to us from your site for visitors from Turkey. There is no fee.</li></ul>
+<h2>Press</h2>
+<p>You may use our data (ferry routes, journey times, islands covered by the visa-on-arrival scheme, fares on Turkish routes) in your reporting, citing "egeninadalari.com". Island photos come from Wikimedia Commons and each has its own licence; credit the photographer and licence separately.</p>
+<h2>Hotels and tour operators</h2>
+<p>Recommendations on island pages are not paid for and rankings are not for sale. We are always glad to receive up-to-date information and photos from businesses on the islands.</p>
+<h2>Contact</h2>
+<p>Email: <a href="mailto:merhaba@egeninadalari.com">merhaba@egeninadalari.com</a><br>Instagram: <a href="https://www.instagram.com/egeninadalari/" rel="noopener">@egeninadalari</a><br>Or use the <a href="${P}/${LP.contact}/">contact form</a>.</p>` },
     privacy: { title: 'Privacy and cookie policy', desc: 'What data Aegean Islands processes, which cookies it uses and your rights.', html: `
 <p class="tiny">Effective date: ${u}</p>
 <p>This policy explains what personal data is processed when you visit Aegean Islands, and your rights. It is based on the EU General Data Protection Regulation (GDPR) and Turkey's Personal Data Protection Law No. 6698 (KVKK).</p>
@@ -486,7 +518,7 @@ ${contactForm('en', `${P}/${LP.privacy}/`)}` },
 <h2>Changes</h2>
 <p>This policy is updated when needed; the current version is always on this page.</p>` }
   }),
-  el: (u, P, LP) => ({
+  el: (u, P, LP, N) => ({
     about: { title: 'Σχετικά', desc: 'Τι είναι τα Νησιά του Αιγαίου, από πού προέρχονται οι πληροφορίες και πώς ενημερώνονται.', html: `
 <p>Τα Νησιά του Αιγαίου είναι ένας ανεξάρτητος ταξιδιωτικός οδηγός για τα ελληνικά νησιά. Συγκεντρώνει σε έναν χάρτη όλα τα νησιά των Κυκλάδων και των Δωδεκανήσων, μαζί με τα πιο δημοφιλή άλλα νησιά, και για το καθένα παρουσιάζει τι να κάνετε, πού να φάτε, ποιες παραλίες να επισκεφθείτε και πώς θα φτάσετε. Ο ιστότοπος δημοσιεύεται στα τουρκικά, τα αγγλικά και τα ελληνικά.</p>
 <h2>Από πού προέρχονται οι πληροφορίες;</h2>
@@ -498,6 +530,22 @@ ${contactForm('en', `${P}/${LP.privacy}/`)}` },
     contact: { title: 'Επικοινωνία', desc: 'Επικοινωνία με τα Νησιά του Αιγαίου: διορθώσεις, προτάσεις και συνεργασίες.', html: `
 <p>Βρήκατε κάποιο λάθος, ένα παρωχημένο δρομολόγιο ή ένα νησί ή μέρος που θέλετε να προσθέσουμε; Γράψτε μας μέσω της παρακάτω φόρμας. Χρησιμοποιήστε την ίδια φόρμα και για συνεργασίες ή διαφήμιση.</p>
 ${contactForm('el', `${P}/${LP.privacy}/`)}` },
+    press: { title: 'Τύπος και συνεργασίες', desc: 'Συνεργαστείτε με τα Νησιά του Αιγαίου: ταξιδιωτικοί συντάκτες, κοινές αναρτήσεις στο Instagram, τουριστικοί φορείς νησιών, δεδομένα και εικόνες για τον Τύπο.', html: `
+<p>Τα Νησιά του Αιγαίου (Ege'nin Adaları) είναι ένας ανεξάρτητος οδηγός που δείχνει πώς φτάνει κανείς με πλοίο από τα τουρκικά λιμάνια στα ελληνικά νησιά, και με ανταποκρίσεις. Καλύπτει ${N.isl} νησιά, ${N.routes} ακτοπλοϊκές γραμμές και ${N.tr} τουρκικά λιμάνια, στα τουρκικά, αγγλικά και ελληνικά. Δεν πουλάμε εισιτήρια: για τα δρομολόγια από την Τουρκία παραπέμπουμε μόνο στις ιστοσελίδες των ίδιων των ακτοπλοϊκών εταιρειών.</p>
+<h2>Ταξιδιωτικοί συντάκτες και δημιουργοί</h2>
+<ul><li><b>Έτοιμοι σύνδεσμοι διαδρομής:</b> προσθέστε στο κομμάτι «πώς θα πάτε» του άρθρου σας έναν σύνδεσμο που ανοίγει όλη τη διαδρομή με ένα κλικ. Παράδειγμα: <a href="/#r=kusadasi,mikonos">Κουσάντασι → Μύκονος</a>.</li>
+<li><b>Συνεργασίες στο Instagram:</b> κοινές αναρτήσεις (Collab) στο <a href="https://www.instagram.com/egeninadalari/" rel="noopener">@egeninadalari</a> που συνδυάζουν τη δική σας εμπειρία με τις πληροφορίες μας για τις διαδρομές.</li>
+<li><b>Περαιτέρω ανάγνωση:</b> μπορούμε να παραπέμπουμε στα άρθρα σας από τη σελίδα του νησιού.</li></ul>
+<h2>Τουριστικοί φορείς και δήμοι των νησιών</h2>
+<ul><li>Ελέγχουμε μαζί σας την τουρκική περιγραφή του νησιού σας και ενσωματώνουμε τις διορθώσεις σας.</li>
+<li>Μπορούμε να προσθέσουμε στη σελίδα του νησιού το ημερολόγιο εκδηλώσεών σας και επίσημες φωτογραφίες που μας επιτρέπετε να χρησιμοποιήσουμε (με αναφορά δημιουργού).</li>
+<li>Το μόνο που ζητάμε είναι ένας σύνδεσμος προς εμάς από την ιστοσελίδα σας για τους επισκέπτες από την Τουρκία. Δεν υπάρχει χρέωση.</li></ul>
+<h2>Τύπος</h2>
+<p>Μπορείτε να χρησιμοποιείτε τα δεδομένα μας (ακτοπλοϊκές γραμμές, διάρκειες ταξιδιού, νησιά του προγράμματος βίζας στην πύλη, ναύλοι στις τουρκικές γραμμές) αναφέροντας ως πηγή το «egeninadalari.com». Οι φωτογραφίες των νησιών προέρχονται από το Wikimedia Commons και η καθεμία έχει τη δική της άδεια· αναφέρετε ξεχωριστά τον φωτογράφο και την άδεια.</p>
+<h2>Καταλύματα και τουριστικές επιχειρήσεις</h2>
+<p>Οι προτάσεις στις σελίδες των νησιών δεν είναι πληρωμένες και η σειρά κατάταξης δεν πωλείται. Θα χαρούμε να λάβουμε επίκαιρες πληροφορίες και φωτογραφίες από επιχειρήσεις στα νησιά.</p>
+<h2>Επικοινωνία</h2>
+<p>Email: <a href="mailto:merhaba@egeninadalari.com">merhaba@egeninadalari.com</a><br>Instagram: <a href="https://www.instagram.com/egeninadalari/" rel="noopener">@egeninadalari</a><br>Ή χρησιμοποιήστε τη <a href="${P}/${LP.contact}/">φόρμα επικοινωνίας</a>.</p>` },
     privacy: { title: 'Πολιτική απορρήτου και cookies', desc: 'Ποια δεδομένα επεξεργάζονται τα Νησιά του Αιγαίου, ποια cookies χρησιμοποιούνται και ποια είναι τα δικαιώματά σας.', html: `
 <p class="tiny">Ημερομηνία ισχύος: ${u}</p>
 <p>Η πολιτική αυτή εξηγεί ποια προσωπικά δεδομένα υποβάλλονται σε επεξεργασία όταν επισκέπτεστε τα Νησιά του Αιγαίου και ποια είναι τα δικαιώματά σας. Βασίζεται στον Γενικό Κανονισμό Προστασίας Δεδομένων της ΕΕ (ΓΚΠΔ/GDPR) και στον τουρκικό νόμο 6698 για την προστασία προσωπικών δεδομένων (KVKK).</p>
