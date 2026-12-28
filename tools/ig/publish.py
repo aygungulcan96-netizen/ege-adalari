@@ -13,7 +13,9 @@ import json, os, sys, time, glob, subprocess, urllib.request, urllib.parse, urll
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-API = 'https://graph.instagram.com/v22.0'
+API = 'https://graph.instagram.com/v22.0'      # Instagram ile giriş anahtarı (IG...)
+FB_API = 'https://graph.facebook.com/v22.0'    # sistem kullanıcısı anahtarı (EAA..., süresiz)
+IG_USER_ID = '17841450570933833'               # @egeninadalari
 TZ = ZoneInfo('Europe/Istanbul')
 EXPECTED_USERNAME = 'egeninadalari'
 WINDOW_H = 3          # saati 3 saatten fazla geçmiş kayıt paylaşılmaz
@@ -24,10 +26,10 @@ def log(*a):
     print(*a, flush=True)
 
 
-def http(method, path, params=None, base=API):
+def http(method, path, params=None, base=None):
     params = dict(params or {})
     params['access_token'] = TOKEN
-    url = path if path.startswith('http') else f'{base}/{path}'
+    url = path if path.startswith('http') else f'{base or API}/{path}'
     data = None
     if method == 'GET':
         url += '?' + urllib.parse.urlencode(params)
@@ -71,11 +73,22 @@ def save_token(tok):
 TOKEN = None
 
 
+def is_fb_token():
+    return TOKEN.startswith('EAA')
+
+
 def me():
-    d = http('GET', 'me', {'fields': 'user_id,username'})
+    global API
+    if is_fb_token():
+        API = FB_API
+        d = http('GET', IG_USER_ID, {'fields': 'id,username'})
+        uid = d.get('id')
+    else:
+        d = http('GET', 'me', {'fields': 'user_id,username'})
+        uid = d.get('user_id')
     if d.get('username') != EXPECTED_USERNAME:
         sys.exit(f"Anahtar yanlış hesaba ait: {d.get('username')} (beklenen {EXPECTED_USERNAME})")
-    return d['user_id']
+    return uid
 
 
 def wait_ready(cid, kind):
@@ -197,6 +210,9 @@ def run():
 
 
 def refresh():
+    if is_fb_token():
+        log('Sistem kullanıcısı anahtarı süresiz; yenileme gerekmiyor.')
+        return
     d = http('GET', 'https://graph.instagram.com/refresh_access_token', {'grant_type': 'ig_refresh_token'})
     save_token(d['access_token'])
     log('Anahtar yenilendi, geçerlilik (sn):', d.get('expires_in'))
