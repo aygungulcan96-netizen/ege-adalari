@@ -385,6 +385,8 @@ export function writeSitemap(root) {
   fs.writeFileSync(root + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows.join('\n')}\n</urlset>\n`);
 }
 
+// Başlık + site adı 65 karakteri geçerse site adını at (Google uzun başlıkları kesiyor; site adı og:site_name'de duruyor)
+function fullTitle(title, T) { const f = `${title} | ${T.siteTitle}`; return f.length <= 65 ? f : title; }
 function shell(ctx, { title, desc, key, body, ld, noindex, img }) {
   const { L, T, LP } = ctx, P = LP.prefix;
   const nav = `<header class="nav"><div class="wrap nav-in"><a class="logo" href="${P}/">${esc(T.site)}</a><nav aria-label="${esc(T.mainMenu)}"><a href="${P}/">${esc(T.navMap)}</a><a href="${P}/${LP.islands}/">${esc(T.navIslands)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/${LP.ideas}/">${esc(T.navIdeas)}</a>${T.navGuides ? `<a href="/${LP.guides}/">${esc(T.navGuides)}</a>` : ''}<a href="${P}/#rota">${esc(T.navPlanner)}</a><a href="${P}/${LP.about}/">${esc(T.navAbout)}</a>${key !== '404' ? langSwitch(ctx, key) : ''}</nav></div></header>`;
@@ -393,7 +395,7 @@ function shell(ctx, { title, desc, key, body, ld, noindex, img }) {
 <html lang="${T.htmlLang}"><head>
 <meta charset="utf-8"><meta name='impact-site-verification' value='ee6eb570-e056-449d-aa5b-5c2d04509f55'>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} | ${esc(T.siteTitle)}</title>
+<title>${esc(fullTitle(title, T))}</title>
 ${desc ? `<meta name="description" content="${esc(desc)}">` : ''}
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${urlFor(L, key)}">${hreflang(ctx, key)}`}
 <meta property="og:title" content="${esc(title)}"><meta property="og:type" content="website">${noindex ? '' : `<meta property="og:url" content="${SITE}${urlFor(L, key)}">`}${desc ? `<meta property="og:description" content="${esc(desc)}">` : ''}
@@ -402,7 +404,7 @@ ${ogImg(img || '/assets/hero-santorini-1600.jpg', img ? [1200, 630] : [1600, 106
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-${ld ? [].concat(ld).filter(Boolean).map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('') : ''}
+${(ld = ld || (noindex ? null : { '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: `${SITE}${urlFor(L, key)}`, inLanguage: T.htmlLang, isPartOf: { '@type': 'WebSite', name: T.siteTitle, url: `${SITE}${LP.prefix}/` } })) ? [].concat(ld).filter(Boolean).map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('') : ''}
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a2c95a4114454ae6bac3414b9f229cc7"}'></script>
 </head><body>
 ${nav}

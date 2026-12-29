@@ -37,6 +37,12 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 fs.cpSync(d + 'static', out, { recursive: true });
 let total = 0;
+function homeLd(L, T, LP) {
+  const url = `${SITE}${LP.prefix}/`;
+  const org = { '@type': 'Organization', '@id': `${SITE}/#org`, name: "Ege'nin Adaları", alternateName: ['Aegean Islands', 'Νησιά του Αιγαίου'], url: `${SITE}/`, logo: `${SITE}/apple-touch-icon.png`, sameAs: ['https://www.instagram.com/egeninadalari/'] };
+  const site = { '@type': 'WebSite', '@id': `${url}#site`, name: T.siteTitle, url, inLanguage: T.htmlLang, publisher: { '@id': `${SITE}/#org` } };
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, site] }).replace(/</g, '\\u003c')}</script>`;
+}
 for (const L of LANGS) {
   const T = { ...UI[L] }, N = L === 'tr' ? null : NAMES[L], C = L === 'tr' ? null : CONTENT[L];
   const LP = NAMES.paths[L];
@@ -49,7 +55,7 @@ for (const L of LANGS) {
     .replace('__T__', () => js(T)).replace('__LP__', () => js(LP)).replace('__GRF__', () => js(GRF))
     .replace('__NAMES__', () => js(N)).replace('__CONTENT__', () => js(C))
     .replace('__GEO__', () => geo).replace('__ADJ__', () => adjRaw)
-    .replace('__HREFLANG__', () => hreflang(ctx, 'home') + ogImg('/assets/hero-santorini-1600.jpg', [1600, 1067], T.heroAlt))
+    .replace('__HREFLANG__', () => hreflang(ctx, 'home') + ogImg('/assets/hero-santorini-1600.jpg', [1600, 1067], T.heroAlt) + homeLd(L, T, LP))
     .replace('__IDEAS__', () => '')
     .replace('__ENISL__', () => js(NAMES.en.islands))
     .replaceAll('__GUIDESLINK__', () => T.navGuides ? `<a href="/${LP.guides}/">${esc(T.navGuides)}</a>` : '')
