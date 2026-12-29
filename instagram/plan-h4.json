@@ -89,8 +89,12 @@
     "video_url": "https://egeninadalari.com/ig/h4/uyari-mikonos-vize.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "17926043805525518",
+   "permalink": "https://www.instagram.com/reel/DhiiAqDovp3/",
+   "kanal": "instagram-api",
+   "hikaye_media_id": "18090727709328260"
   },
   {
    "date": "2026-12-30",
