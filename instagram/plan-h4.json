@@ -71,8 +71,12 @@
     "image_url": "https://egeninadalari.com/ig/h4/story-vize12.jpg"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "18107582501469379",
+   "permalink": "https://www.instagram.com/p/Dhhx-bpjtWl/",
+   "kanal": "instagram-api",
+   "hikaye_media_id": "18141746869782057"
   },
   {
    "date": "2026-12-29",
