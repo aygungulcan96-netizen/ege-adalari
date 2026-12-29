@@ -17,7 +17,8 @@
    "onay": false,
    "paylasildi": false,
    "hikaye_paylasildi": false,
-   "ertelendi": "h5 planına taşınacak (Can onayı, 28 Aralık)"
+   "ertelendi": "h5 planına taşınacak (Can onayı, 28 Aralık)",
+   "tasindi": "plan-h5.json"
   },
   {
    "date": "2026-12-28",
