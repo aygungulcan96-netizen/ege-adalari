@@ -48,8 +48,12 @@
     "video_url": "https://egeninadalari.com/ig/h4/bilmece-milos.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "18046129214838575",
+   "permalink": "https://www.instagram.com/reel/DhhgJFUhuMX/",
+   "kanal": "instagram-api",
+   "hikaye_media_id": "18213802348374138"
   },
   {
    "date": "2026-12-29",
