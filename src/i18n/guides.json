@@ -122,6 +122,16 @@
     "auto": "trRoutes"
    },
    {
+    "h": "En çok aranan hatlar",
+    "list": [
+     "[[route:cesme-sakiz|Çeşme – Sakız feribotu]]: Ocak 2027 kalkış saatleri ve bilet fiyatları",
+     "[[route:ayvalik-midilli|Ayvalık – Midilli feribotu]]: yolcu, otomobil ve motosiklet fiyatları",
+     "[[route:marmaris-rodos|Marmaris – Rodos feribotu]]: günübirlik ve açık dönüş fiyatı",
+     "[[route:kas-meis|Kaş – Meis feribotu]]: süre, saatler ve saat farkı",
+     "[[route:kusadasi-patmos|Kuşadası – Patmos feribotu]]: 2026 yaz tarifesi ve fiyatlar"
+    ]
+   },
+   {
     "h": "Hangi hattı seçmeli?",
     "list": [
      "En kısa geçişler: Kaş–Meis (15–30 dk), Çeşme–Sakız, Bodrum–İstanköy ve Kuşadası–Sisam. Günübirlik gezi için en uygun hatlar bunlar.",
@@ -164,7 +174,8 @@
    "arabayla-yunan-adalarina",
    "ada-atlama-rehberi"
   ],
-  "upd": "7 Aralık 2026"
+  "upd": "30 Aralık 2026",
+  "mod": "2026-12-30"
  },
  {
   "id": "hangi-yunan-adasi",
@@ -178,7 +189,7 @@
    {
     "h": "Önce iki soruyu yanıtlayın",
     "list": [
-     "Schengen vizeniz var mı? Yoksa seçiminiz Türkiye kıyısına yakın, kapıda vize kapsamındaki 12 adayla sınırlı: Midilli, Sakız, Sisam, Rodos, İstanköy, Leros, Patmos, Kalimnos, Simi, Meis, Limni ve Semadirek.",
+     "Schengen vizeniz var mı? Yoksa seçiminiz Türkiye kıyısına yakın, kapıda vize kapsamındaki 12 adayla sınırlı: Midilli, Sakız, Sisam, Rodos, İstanköy, Leros, Patmos, Kalimnos, Simi, Meis, Limni ve [[island:semadirek|Semadirek]].",
      "Kaç gününüz var? 2–3 gün için Türkiye'den kısa geçişle ulaşılan bir ada (Sakız, İstanköy, Meis, Sisam) yeterli. Bir hafta ve üzeri için Kiklad'da ada atlama rotası kurabilirsiniz."
     ]
    },
@@ -188,7 +199,7 @@
    {
     "h": "Ünlü adalar mı, sakin adalar mı?",
     "p": [
-     "Santorini ve Mikonos dünyanın en çok bilinen adaları; manzara ve gece hayatı eşsiz ama Temmuz–Ağustos'ta kalabalık ve pahalılar. Aynı beyaz-mavi Kiklad mimarisini daha sakin bulmak için Folegandros, Sifnos, Milos ya da Amorgos'a bakın. Ailelerle uzun kumsal ve kolay ulaşım arıyorsanız Naksos ve Paros en dengeli seçenekler.",
+     "Santorini ve Mikonos dünyanın en çok bilinen adaları; manzara ve gece hayatı eşsiz ama Temmuz–Ağustos'ta kalabalık ve pahalılar. Aynı beyaz-mavi Kiklad mimarisini daha sakin bulmak için Folegandros, Sifnos, Milos ya da Amorgos'a bakın. Ailelerle uzun kumsal ve kolay ulaşım arıyorsanız [[island:naxos|Naksos]] ve Paros en dengeli seçenekler.",
      "Türkiye'den kısa kaçamak için Sakız (Çeşme'den), İstanköy (Bodrum'dan) ve Meis (Kaş'tan) en pratik adalar; geçişler bir saatin altında."
     ]
    },
@@ -239,7 +250,7 @@
    {
     "h": "Ay ay kısa özet",
     "list": [
-     "Kasım–Mart: Büyük adalar (Rodos, Girit, Midilli, Sakız, Siros) yaşamaya devam eder; küçük adalarda otel ve tavernaların çoğu kapalıdır. Feribotlar seyrek, deniz yüzmek için soğuk.",
+     "Kasım–Mart: Büyük adalar (Rodos, [[island:girit|Girit]], Midilli, Sakız, Siros) yaşamaya devam eder; küçük adalarda otel ve tavernaların çoğu kapalıdır. Feribotlar seyrek, deniz yüzmek için soğuk.",
      "Nisan: Çiçekli yürüyüşler ve Paskalya kutlamaları. Yaz tarifeleri genellikle bu dönemde açıklanıyor.",
      "Mayıs: Adalar açılıyor, kalabalık yok; deniz hâlâ serin.",
      "Haziran: Deniz ısınıyor, feribotlar sıklaşıyor. Yaz için en dengeli ay.",
@@ -298,7 +309,7 @@
    {
     "h": "Bağlantı adalarını kullanın",
     "p": [
-     "Kiklad'da Paros, Naksos ve Siros, Onikiada'da Rodos ve İstanköy, Kuzey Ege'de Midilli ve Sakız neredeyse her adaya feribotla bağlanıyor. İki küçük ada arasında doğrudan sefer yoksa çoğu zaman bu adalardan biri üzerinden aktarma yapılıyor."
+     "Kiklad'da Paros, [[island:naxos|Naksos]] ve Siros, Onikiada'da Rodos ve İstanköy, Kuzey Ege'de Midilli ve Sakız neredeyse her adaya feribotla bağlanıyor. İki küçük ada arasında doğrudan sefer yoksa çoğu zaman bu adalardan biri üzerinden aktarma yapılıyor."
     ]
    },
    {
@@ -496,8 +507,8 @@
    {
     "h": "Üç liman, üç yön",
     "list": [
-     "Pire: Atina'nın ana limanı. Kiklad, Onikiada, Girit ve Saronik adalarına sefer burada. En çok seçenek bu limanda.",
-     "Rafina: Havalimanına en yakın liman; Andros, Tinos ve Mikonos'a yazın çok sık sefer var.",
+     "Pire: Atina'nın ana limanı. Kiklad, Onikiada, [[island:girit|Girit]] ve Saronik adalarına sefer burada. En çok seçenek bu limanda.",
+     "Rafina: Havalimanına en yakın liman; Andros, [[island:tinos|Tinos]] ve Mikonos'a yazın çok sık sefer var.",
      "Lavrio: Kea ve Kitnos gibi yakın adalara, ayrıca Kuzey Ege'ye bazı seferler."
     ],
     "after": [
@@ -532,7 +543,7 @@
    ],
    [
     "Mikonos'a Pire'den mi Rafina'dan mı gitmeli?",
-    "Rafina havalimanına yakın ve yazın günde 10–12 sefer var; Pire'den ise hızlı teknelerle yaklaşık 3 saatte gidilebiliyor. Hangisinin size uyduğu kalacağınız yere ve sefer saatine bağlı."
+    "Rafina havalimanına yakın ve yazın günde 10–12 sefer var: hızlı tekneler yaklaşık 2–3 saatte, araçlı feribotlar 4,5 saat civarında gidiyor. Pire'den de hızlı teknelerle yaklaşık 3 saatte gidilebiliyor. Kışın Rafina'dan yalnızca yavaş feribotlar var."
    ],
    [
     "Kapıda vizeyle Atina'ya gidebilir miyim?",
@@ -542,23 +553,61 @@
   "rel": [
    "kiklad-adalari",
    "ada-atlama-rehberi",
-   "hangi-yunan-adasi"
+   "dedeagac-atina-feribot"
   ],
-  "upd": "7 Aralık 2026"
+  "upd": "30 Aralık 2026",
+  "mod": "2026-12-30"
  },
  {
   "id": "kiklad-adalari",
-  "t": "Kiklad adaları rehberi: 23 ada, nasıl gidilir, hangisi kime göre",
+  "t": "Kiklad adaları hangileri, nerede? 23 adanın tam listesi",
   "h1": "Kiklad adaları rehberi",
-  "desc": "Santorini, Mikonos, Naksos, Paros, Milos ve diğer 23 Kiklad adası: her adanın öne çıkanları, en iyi dönem, ulaşım ve ada atlama ipuçları.",
+  "desc": "Kiklad adaları nerede, hangileri ve nasıl gidilir? Santorini, Mikonos, Naksos, Paros ve Milos dahil 23 adanın listesi, en iyi dönem ve feribot bilgileri.",
   "kick": "Ada grupları",
   "hero": "santorini",
   "lead": "Beyaz evler, mavi kubbeler ve rüzgâr değirmenleri denince akla gelen adalar Kiklad. Ege'nin ortasında, Atina'nın güneydoğusunda dizilen 23 ada, Yunan adalarının en çok ziyaret edilen grubu.",
   "blocks": [
    {
+    "h": "Kiklad adaları hangileri?",
+    "p": [
+     "Bu rehberde yer alan 23 Kiklad adası şunlar. Adaya dokununca rehberi açılır:"
+    ],
+    "chips": [
+     "santorini",
+     "mikonos",
+     "naxos",
+     "paros",
+     "milos",
+     "ios",
+     "andros",
+     "tinos",
+     "siros",
+     "kea",
+     "kitnos",
+     "serifos",
+     "sifnos",
+     "kimolos",
+     "antiparos",
+     "sikinos",
+     "folegandros",
+     "anafi",
+     "amorgos",
+     "donusa",
+     "kufonisia",
+     "sinusa",
+     "iraklia"
+    ]
+   },
+   {
+    "h": "Kiklad adaları nerede?",
+    "p": [
+     "Kiklad adaları Ege Denizi'nin ortasında, Atina'nın güneydoğusunda ve Girit'in kuzeyinde. Atina'ya en yakını Kea; en güneydekiler Santorini ve Anafi. Türkiye kıyısına yakın olan Rodos, İstanköy ve Simi ise başka bir gruba, [[guide:onikiada-adalari|Onikiada'ya]] ait."
+    ]
+   },
+   {
     "h": "Kiklad'a nasıl gidilir?",
     "p": [
-     "Türkiye kıyısından Kiklad'a doğrudan feribot yok ve adalar kapıda vize programına dahil değil; Schengen vizesi gerekiyor. En pratik yol Atina'ya uçup Pire ya da Rafina'dan feribota binmek ([[guide:atina-uzerinden-yunan-adalari|Atina üzerinden rehberi]]). Santorini, Mikonos, Naksos, Paros ve Milos'un havalimanı da var."
+     "Türkiye kıyısından Kiklad'a doğrudan feribot yok ve adalar kapıda vize programına dahil değil; Schengen vizesi gerekiyor. En pratik yol Atina'ya uçup Pire ya da Rafina'dan feribota binmek ([[guide:atina-uzerinden-yunan-adalari|Atina üzerinden rehberi]]). Santorini, Mikonos, [[island:naxos|Naksos]], Paros ve Milos'un havalimanı da var."
     ]
    },
    {
@@ -578,6 +627,14 @@
     "Santorini, Mikonos, Naksos, Paros, Milos, İos, Andros, Tinos, Siros, Kea, Kitnos, Serifos, Sifnos, Kimolos, Antiparos, Sikinos, Folegandros, Anafi, Amorgos, Donusa, Kufonisia, Sinusa ve İraklia başta olmak üzere 23 ada."
    ],
    [
+    "Kiklad adaları nerede?",
+    "Ege Denizi'nin ortasında, Atina'nın güneydoğusunda ve Girit'in kuzeyinde. Yunanistan'a bağlılar."
+   ],
+   [
+    "Türkiye'den Kiklad adalarına feribot var mı?",
+    "Doğrudan feribot yok. En pratik yol Atina'ya uçup Pire ya da Rafina'dan feribota binmek; Schengen vizesi gerekiyor."
+   ],
+   [
     "Kiklad adalarına kapıda vizeyle gidilir mi?",
     "Hayır, Kiklad adaları kapıda vize programına dahil değil; Schengen vizesi gerekiyor."
    ],
@@ -591,7 +648,8 @@
    "atina-uzerinden-yunan-adalari",
    "hangi-yunan-adasi"
   ],
-  "upd": "7 Aralık 2026"
+  "upd": "30 Aralık 2026",
+  "mod": "2026-12-30"
  },
  {
   "id": "onikiada-adalari",
@@ -652,7 +710,7 @@
    {
     "h": "Türkiye'den Kuzey Ege'ye",
     "p": [
-     "Ayvalık, Dikili, Aliağa ve Akçay'dan Midilli'ye; Çeşme'den Sakız'a; Kuşadası ve Seferihisar'dan Sisam'a feribot var. Midilli, Sakız, Sisam, Limni ve Semadirek kapıda vize kapsamında. Hatların fiyat ve süreleri [[guide:turkiyeden-yunan-adalarina-feribot|Türkiye'den feribot rehberinde]]."
+     "Ayvalık, Dikili, Aliağa ve Akçay'dan Midilli'ye; Çeşme'den Sakız'a; Kuşadası ve Seferihisar'dan Sisam'a feribot var. Midilli, Sakız, Sisam, Limni ve [[island:semadirek|Semadirek]] kapıda vize kapsamında. Hatların fiyat ve süreleri [[guide:turkiyeden-yunan-adalarina-feribot|Türkiye'den feribot rehberinde]]."
     ]
    },
    {
@@ -685,8 +743,116 @@
   "rel": [
    "turkiyeden-yunan-adalarina-feribot",
    "yunan-adalari-kapida-vize",
-   "hangi-yunan-adasi"
+   "dedeagac-atina-feribot"
   ],
   "upd": "7 Aralık 2026"
+ },
+ {
+  "id": "dedeagac-atina-feribot",
+  "t": "Dedeağaç Atina feribotu var mı? Aktarmalı yol ve seçenekler",
+  "h1": "Dedeağaç – Atina feribotu var mı?",
+  "desc": "Dedeağaç'tan Atina'ya doğrudan feribot yok. Limni aktarmalı gemi yolu, bağlanan günler ve saatler, uçak, otobüs ve arabayla süreler tek sayfada.",
+  "kick": "Ulaşım",
+  "hero": "limni",
+  "upd": "30 Aralık 2026",
+  "mod": "2026-12-30",
+  "lead": "Kısa yanıt: Dedeağaç'tan (Aleksandrupoli) Atina'ya doğrudan feribot yok. Denizden gitmek isterseniz Limni'de gemi değiştirip Atina yakınındaki Lavrio limanına varabilirsiniz. En hızlı yol ise uçak.",
+  "blocks": [
+   {
+    "h": "Seçenekler bir bakışta",
+    "table": {
+     "head": [
+      "Yol",
+      "Yaklaşık süre",
+      "Kimin için?"
+     ],
+     "rows": [
+      [
+       "Uçak",
+       "1 saat uçuş",
+       "Zamanı kısıtlı olanlar"
+      ],
+      [
+       "Araba",
+       "9–10 saat",
+       "Yolda Kavala ve Selanik'i görmek isteyenler"
+      ],
+      [
+       "Otobüs (KTEL)",
+       "11 saat civarı",
+       "Arabasız ve bütçeli gidenler"
+      ],
+      [
+       "Feribot, Limni aktarmalı",
+       "23 saat (salı kalkışlı)",
+       "Yolda ada görmek isteyenler"
+      ]
+     ]
+    }
+   },
+   {
+    "h": "Feribotla: Dedeağaç – Limni – Lavrio",
+    "p": [
+     "Yolculuk iki ayrı gemi ve iki ayrı biletle yapılıyor. Kış tarifesinde iki geminin aynı gün bağlandığı tek gün salı:"
+    ],
+    "ol": [
+     "[[route:dedeagac-limni|Dedeağaç – Limni]]: salı 08.00'de kalkış, 13.00'te varış. Fast Ferries, Semadirek'e uğruyor.",
+     "Limni'de (Myrina) yaklaşık 9 saat ara: kaleyi gezip sahilde yemek yemeye yeter.",
+     "[[route:lavrio-limni|Limni – Lavrio]]: salı 21.45'te kalkış, çarşamba 07.00'de varış. Seajets, Agios Efstratios'a uğruyor.",
+     "Lavrio'dan Atina merkezine karayoluyla yaklaşık 1 saat."
+    ],
+    "after": [
+     "Dedeağaç gemisi pazartesi, salı ve cumartesi; Limni – Lavrio gemisi salı, perşembe ve pazar kalkıyor. Cumartesi yola çıkarsanız pazar akşamına kadar Limni'de bir gece kalmış olursunuz.",
+     "Bu saatler gtp.gr'deki kış tarifesinden. Dedeağaç – Limni seferleri 27 Şubat 2027'ye kadar yayımlandı; sonrasını yola çıkmadan kontrol edin. İlk gemi hava nedeniyle gecikirse ikinciyi kaçırabilirsiniz, bu yüzden Atina'daki uçuşunuzu aynı güne koymayın."
+    ]
+   },
+   {
+    "h": "Uçakla",
+    "p": [
+     "Dedeağaç Havalimanı'ndan (AXD) Atina'ya doğrudan uçuş var ve uçuş yaklaşık 1 saat sürüyor. Acele ediyorsanız ya da Atina'dan bir adaya devam edecekseniz en mantıklı seçenek bu."
+    ]
+   },
+   {
+    "h": "Karayoluyla",
+    "p": [
+     "Arabayla Kavala ve Selanik üzerinden yaklaşık 9–10 saat. Otobüsleri KTEL Evros işletiyor; yolculuk 11 saat civarında, güncel saatleri firmadan sorun. Dedeağaç – Selanik arasındaki trenler askıda görünüyor; trene güvenerek plan yapmadan önce Hellenic Train'den kontrol edin."
+    ]
+   },
+   {
+    "h": "Asıl hedefiniz bir ada mı?",
+    "p": [
+     "O zaman Atina'ya hiç inmeniz gerekmeyebilir. Dedeağaç'tan [[island:semadirek|Semadirek]] 1 saat 45 dakika, [[island:limni|Limni]] 5 saat. Kiklad adaları için ise Atina'ya geçip Pire ya da Rafina'dan devam etmek gerekiyor: [[guide:atina-uzerinden-yunan-adalari|Atina üzerinden Yunan adaları]]."
+    ]
+   },
+   {
+    "h": "Vize",
+    "p": [
+     "Dedeağaç anakarada olduğu için Schengen vizesi (ya da yeşil pasaport) gerekiyor. [[guide:yunan-adalari-kapida-vize|Kapıda vize]] bu yolculukta geçerli değil."
+    ]
+   }
+  ],
+  "faq": [
+   [
+    "Dedeağaç'tan Atina'ya feribot var mı?",
+    "Doğrudan feribot yok. Limni'de aktarma yaparak Lavrio limanına gidilebiliyor; Lavrio Atina'ya karayoluyla yaklaşık 1 saat."
+   ],
+   [
+    "Dedeağaç Atina arası feribot kaç saat?",
+    "Limni aktarmalı yolculuk, aradaki bekleme dahil yaklaşık 23 saat (2026–2027 kış tarifesi, salı kalkışı)."
+   ],
+   [
+    "Dedeağaç Atina arası arabayla kaç saat?",
+    "Selanik üzerinden yaklaşık 9–10 saat."
+   ],
+   [
+    "Dedeağaç'tan hangi adalara feribot var?",
+    "Semadirek'e (1 saat 45 dakika) ve Semadirek üzerinden Limni'ye (5 saat) feribot var."
+   ]
+  ],
+  "rel": [
+   "atina-uzerinden-yunan-adalari",
+   "kuzey-ege-adalari",
+   "arabayla-yunan-adalarina"
+  ]
  }
 ]

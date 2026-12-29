@@ -294,7 +294,7 @@ const PR=[
 ['egina','pire','40 dk – 1 sa 25 dk','Hellenic Seaways, Aegina Ferries, Saronic Ferries','Tüm yıl; günde 7–9','aeginaport/piraeusport'],
 ['andros','rafina','1 sa 50 dk – 1 sa 55 dk','Golden Star, Seajets, Fast Ferries','Tüm yıl; yazın günde 7–9, kışın 2–3','gavrioport/rafinaport'],
 ['tinos','rafina','3 sa 30 dk – 3 sa 50 dk','Golden Star, Seajets, Fast Ferries','Tüm yıl; yazın günde 10–12, kışın 2–3','rafinaport/tinosport'],
-['mikonos','rafina','4 sa 20 dk – 4 sa 55 dk','Golden Star, Seajets, Fast Ferries','Tüm yıl; yazın günde 10–12, kışın 2–3','tourlosport/rafinaport'],
+['mikonos','rafina','2 sa 5 dk – 4 sa 55 dk','Golden Star, Seajets, Fast Ferries','Tüm yıl; yazın günde 10–12, kışın 2–3. Hızlı tekneler yalnızca sezonda','tourlosport/rafinaport'],
 ['naxos','rafina','3 sa 20 dk – 5 sa 50 dk','Seajets, Golden Star, Fast Ferries','Nisan–Ekim; geçen yaz günde 1–4','naxosport/rafinaport'],
 ['ios','rafina','5 sa 5 dk','Golden Star','Haziran–Eylül; geçen yaz günde ~1','iosport/rafinaport'],
 ['santorini','rafina','6 sa 5 dk – 6 sa 15 dk','Golden Star','Haziran–Eylül; geçen yaz günde ~1','santoriniport/rafinaport'],
@@ -315,6 +315,7 @@ const PR=[
 ['limni','dedeagac','5 sa','Fast Ferries','Tüm yıl; haftada 3, Semadirek üzerinden','alexandroupoliport/lemnosport'],
 ['folegandros','lavrio','13 sa 50 dk','Hellenic Seaways','Aralık–Nisan haftada ~1; yaz tarifesi henüz yayımlanmadı','lavrioport/folegandrosport'],
 ['ios','lavrio','12 sa 10 dk','Hellenic Seaways','Aralık–Nisan haftada ~1; yaz tarifesi henüz yayımlanmadı','lavrioport/iosport'],
+['limni','lavrio','8 sa 30 dk – 12 sa 50 dk','Seajets','Tüm yıl; haftada 2–4, Agios Efstratios üzerinden','lemnosport/lavrioport'],
 ['naxos','lavrio','9 sa 45 dk','Hellenic Seaways','Aralık–Nisan haftada ~1; yaz tarifesi henüz yayımlanmadı','lavrioport/naxosport'],
 ['paros','lavrio','8 sa 10 dk','Hellenic Seaways','Aralık–Nisan haftada ~1; yaz tarifesi henüz yayımlanmadı','lavrioport/parosport'],
 ['sikinos','lavrio','13 sa','Hellenic Seaways','Aralık–Nisan haftada ~1; yaz tarifesi henüz yayımlanmadı','lavrioport/sikinosport'],
@@ -536,7 +537,7 @@ const TRR=[
 ['fethiye','rodos','1 sa 30 dk','Tilos Travel, İDO','Kışın haftada 3; yaz tarifesi henüz açıklanmadı',''],
 ['kas','meis','15–30 dk','Meis Express, Meis Ferry Lines, Ertürk Lines','Yıl boyu; kışın seferler azalabilir',''],
 ['seferihisar','sisam','yaklaşık 1 sa','İDO','2026\'da 1 Mayıs–Eylül sonu, Vathi limanına; 2027 tarifesi henüz açıklanmadı','','vathysamosport'],
-['kusadasi','patmos','2 sa 15 dk','İDO','2026\'da 26 Mayıs\'tan itibaren yaz sezonu; 2027 tarifesi henüz açıklanmadı','']
+['kusadasi','patmos','2 sa – 2 sa 15 dk','İDO','2026\'da 26 Mayıs\'tan itibaren yaz sezonu; 2027 tarifesi henüz açıklanmadı','']
 ];
 // Türk hatlarında yetişkin bilet fiyatı (euro): [tek yön en az, en çok, gidiş-dönüş en az, en çok, araç tek yön]. Kaynak: firmaların kendi siteleri, 17 Aralık 2026.
 const TRP={'cesme-sakiz':[38,40,50,50],'bodrum-kos':[25,25,35,40],'kusadasi-sisam':[37,37,45,55],'ayvalik-midilli':[25,35,40,45,75],'dikili-midilli':[35,35,45,45],'akcay-midilli':[35,35,45,45],'kas-meis':[25,25,30,40],'fethiye-rodos':[60,60,85,85],'turgutreis-leros':[50,50,60,80],'bodrum-leros':[50,50],'seferihisar-sisam':[35,35,45,60],'kusadasi-patmos':[50,50,70,90]};

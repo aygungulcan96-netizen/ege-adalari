@@ -1,0 +1,488 @@
+{
+ "_not": "Yalnızca Türkçe sayfalar. islands: başlık/açıklama/SSS; routes: Türkiye hatlarına ek bölüm (saat, fiyat, limanda). Fiyat ve saatler firmaların kendi sitelerinden; 'upd' tarihini her kontrolde yenile.",
+ "islands": {
+  "girit": {
+   "t": "Girit adası gezi rehberi: nerede, nasıl gidilir, gezilecek yerler",
+   "desc": "Girit nerede, Türkiye'den nasıl gidilir? Knossos, Hanya, Balos ve Elafonisi; hangi limana inilir, ne yenir, ne zaman gidilir. Feribot süreleriyle.",
+   "faq": [
+    [
+     "Girit nerede?",
+     "Girit, Ege Denizi'nin güney ucunda, Kiklad adalarının güneyinde. Yunanistan'ın en büyük adası; başlıca kentleri Kandiye (Heraklion), Hanya ve Resmo."
+    ],
+    [
+     "Türkiye'den Girit'e nasıl gidilir?",
+     "Türkiye'den doğrudan feribot hattı yok. En pratik yol Atina'ya uçup oradan uçakla ya da Pire'den gece feribotuyla devam etmek; feribot Kandiye'ye 7 sa 25 dk – 11 sa 10 dk arasında varıyor."
+    ],
+    [
+     "Girit'e kapıda vizeyle gidilir mi?",
+     "Hayır. Girit kapıda vize programındaki 12 ada arasında değil; Schengen vizesi ya da yeşil pasaport gerekiyor."
+    ],
+    [
+     "Santorini'den Girit'e feribot var mı?",
+     "Evet. Kandiye'ye 1 sa 35 dk – 4 sa 30 dk; yazın haftada 7–8, kışın 2–4 sefer."
+    ],
+    [
+     "Girit'e ne zaman gidilir?",
+     "Nisan–Haziran ve Eylül–Ekim en rahat dönem. Samaria Kanyonu Mayıs–Ekim arasında açık."
+    ]
+   ]
+  },
+  "tinos": {
+   "t": "Tinos adası gezi rehberi: nerede, nasıl gidilir, gezilecek yerler",
+   "desc": "Tinos nerede, nasıl gidilir? Mikonos'a 15–35 dakika uzaklıktaki Kiklad adasının köyleri, güvercinlikleri, plajları, yemekleri ve feribot hatları.",
+   "faq": [
+    [
+     "Tinos nerede?",
+     "Tinos, Kiklad adalarının kuzeyinde, Andros ile Mikonos'un arasında."
+    ],
+    [
+     "Tinos'a nasıl gidilir?",
+     "Adada havalimanı yok; Rafina, Pire ya da komşu adalardan feribotla gidiliyor. En kolay bağlantılardan biri Mikonos: 15–35 dakika."
+    ],
+    [
+     "Tinos'a kapıda vizeyle gidilir mi?",
+     "Hayır. Tinos kapıda vize programındaki 12 ada arasında değil; Schengen vizesi ya da yeşil pasaport gerekiyor."
+    ],
+    [
+     "Mikonos'tan Tinos'a günübirlik gidilir mi?",
+     "Yazın evet: yolculuk 15–35 dakika. Dönüş feribotunun saatini gitmeden kontrol edin."
+    ],
+    [
+     "Tinos'a ne zaman gidilir?",
+     "Mayıs–Ekim arası. Yazın Kiklad'da kuzeyden esen meltem kuvvetli olabilir."
+    ]
+   ]
+  },
+  "naxos": {
+   "t": "Naksos adası gezi rehberi: nerede, nasıl gidilir, plajlar",
+   "desc": "Naksos (Naxos) nerede, nasıl gidilir? Kiklad'ın en büyük adasında plajlar, dağ köyleri, ne yenir ve Pire, Paros, Mikonos, Santorini feribot süreleri.",
+   "faq": [
+    [
+     "Naksos nerede?",
+     "Naksos (Naxos), Ege'nin ortasında, Kiklad adalarının tam merkezinde ve Paros'un hemen doğusunda. Kiklad'ın en büyük adası."
+    ],
+    [
+     "Naksos'a nasıl gidilir?",
+     "Pire'den feribotla 3 sa 35 dk – 6 sa 30 dk. Atina'dan küçük uçaklarla da gidiliyor. Paros'tan 25 dk – 1 sa 10 dk, Mikonos'tan 35 dk – 1 sa 25 dk."
+    ],
+    [
+     "Naksos'a kapıda vizeyle gidilir mi?",
+     "Hayır. Naksos kapıda vize programındaki 12 ada arasında değil; Schengen vizesi ya da yeşil pasaport gerekiyor."
+    ],
+    [
+     "Naksos mu Paros mu?",
+     "Uzun kumsallar, dağ köyleri ve yerel mutfak için Naksos; daha hareketli liman kasabaları için Paros. Aralarında kısa feribot olduğu için ikisini aynı tatile sığdırmak kolay."
+    ],
+    [
+     "Naksos'a ne zaman gidilir?",
+     "Mayıs–Ekim arası; denize girmek için Haziran–Eylül daha uygun."
+    ]
+   ]
+  },
+  "itaka": {
+   "t": "İtaka (İthaka) adası nerede, nasıl gidilir? Gezi rehberi",
+   "desc": "İtaka (İthaka) nerede? Odysseus'un adası İyon Denizi'nde, Kefalonya'nın yanında. Nasıl gidilir, gezilecek köyler, plajlar ve en iyi dönem.",
+   "faq": [
+    [
+     "İthaka nerede?",
+     "İtaka ya da İthaka (Yunanca Ithaki), Yunanistan'ın batısındaki İyon Denizi'nde, Kefalonya'nın hemen kuzeydoğusunda. Ege'de değil."
+    ],
+    [
+     "İtaka'ya nasıl gidilir?",
+     "Kefalonya'dan (Sami) kısa feribotla; anakaradan Astakos ve Patras hatları da var. Adada havalimanı yok, en yakını Kefalonya'da."
+    ],
+    [
+     "İtaka, Odysseus'un adası mı?",
+     "Homeros'un Odysseia'sında kahramanın yurdu İthake'dir ve ada geleneksel olarak orası kabul edilir. Arkeologlar arasında yerin kesinliği hâlâ tartışılıyor."
+    ],
+    [
+     "İtaka'ya kapıda vizeyle gidilir mi?",
+     "Hayır. İtaka kapıda vize programındaki 12 ada arasında değil; Schengen vizesi ya da yeşil pasaport gerekiyor."
+    ],
+    [
+     "İtaka'ya ne zaman gidilir?",
+     "Mayıs–Haziran ve Eylül en sakin ve rahat dönem."
+    ]
+   ]
+  },
+  "semadirek": {
+   "t": "Semadirek adası nerede, nasıl gidilir? Gezi rehberi",
+   "desc": "Semadirek (Samothraki) adasına Dedeağaç'tan 1 saat 45 dakikada nasıl gidilir? Şelaleler, Büyük Tanrılar Tapınağı, plajlar, vize ve feribot bilgileri.",
+   "faq": [
+    [
+     "Semadirek nerede?",
+     "Semadirek (Samothraki), Kuzey Ege'de, Gökçeada'nın kuzeyinde ve Dedeağaç'ın güneyinde. Yunanistan'a bağlı."
+    ],
+    [
+     "Türkiye'den Semadirek'e nasıl gidilir?",
+     "İpsala sınır kapısından Dedeağaç'a (Aleksandrupoli) karayoluyla, oradan 1 saat 45 dakikalık feribotla. Türkiye limanlarından düzenli hat bilgimiz yok."
+    ],
+    [
+     "Semadirek'e kapıda vizeyle gidilir mi?",
+     "Ada programdaki 12 adadan biri, ama kapıda vize yalnızca Türkiye'den doğrudan deniz yoluyla girişte geçerli. Dedeağaç üzerinden gitmek için Schengen vizesi ya da yeşil pasaport gerekiyor."
+    ],
+    [
+     "Semadirek feribotu kışın çalışıyor mu?",
+     "Evet, Dedeağaç hattı tüm yıl çalışıyor: kışın haftada yaklaşık 7, geçen yaz 8–11 sefer."
+    ],
+    [
+     "Semadirek'e ne zaman gidilir?",
+     "Haziran–Eylül arası; şelale ve doğal havuzlar için en uygun dönem."
+    ]
+   ]
+  }
+ },
+ "routes": {
+  "cesme-sakiz": {
+   "upd": "30 Aralık 2026",
+   "t": "Çeşme Sakız feribotu: sefer saatleri ve bilet fiyatı 2027",
+   "desc": "Çeşme'den Sakız'a Ocak 2027 feribot saatleri, yetişkin ve çocuk bilet fiyatları, süre ve firmalar. Tek yön 38 €'dan, gidiş-dönüş 50 €.",
+   "blocks": [
+    {
+     "h": "Çeşme – Sakız sefer saatleri (Ocak 2027)",
+     "p": [
+      "Ertürk Lines'ın sitesinde yayımlanan kış seferleri. Her sefer her gün yapılmıyor; gününüzü firmanın sitesinden doğrulayın."
+     ],
+     "table": {
+      "head": [
+       "Yön",
+       "Kalkış saatleri",
+       "Not"
+      ],
+      "rows": [
+       [
+        "Çeşme → Sakız",
+        "09.00",
+        "Hızlı tekne; 22–30 Ocak'ta her gün"
+       ],
+       [
+        "Çeşme → Sakız",
+        "09.50 ve 18.00",
+        "Apostolos S.; belirli günler"
+       ],
+       [
+        "Sakız → Çeşme",
+        "16.30",
+        "Hızlı tekne; 22–30 Ocak'ta her gün"
+       ],
+       [
+        "Sakız → Çeşme",
+        "08.00 ve 16.00",
+        "Apostolos S.; belirli günler"
+       ]
+      ]
+     },
+     "after": [
+      "Günübirlik için en rahat plan: sabah 09.00'da gidip 16.30'da dönmek."
+     ]
+    },
+    {
+     "h": "Çeşme – Sakız feribot bilet fiyatları",
+     "table": {
+      "head": [
+       "Firma / gemi",
+       "Yolcu",
+       "Tek yön",
+       "Gidiş-dönüş"
+      ],
+      "rows": [
+       [
+        "Ertürk hızlı tekne",
+        "Yetişkin",
+        "40 €",
+        "50 €"
+       ],
+       [
+        "",
+        "6–12 yaş",
+        "30 €",
+        "35 €"
+       ],
+       [
+        "",
+        "0–6 yaş",
+        "25 €",
+        "25 €"
+       ],
+       [
+        "Apostolos S.",
+        "Yetişkin",
+        "38 €",
+        "50 €"
+       ],
+       [
+        "",
+        "6–12 yaş",
+        "25 €",
+        "35 €"
+       ],
+       [
+        "",
+        "0–6 yaş",
+        "15 €",
+        "20 €"
+       ],
+       [
+        "İDO (2026 yazı)",
+        "Yetişkin",
+        "30 €",
+        "50 €"
+       ]
+      ]
+     },
+     "after": [
+      "Ertürk'te aynı gün ve farklı gün dönüş fiyatı aynı. Birçok kış seferinde araç alınmıyor; arabayla gidecekseniz önce firmaya sorun."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Çeşme Sakız feribotu saat kaçta?",
+     "Ocak 2027'de hızlı tekne Çeşme'den 09.00'da, Sakız'dan 16.30'da kalkıyor. Belirli günlerde 09.50 ve 18.00 kalkışları da var."
+    ]
+   ]
+  },
+  "ayvalik-midilli": {
+   "upd": "30 Aralık 2026",
+   "t": "Ayvalık Midilli feribotu: bilet fiyatı, araç ücreti, süre",
+   "desc": "Ayvalık'tan Midilli'ye feribot fiyatları: yolcu, çocuk, otomobil ve motosiklet. Hızlı tekneyle 45, araçlı feribotla 90 dakika; limanda bulunma süresi.",
+   "blocks": [
+    {
+     "h": "Ayvalık – Midilli feribot fiyatları",
+     "p": [
+      "Jalem Tur'un sitesindeki fiyatlar:"
+     ],
+     "table": {
+      "head": [
+       "",
+       "Tek yön",
+       "Gidiş-dönüş"
+      ],
+      "rows": [
+       [
+        "Yetişkin, deniz otobüsü (45 dk)",
+        "35 €",
+        "45 €"
+       ],
+       [
+        "Yetişkin, araçlı feribot (90 dk)",
+        "30 €",
+        "40 €"
+       ],
+       [
+        "Çocuk 6–12, deniz otobüsü",
+        "22,5 €",
+        "27,5 €"
+       ],
+       [
+        "Çocuk 6–12, araçlı feribot",
+        "20 €",
+        "25 €"
+       ],
+       [
+        "Otomobil / SUV",
+        "75 €",
+        "110 €"
+       ],
+       [
+        "Motosiklet",
+        "40 €",
+        "60 €"
+       ],
+       [
+        "Karavan",
+        "120 €",
+        "180 €"
+       ]
+      ]
+     },
+     "after": [
+      "Bunlara ek olarak firma, Ayvalık çıkışında 300 TL liman vergisi ve 1.250 TL yurt dışı çıkış harcı ödendiğini belirtiyor. Araçlar için ayrıca liman ücreti var (otomobil 750 TL). TL tutarları yılbaşında değişebilir."
+     ]
+    },
+    {
+     "h": "Sefer günleri ve saatleri",
+     "p": [
+      "Bahar ve yaz aylarında her gün sabah ve akşam karşılıklı sefer var; kışın yalnızca haftanın belirli günlerinde. İDO, 2026 ilkbahar ve yaz seferlerinde Ayvalık'tan 11.00'de, Midilli'den 16.00'da kalkıyordu. Kış günleri için firmaların bilet ekranına bakın."
+     ]
+    },
+    {
+     "h": "Limanda ne zaman olmalı?",
+     "p": [
+      "Schengen vizesi ya da yeşil pasaportla gidiyorsanız kalkıştan en az 60 dakika, kapıda vize alacaksanız 90–120 dakika önce Ayvalık Limanı'nda olun."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Ayvalık'tan Midilli'ye arabayla geçiş ne kadar?",
+     "Jalem Tur'da otomobil tek yön 75 €, gidiş-dönüş 110 €. Yolcu biletleri ve liman ücretleri ayrıca ödeniyor."
+    ]
+   ]
+  },
+  "marmaris-rodos": {
+   "upd": "30 Aralık 2026",
+   "t": "Marmaris Rodos feribotu: bilet fiyatı, süre, günübirlik",
+   "desc": "Marmaris'ten Rodos'a feribot yaklaşık 1 saat. Günübirlik gidiş-dönüş 60 €, farklı gün dönüşlü bilet 95 €. Firmalar, sezon ve vize bilgisi.",
+   "blocks": [
+    {
+     "h": "Marmaris – Rodos feribot fiyatları",
+     "p": [
+      "Yeşil Marmaris'in sitesindeki yetişkin fiyatları:"
+     ],
+     "table": {
+      "head": [
+       "Bilet",
+       "Fiyat"
+      ],
+      "rows": [
+       [
+        "Günübirlik gidiş-dönüş",
+        "60 €"
+       ],
+       [
+        "Farklı gün dönüş",
+        "95 €"
+       ]
+      ]
+     },
+     "after": [
+      "Fiyat sezona ve gemiye göre değişiyor; tek yön, çocuk ve araç fiyatını tarih seçerek firmanın sitesinde görebilirsiniz."
+     ]
+    },
+    {
+     "h": "Günübirlik Rodos mümkün mü?",
+     "p": [
+      "Evet. Sabah gidip akşam dönen seferlerle Rodos Eski Şehri'ne tam gün ayırabilirsiniz; feribot limanı surların hemen yanında. Kışın seferler haftada 1–6 güne düştüğü için dönüş gününü önceden kontrol edin."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Marmaris'ten Rodos'a feribot bileti ne kadar?",
+     "Yeşil Marmaris'te yetişkin günübirlik gidiş-dönüş 60 €, farklı gün dönüşlü bilet 95 € (30 Aralık 2026)."
+    ],
+    [
+     "Marmaris'ten Rodos'a günübirlik gidilir mi?",
+     "Evet, yolculuk yaklaşık 1 saat; sabah gidip akşam dönülebiliyor."
+    ]
+   ]
+  },
+  "kas-meis": {
+   "upd": "30 Aralık 2026",
+   "t": "Kaş Meis feribotu: sefer saatleri, bilet fiyatı, kaç dakika",
+   "desc": "Kaş'tan Meis'e feribot kaç dakika, ne kadar? Süre, kalkış saatleri, 25 €'dan başlayan bilet fiyatı, saat farkı ve kapıda vize bilgisi.",
+   "blocks": [
+    {
+     "h": "Kaş – Meis sefer saatleri",
+     "p": [
+      "Kış seferleri seyrek. Meis Ferry Lines'ın yayımladığı 2027 kalkışları Kaş'tan 09.30'da: 30 Ocak, 27 Şubat, 6, 7, 10 ve 13 Mart. 2026 yazında iki firma çalışıyordu; sabah kalkışları çoğunlukla 09.30 ve 10.00'daydı."
+     ]
+    },
+    {
+     "h": "Saat farkına dikkat",
+     "p": [
+      "Kalkış saatleri yerel saate göre yazılıyor. Meis yazın Kaş'la aynı saatte, kışın (ekim sonundan mart sonuna kadar) 1 saat geride. Bu yüzden kış tarifesinde 09.30 kalkış, 08.37 varış gibi görünen saatler hata değil."
+     ]
+    },
+    {
+     "h": "Kaş – Meis feribot fiyatı",
+     "p": [
+      "Meis Express'te tek yön, Meis Ferry Lines'ta günübirlik gidiş-dönüş bileti 25 €'dan başlıyor."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Kaş ile Meis arasında saat farkı var mı?",
+     "Yazın yok. Kışın Meis, Türkiye'den 1 saat geride."
+    ],
+    [
+     "Kaş'tan Meis'e günübirlik gidilir mi?",
+     "Evet, en yaygın gidiş şekli bu. Ada küçük; liman, kale ve Mavi Mağara için bir gün yetiyor."
+    ]
+   ]
+  },
+  "kusadasi-patmos": {
+   "upd": "30 Aralık 2026",
+   "t": "Kuşadası Patmos feribotu: sefer saatleri, fiyat, süre",
+   "desc": "Kuşadası'ndan Patmos'a doğrudan feribot yaklaşık 2 saat. 2026 yaz tarifesi, sefer günleri, yetişkin ve çocuk bilet fiyatları ve 2027 sezonu.",
+   "blocks": [
+    {
+     "h": "Kuşadası – Patmos sefer saatleri",
+     "p": [
+      "İDO'nun 2026 yaz tarifesi böyleydi. Hat mevsimlik, kışın sefer yok; 2027 tarifesi henüz açıklanmadı."
+     ],
+     "table": {
+      "head": [
+       "Yön",
+       "Kalkış",
+       "Tahmini varış"
+      ],
+      "rows": [
+       [
+        "Kuşadası → Patmos",
+        "08.00",
+        "10.00"
+       ],
+       [
+        "Patmos → Kuşadası",
+        "17.00",
+        "19.00"
+       ]
+      ]
+     },
+     "after": [
+      "2026'da seferler 26 Mayıs – 27 Eylül arasındaydı: haziran, temmuz ve eylülde haftanın çoğunlukla 4 günü (çarşamba, cuma, cumartesi, pazar), ağustosta daha sık."
+     ]
+    },
+    {
+     "h": "Kuşadası – Patmos feribot fiyatları (2026)",
+     "table": {
+      "head": [
+       "Yolcu",
+       "Tek yön",
+       "Aynı gün dönüş",
+       "Farklı gün dönüş"
+      ],
+      "rows": [
+       [
+        "Yetişkin",
+        "50 €",
+        "70 €",
+        "90 €"
+       ],
+       [
+        "6–12 yaş",
+        "40 €",
+        "50 €",
+        "60 €"
+       ],
+       [
+        "0–5 yaş",
+        "20 €",
+        "20 €",
+        "20 €"
+       ]
+      ]
+     },
+     "after": [
+      "Ödeme, bileti aldığınız günün kuruyla TL olarak yapılıyor."
+     ]
+    },
+    {
+     "h": "Doğrudan sefer yoksa",
+     "p": [
+      "Kuşadası'ndan [[route:kusadasi-sisam|Sisam'a]] geçip oradan Patmos'a devam edebilirsiniz. İki ada gördüğünüz için bu yolda kapıda vize yetmez, Schengen vizesi gerekir."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Kuşadası'ndan Patmos'a günübirlik gidilir mi?",
+     "2026 yaz tarifesinde evet: 08.00'de gidip 17.00'de dönülebiliyordu, adada yaklaşık 7 saat kalıyor."
+    ]
+   ]
+  }
+ }
+}

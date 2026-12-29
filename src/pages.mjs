@@ -104,6 +104,14 @@ export function pages(S, adj, out, ctx) {
   const tripsWith = id => ID.trips.filter(t => t.stops.includes(id));
   const write = (p, html) => { fs.mkdirSync(out + p, { recursive: true }); fs.writeFileSync(out + p + 'index.html', html); };
   let n = 0;
+  // Yalnızca Türkçe: arama odaklı başlık, SSS ve hat bölümleri (src/i18n/seo-tr.json)
+  const SEO = L === 'tr' && ctx.seo ? ctx.seo : { islands: {}, routes: {} };
+  const fmt = t => esc(t).replace(/\[\[([a-z]+)(?::([\w-]+))?\|([^\]]+)\]\]/g, (m, k, id, txt) => {
+    const href = k === 'guide' ? `/${LP.guides}/${id}/` : k === 'island' ? `${P}/${id}/` : k === 'route' ? `${P}/${LP.ferries}/${id}/` : k === 'ideas' ? `${P}/${LP.ideas}/` : k === 'ferries' ? `${P}/${LP.ferries}/` : '#';
+    return `<a href="${href}">${txt}</a>`;
+  });
+  const tbl = t => `<div class="tblw"><table class="gt"><thead><tr>${t.head.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((x, i) => `<td>${i ? fmt(x) : `<b>${fmt(x)}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const faqSec = faqs => faqs.length ? `<section class="faq"><h2>${esc(T.faqH)}</h2>${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${fmt(a)}</p></details>`).join('')}</section>` : '';
   if (L === 'tr') { SITEMAP.length = 0; SITEMAP.push(['home', '1.0']); fs.mkdirSync(out + 'assets', { recursive: true }); fs.writeFileSync(out + 'assets/site.css', CSS); }
 
   const VISA = new Set(['semadirek', 'limni', 'midilli', 'sakiz', 'sisam', 'patmos', 'leros', 'kalimnos', 'kos', 'simi', 'rodos', 'meis']);
@@ -135,8 +143,9 @@ export function pages(S, adj, out, ctx) {
   for (const i of isl) {
     const same = isl.filter(x => x.g === i.g && x.id !== i.id);
     const tr = trOf(i.id), dr = direct(i.id), ex = extra(i.id), hb = hubs(i.id);
-    const title = T.pageTitle.replace('{n}', i.ad);
-    const desc = i.sum.length > 155 ? i.sum.slice(0, 152).replace(/\s\S*$/, '') + '…' : i.sum;
+    const sx = SEO.islands[i.id] || {}, sfaq = sx.faq || [];
+    const title = sx.t || T.pageTitle.replace('{n}', i.ad);
+    const desc = sx.desc || (i.sum.length > 155 ? i.sum.slice(0, 152).replace(/\s\S*$/, '') + '…' : i.sum);
     const ld = { '@context': 'https://schema.org', '@type': 'TouristDestination', name: i.ad, alternateName: i.gr.split(' · ').filter(Boolean), description: i.sum, url: `${SITE}${P}/${i.id}/`, inLanguage: L };
     const h2do = L === 'tr' ? T.whatToDoIn.replace('{loc}', loc(i.ad)) : T.whatToDoIn.replace('{n}', i.ad);
     const h2tr = L === 'tr' ? T.fromTurkeyTo.replace('{dat}', dat(i.ad)) : T.fromTurkeyTo.replace('{n}', i.ad);
@@ -169,7 +178,7 @@ ${PHOTOS_LIVE ? photoStrip(ctx, i.id) : ''}
     ${hb.length > PR.filter(r => r[0] === i.id).length ? `<p><b>${esc(T.fromMainland)}</b> ${hb.slice(PR.filter(r => r[0] === i.id).length).map(esc).join('; ')}.</p>` : ''}
     <p class="tiny">${esc(T.directExplain)}</p>
   </section>
-  ${affBox(i)}
+  ${faqSec(sfaq)}${affBox(i)}
   ${guideLinks(i)}
 </article>
 <aside class="side">
@@ -179,7 +188,7 @@ ${PHOTOS_LIVE ? photoStrip(ctx, i.id) : ''}
   ${tripsWith(i.id).length ? `<h2>${esc(IL.homeH)}</h2><ul class="isle-list one">${tripsWith(i.id).map(t => `<li><a href="${tUrl(t)}">${esc(IL.trips[t.id].t)}</a></li>`).join('')}</ul>` : ''}
 </aside>
 </div></div>`;
-    write(`${i.id}/`, shell(ctx, { title, desc, key: 'island:' + i.id, body, ld: [ld, crumbLd([[T.home, `${P}/`], [GRF[i.g], `${P}/${LP.islands}/`], [i.ad, `${P}/${i.id}/`]])], img: `/og/${i.id}.jpg` }));
+    write(`${i.id}/`, shell(ctx, { title, desc, key: 'island:' + i.id, body, ld: [ld, crumbLd([[T.home, `${P}/`], [GRF[i.g], `${P}/${LP.islands}/`], [i.ad, `${P}/${i.id}/`]]), faqLd(sfaq)], img: `/og/${i.id}.jpg` }));
     if (L === 'tr') SITEMAP.push(['island:' + i.id, MAJOR.has(i.id) ? '0.9' : '0.8']);
     n++;
   }
@@ -192,10 +201,10 @@ ${PHOTOS_LIVE ? photoStrip(ctx, i.id) : ''}
   for (const r of ROUTES) {
     const A = nm(r.a), B = nm(r.b), sa = short(A), sb = short(B);
     const fill = s => s.replaceAll('{a}', sa).replaceAll('{b}', sb).replaceAll('{abl}', abl(sa)).replaceAll('{dat}', dat(sb)).replaceAll('{dur}', r.dur || '');
-    const h1 = fill(T.routeH1), title = fill(r.price ? T.routeTitleP : T.routeTitle);
+    const h1 = fill(T.routeH1), rx = SEO.routes[r.slug] || {}, title = rx.t || fill(r.price ? T.routeTitleP : T.routeTitle);
     let lead = fill(r.dur ? T.routeLead : T.routeLeadNoDur) + (r.ops ? ' ' + T.operators + ': ' + r.ops + '.' : '') + (r.season ? ' ' + r.season + (/[.!]$/.test(r.season) ? '' : '.') : '');
     lead = lead.replace(/\.\.(?!\.)/g, '.');
-    const desc = lead.length > 158 ? lead.slice(0, 155).replace(/\s\S*$/, '') + '…' : lead;
+    const desc = rx.desc || (lead.length > 158 ? lead.slice(0, 155).replace(/\s\S*$/, '') + '…' : lead);
     const isl2 = [r.a, r.b].filter(x => byId[x]).map(x => byId[x]);
     const fromA = ROUTES.filter(x => x !== r && (x.a === r.a || x.b === r.a));
     const toB = ROUTES.filter(x => x !== r && (x.a === r.b || x.b === r.b));
@@ -210,6 +219,7 @@ ${PHOTOS_LIVE ? photoStrip(ctx, i.id) : ''}
       r.ops ? [fq(T.fqOps), T.faOps.replace('{ops}', r.ops)] : null,
       r.season ? [fq(T.fqSeason), r.season + (/[.!]$/.test(r.season) ? '' : '.')] : null,
       r.k === 'tr' ? [fq(T.fqVisa), T.faVisa.replaceAll('{b}', sb)] : null,
+      ...(rx.faq || []),
     ].filter(Boolean);
     const faqHtml = faqs.length ? `<section class="faq"><h2>${esc(T.faqH)}</h2>${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>` : '';
     const body = `
@@ -230,7 +240,7 @@ ${PHOTOS_LIVE ? photoStrip(ctx, i.id) : ''}
 <div class="band"><div class="wrap cols">
 <article class="main">
   ${r.k === 'tr' ? `<p class="note-box">${esc(T.visaNote)}${L === 'tr' && ctx.guides ? ` <a href="/${LP.guides}/yunan-adalari-kapida-vize/">Kapıda vize rehberi →</a> · <a href="/${LP.guides}/turkiyeden-yunan-adalarina-feribot/">Bütün hatlar ve fiyatlar →</a>` : ''}</p>` : ''}
-  ${isl2.map(x => `<section class="guide"><h2>${esc(T.guideH.replace('{n}', x.ad))}</h2><div class="g-in"><a href="${P}/${x.id}/" class="g-pc" tabindex="-1" aria-hidden="true">${postcard(x, true)}</a><div><p>${esc(x.sum)}</p><p class="tiny"><b>${esc(T.bestTime)}:</b> ${esc(x.zaman)}</p><p><a href="${P}/${x.id}/">${esc(T.guideMore)}</a></p></div></div></section>`).join('')}
+  ${(rx.blocks || []).map(b => `<section class="prose"><h2>${esc(b.h)}</h2>${(b.p || []).map(x => `<p>${fmt(x)}</p>`).join('')}${b.table ? tbl(b.table) : ''}${(b.after || []).map(x => `<p>${fmt(x)}</p>`).join('')}</section>`).join('')}${rx.blocks ? `<p class="tiny">Bu bölümdeki saat ve fiyatlar feribot firmalarının sitelerinden ve yayımladıkları tarifelerden, ${esc(rx.upd)} itibarıyla. Sezona göre değişebilir.</p>` : ''}${isl2.map(x => `<section class="guide"><h2>${esc(T.guideH.replace('{n}', x.ad))}</h2><div class="g-in"><a href="${P}/${x.id}/" class="g-pc" tabindex="-1" aria-hidden="true">${postcard(x, true)}</a><div><p>${esc(x.sum)}</p><p class="tiny"><b>${esc(T.bestTime)}:</b> ${esc(x.zaman)}</p><p><a href="${P}/${x.id}/">${esc(T.guideMore)}</a></p></div></div></section>`).join('')}
   ${fromA.length ? `<section><h2>${esc(fill(T.moreFrom))}</h2><ul class="dir rl">${fromA.slice(0, 12).map(line).join('')}</ul></section>` : ''}
   ${toB.length ? `<section><h2>${esc(fill(T.moreTo))}</h2><ul class="dir rl">${toB.slice(0, 12).map(line).join('')}</ul></section>` : ''}
   ${faqHtml}
@@ -313,10 +323,6 @@ ${PHOTOS_LIVE ? photoStrip(ctx, i.id) : ''}
   // --- Rehber yazıları (yalnızca Türkçe) ---
   if (L === 'tr' && ctx.guides) {
     const GD = ctx.guides, gUrl = id => `/${LP.guides}/${id}/`, gById = Object.fromEntries(GD.map(g => [g.id, g]));
-    const fmt = t => esc(t).replace(/\[\[([a-z]+)(?::([\w-]+))?\|([^\]]+)\]\]/g, (m, k, id, txt) => {
-      const href = k === 'guide' ? gUrl(id) : k === 'island' ? `${P}/${id}/` : k === 'route' ? `${P}/${LP.ferries}/${id}/` : k === 'ideas' ? `${P}/${LP.ideas}/` : k === 'ferries' ? `${P}/${LP.ferries}/` : '#';
-      return `<a href="${href}">${txt}</a>`;
-    });
     const eur2 = (x, y) => x === y || y == null ? `${x} €` : `${x}–${y} €`;
     const auto = b => {
       if (b.auto === 'trRoutes') {
@@ -332,7 +338,7 @@ ${PHOTOS_LIVE ? photoStrip(ctx, i.id) : ''}
       }).join('');
       return '';
     };
-    const block = b => b.auto ? auto(b) : (b.h ? `<h2>${esc(b.h)}</h2>` : '') + (b.p || []).map(x => `<p>${fmt(x)}</p>`).join('') + (b.list ? `<ul>${b.list.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : '') + (b.ol ? `<ol>${b.ol.map(x => `<li>${fmt(x)}</li>`).join('')}</ol>` : '') + (b.chips ? chipsOf(b.chips) : '') + (b.after || []).map(x => `<p>${fmt(x)}</p>`).join('');
+    const block = b => b.auto ? auto(b) : (b.h ? `<h2>${esc(b.h)}</h2>` : '') + (b.p || []).map(x => `<p>${fmt(x)}</p>`).join('') + (b.table ? tbl(b.table) : '') + (b.list ? `<ul>${b.list.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : '') + (b.ol ? `<ol>${b.ol.map(x => `<li>${fmt(x)}</li>`).join('')}</ol>` : '') + (b.chips ? chipsOf(b.chips) : '') + (b.after || []).map(x => `<p>${fmt(x)}</p>`).join('');
     const gCard = g => `<a class="tcard gcard" href="${gUrl(g.id)}">${byId[g.hero] ? postcard(byId[g.hero], true) : ''}<span class="tc-in"><small>${esc(g.kick)}</small><b>${esc(g.h1)}</b><span>${esc(g.desc)}</span></span></a>`;
     const toc = g => g.blocks.filter(b => b.h).map((b, k) => b.h);
     for (const g of GD) {
@@ -347,7 +353,7 @@ ${g.rel.length ? `<section><h2>${esc(T.gRelated)}</h2><div class="tgrid">${g.rel
 </article>
 <aside class="side"><h2>${esc(T.navGuides)}</h2><ul class="isle-list one">${GD.map(x => x.id === g.id ? `<li><b>${esc(x.h1)}</b></li>` : `<li><a href="${gUrl(x.id)}">${esc(x.h1)}</a></li>`).join('')}</ul><p><a href="/${LP.guides}/">${esc(T.gAll)}</a></p></aside>
 </div></div>`;
-      const art = { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, inLanguage: 'tr', dateModified: '2026-12-07', datePublished: '2026-12-07', image: `${SITE}/og/${g.hero}.jpg`, author: { '@type': 'Organization', name: T.siteTitle, url: SITE + '/' }, publisher: { '@type': 'Organization', name: T.siteTitle, url: SITE + '/' }, mainEntityOfPage: SITE + gUrl(g.id) };
+      const art = { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, inLanguage: 'tr', dateModified: g.mod || '2026-12-07', datePublished: g.id === 'dedeagac-atina-feribot' ? g.mod : '2026-12-07', image: `${SITE}/og/${g.hero}.jpg`, author: { '@type': 'Organization', name: T.siteTitle, url: SITE + '/' }, publisher: { '@type': 'Organization', name: T.siteTitle, url: SITE + '/' }, mainEntityOfPage: SITE + gUrl(g.id) };
       const faqClean = g.faq.map(([q, a]) => [q, a.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1')]);
       write(`${LP.guides}/${g.id}/`, shell(ctx, { title: g.t, desc: g.desc, key: 'guide:' + g.id, body, ld: [crumbLd([[T.home, `${P}/`], [T.navGuides, `/${LP.guides}/`], [g.h1, gUrl(g.id)]]), art, faqLd(faqClean)], img: `/og/${g.hero}.jpg` }));
       SITEMAP.push(['guide:' + g.id, '0.8']);
