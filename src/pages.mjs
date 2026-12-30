@@ -43,6 +43,7 @@ export function contactForm(L, privacyHref) {
 export const LANGS = ['tr', 'en', 'el'];
 const LABEL = { tr: 'TR', en: 'EN', el: 'ΕΛ' };
 const UPDATED = { tr: '5 Aralık 2026', en: '5 December 2026', el: '5 Δεκεμβρίου 2026' };
+const READING = JSON.parse(fs.readFileSync(new URL('./i18n/reading.json', import.meta.url), 'utf8'));
 const PATHS = JSON.parse(fs.readFileSync(new URL('./i18n/names.json', import.meta.url), 'utf8')).paths;
 const SITEMAP = [];
 
@@ -178,7 +179,7 @@ ${PHOTOS_LIVE ? photoStrip(ctx, i.id) : ''}
     ${hb.length > PR.filter(r => r[0] === i.id).length ? `<p><b>${esc(T.fromMainland)}</b> ${hb.slice(PR.filter(r => r[0] === i.id).length).map(esc).join('; ')}.</p>` : ''}
     <p class="tiny">${esc(T.directExplain)}</p>
   </section>
-  ${faqSec(sfaq)}${affBox(i)}
+  ${faqSec(sfaq)}${affBox(i)}${(() => { const rd = (READING[i.id] || []).filter(x => x.lang === L).slice(0, 4); return rd.length ? `<section class="reading"><h2>${esc(T.moreReading)}</h2><ul class="cards">${rd.map(x => `<li><b><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></b>${esc(x.site)} · ${esc(x.note)}</li>`).join('')}</ul></section>` : ''; })()}
   ${guideLinks(i)}
 </article>
 <aside class="side">
