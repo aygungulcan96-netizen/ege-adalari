@@ -28,6 +28,7 @@ Uyarı listesi boş değilken yayınlama: çevirisi eski kalan sayfalar İngiliz
 - Rehber yazıları (`/rehber/`, yalnızca Türkçe) `src/i18n/guides.json` dosyasından üretilir; metin içi bağlantılar `[[guide:id|metin]]`, `[[island:id|metin]]`, `[[route:kalkış-varış|metin]]`, `[[ideas|metin]]`, `[[ferries|metin]]`. `auto` blokları veriden üretilir (trRoutes, who, seasons, group). Kapıda vize rehberini her yıl Mart sonunda güncelle.
 - Türk hatlarının bilet fiyatları `src/data.js` içindeki `TRP` (euro, yalnızca firmaların kendi sitelerinden). Fiyat tarihi `ui.json` → `priceDate` (3 dil).
 - İletişim formu Web3Forms (`FORM_KEY`, `src/pages.mjs`); alıcı adres sitede görünmez.
+- Tanıtım/outreach metinleri (Can'ın isteği, 31 Aralık): farkımızı açıkça anlat: bir Türk limanı ya da ada ile varış adasını seçince sitenin bütün aktarmalı rotaları otomatik çıkardığı; her ayağın süresi, sezonu, yanaştığı liman ve firmalar tek ekranda. Somut bir örnek rota ve derin link ver (egeninadalari.com/#r=<kalkış>,<varış>). "Tek/ilk site" yazma.
 - "Daha fazla okuma" (ada sayfaları): `src/i18n/reading.json` (Can onayı 30 Aralık). Yalnızca kişisel gezi blogları ve resmî turizm siteleri, ada başına en fazla 4; bilet satan/aracı siteler asla. Ücretli iş birliği yok. Karşılık bağlantı şart değil.
 - Ortaklık bağlantıları `AFF` (`src/pages.mjs`); boşken gösterilmez. Etkinleşince gizlilik sayfasını gözden geçir.
 - Ziyaret istatistiği: Cloudflare Web Analytics (çerezsiz), kod `page.html` ve `pages.mjs` başlığında.
