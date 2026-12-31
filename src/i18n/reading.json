@@ -1,6 +1,23 @@
 {
  "_not": "Ada sayfalarındaki 'Daha fazla okuma' bölümü. Yalnızca kişisel gezi blogları ve resmî turizm siteleri; bilet satan/aracı siteler eklenmez. lang: bağlantının görüneceği site dili. Ada başına en fazla 4.",
  "milos": [
-  {"lang": "tr", "site": "Time to Go", "title": "Milos Adası Gezi Rehberi", "url": "https://blogtimetogo.com/2025/03/13/milos-gezi-rehberi/", "note": "Adaya dört kez gitmişler; plajlar ve rüzgâra göre gün planı", "eklendi": "2026-12-30"}
+  {
+   "lang": "tr",
+   "site": "Time to Go",
+   "title": "Milos Adası Gezi Rehberi",
+   "url": "https://blogtimetogo.com/2025/03/13/milos-gezi-rehberi/",
+   "note": "Adaya dört kez gitmişler; plajlar ve rüzgâra göre gün planı",
+   "eklendi": "2026-12-30"
+  }
+ ],
+ "sisam": [
+  {
+   "lang": "tr",
+   "site": "Küçük Dünya",
+   "title": "Samos (Sisam) Gezi Rehberi",
+   "url": "https://kucukdunya.com/samos/",
+   "note": "Adanın ormanları, köyleri ve koyları",
+   "eklendi": "2026-12-31"
+  }
  ]
 }
