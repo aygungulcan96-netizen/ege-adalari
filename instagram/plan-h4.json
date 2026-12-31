@@ -188,8 +188,12 @@
     "image_url": "https://egeninadalari.com/ig/h4/story-yeniyil.jpg"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "18144549943746993",
+   "permalink": "https://www.instagram.com/p/Dhm7id-GEd8/",
+   "kanal": "instagram-api",
+   "hikaye_media_id": "17931377580223385"
   },
   {
    "date": "2026-12-31",
