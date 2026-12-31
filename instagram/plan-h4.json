@@ -162,8 +162,12 @@
     "video_url": "https://egeninadalari.com/ig/h4/bilgi-santorini-kis.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "18237776311327008",
+   "permalink": "https://www.instagram.com/reel/Dhmm6xJxdAm/",
+   "kanal": "instagram-api",
+   "hikaye_media_id": "18116610536573812"
   },
   {
    "date": "2026-12-31",
