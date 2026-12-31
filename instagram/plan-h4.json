@@ -206,8 +206,12 @@
     "video_url": "https://egeninadalari.com/ig/h4/kutlama-yeni-yil.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "18117099683280285",
+   "permalink": "https://www.instagram.com/reel/DhnrmUeRILM/",
+   "kanal": "instagram-api",
+   "hikaye_media_id": "18041786042896593"
   },
   {
    "date": "2027-01-01",
