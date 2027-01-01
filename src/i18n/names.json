@@ -8,7 +8,8 @@
    "privacy": "gizlilik",
    "ferries": "feribot",
    "ideas": "oneriler",
-   "guides": "rehber", "press": "is-birligi"
+   "guides": "rehber",
+   "press": "is-birligi"
   },
   "en": {
    "prefix": "/en",
@@ -17,7 +18,8 @@
    "contact": "contact",
    "privacy": "privacy",
    "ferries": "ferries",
-   "ideas": "ideas", "press": "partners"
+   "ideas": "ideas",
+   "press": "partners"
   },
   "el": {
    "prefix": "/el",
@@ -26,7 +28,8 @@
    "contact": "epikoinonia",
    "privacy": "aporrito",
    "ferries": "ploia",
-   "ideas": "protaseis", "press": "synergasies"
+   "ideas": "protaseis",
+   "press": "synergasies"
   }
  },
  "en": {
@@ -367,7 +370,22 @@
    "Kışın haftada ~1; yaz tarifesi henüz yayımlanmadı, Limni üzerinden": "About 1 a week in winter, via Lemnos; summer timetable not yet published",
    "Tüm yıl; haftada 2, Temmuz–Eylül 3": "All year; 2 a week, 3 in July–September",
    "2026'da 1 Mayıs–Eylül sonu, Vathi limanına; 2027 tarifesi henüz açıklanmadı": "In 2026 from 1 May to the end of September, to Vathy; 2027 timetable not yet announced",
-   "2026'da 26 Mayıs'tan itibaren yaz sezonu; 2027 tarifesi henüz açıklanmadı": "Summer season from 26 May in 2026; 2027 timetable not yet announced"
+   "2026'da 26 Mayıs'tan itibaren yaz sezonu; 2027 tarifesi henüz açıklanmadı": "Summer season from 26 May in 2026; 2027 timetable not yet announced",
+   "Kışın haftada 3 (Nisan sonuna kadar); 11 Mayıs–11 Haziran ve 14 Eylül'den sonra yine haftada 3; Temmuz–Ağustos'ta sefer yok": "3 a week in winter (until late April); 3 a week again 11 May–11 June and from 14 September; no sailings in July–August",
+   "Tüm yıl; kışın haftada ~3, 2027 yazında günde ~1 (Mayıs'ta günde ~2)": "All year; about 3 a week in winter, about 1 a day in summer 2027 (about 2 a day in May)",
+   "Şu an yayımlı sefer yok (son sefer 18 Aralık 2026); geçen yaz haftada ~3": "No sailings published at the moment (last one 18 December 2026); about 3 a week last summer",
+   "Tüm yıl; kışın haftada birkaç sefer, 2027 yazında günde 1–2 (Seajets 17 Mayıs–26 Eylül her gün)": "All year; a few a week in winter, 1–2 a day in summer 2027 (Seajets daily 17 May–26 September)",
+   "Kışın haftada 1–2; Mayıs'ta haftada ~4, 2027 yazında haftada ~1 (Hellenic Seaways, Cuma)": "1–2 a week in winter; about 4 a week in May, about 1 a week in summer 2027 (Hellenic Seaways, Fridays)",
+   "Kışın haftada 2–3; 2027 yazında haziran–ekim haftada 2 (Hellenic Seaways); mayısta sefer yok": "2–3 a week in winter; 2 a week June–October 2027 (Hellenic Seaways); no sailings in May",
+   "Tüm yıl; kışın haftada 3–5, 2027 yazında haftada 6–10": "All year; 3–5 a week in winter, 6–10 a week in summer 2027",
+   "Tüm yıl; kışın haftada 3, 2027 yazında haftada 3–4": "All year; 3 a week in winter, 3–4 a week in summer 2027",
+   "Tüm yıl; kışın haftada 2–3, 2027 yazında haftada 3": "All year; 2–3 a week in winter, 3 a week in summer 2027",
+   "Tüm yıl; kışın haftada 1–3, 2027 yazında haftada 3–4": "All year; 1–3 a week in winter, 3–4 a week in summer 2027",
+   "Kışın ve mayısta haftada 5; 2027 yazında (haziran–ağustos) haftada 2, eylülde 3": "5 a week in winter and May; 2 a week in summer 2027 (June–August), 3 in September",
+   "Mayıs sonuna kadar haftada ~2; yayımlı 2027 tarifesinde haziran–ağustos sefer yok": "About 2 a week until the end of May; no sailings June–August in the published 2027 timetable",
+   "Kışın haftada ~3, mayıs–haziran 1–2; yayımlı 2027 tarifesinde temmuz–ağustos sefer yok": "About 3 a week in winter, 1–2 in May–June; no sailings July–August in the published 2027 timetable",
+   "Haftada ~2 (2027 tarifesi ekime kadar yayımlı; mayısta sefer yok)": "About 2 a week (2027 timetable published to October; no sailings in May)",
+   "Kışın haftada ~1; 2027 yazında haftada 1'den az (temmuzda ~1), mayısta sefer yok": "About 1 a week in winter; less than 1 a week in summer 2027 (about 1 in July), no sailings in May"
   },
   "lang": "en"
  },
@@ -729,7 +747,22 @@
    "Kışın haftada ~1; yaz tarifesi henüz yayımlanmadı, Limni üzerinden": "Περίπου 1 την εβδομάδα τον χειμώνα, μέσω Λήμνου· το θερινό πρόγραμμα δεν έχει ανακοινωθεί ακόμη",
    "Tüm yıl; haftada 2, Temmuz–Eylül 3": "Όλο τον χρόνο· 2 την εβδομάδα, 3 τον Ιούλιο–Σεπτέμβριο",
    "2026'da 1 Mayıs–Eylül sonu, Vathi limanına; 2027 tarifesi henüz açıklanmadı": "Το 2026 από 1 Μαΐου έως τέλη Σεπτεμβρίου, προς Βαθύ· το πρόγραμμα του 2027 δεν έχει ανακοινωθεί",
-   "2026'da 26 Mayıs'tan itibaren yaz sezonu; 2027 tarifesi henüz açıklanmadı": "Θερινή περίοδος από 26 Μαΐου το 2026· το πρόγραμμα του 2027 δεν έχει ανακοινωθεί"
+   "2026'da 26 Mayıs'tan itibaren yaz sezonu; 2027 tarifesi henüz açıklanmadı": "Θερινή περίοδος από 26 Μαΐου το 2026· το πρόγραμμα του 2027 δεν έχει ανακοινωθεί",
+   "Kışın haftada 3 (Nisan sonuna kadar); 11 Mayıs–11 Haziran ve 14 Eylül'den sonra yine haftada 3; Temmuz–Ağustos'ta sefer yok": "3 την εβδομάδα τον χειμώνα (έως τέλη Απριλίου)· πάλι 3 την εβδομάδα 11 Μαΐου–11 Ιουνίου και από 14 Σεπτεμβρίου· καμία σύνδεση Ιούλιο–Αύγουστο",
+   "Tüm yıl; kışın haftada ~3, 2027 yazında günde ~1 (Mayıs'ta günde ~2)": "Όλο τον χρόνο· περίπου 3 την εβδομάδα τον χειμώνα, περίπου 1 την ημέρα το καλοκαίρι του 2027 (περίπου 2 την ημέρα τον Μάιο)",
+   "Şu an yayımlı sefer yok (son sefer 18 Aralık 2026); geçen yaz haftada ~3": "Δεν υπάρχουν δημοσιευμένα δρομολόγια αυτή τη στιγμή (τελευταίο στις 18 Δεκεμβρίου 2026)· περίπου 3 την εβδομάδα πέρσι το καλοκαίρι",
+   "Tüm yıl; kışın haftada birkaç sefer, 2027 yazında günde 1–2 (Seajets 17 Mayıs–26 Eylül her gün)": "Όλο τον χρόνο· λίγα την εβδομάδα τον χειμώνα, 1–2 την ημέρα το καλοκαίρι του 2027 (Seajets καθημερινά 17 Μαΐου–26 Σεπτεμβρίου)",
+   "Kışın haftada 1–2; Mayıs'ta haftada ~4, 2027 yazında haftada ~1 (Hellenic Seaways, Cuma)": "1–2 την εβδομάδα τον χειμώνα· περίπου 4 την εβδομάδα τον Μάιο, περίπου 1 την εβδομάδα το καλοκαίρι του 2027 (Hellenic Seaways, Παρασκευή)",
+   "Kışın haftada 2–3; 2027 yazında haziran–ekim haftada 2 (Hellenic Seaways); mayısta sefer yok": "2–3 την εβδομάδα τον χειμώνα· 2 την εβδομάδα Ιούνιο–Οκτώβριο 2027 (Hellenic Seaways)· καμία σύνδεση τον Μάιο",
+   "Tüm yıl; kışın haftada 3–5, 2027 yazında haftada 6–10": "Όλο τον χρόνο· 3–5 την εβδομάδα τον χειμώνα, 6–10 την εβδομάδα το καλοκαίρι του 2027",
+   "Tüm yıl; kışın haftada 3, 2027 yazında haftada 3–4": "Όλο τον χρόνο· 3 την εβδομάδα τον χειμώνα, 3–4 την εβδομάδα το καλοκαίρι του 2027",
+   "Tüm yıl; kışın haftada 2–3, 2027 yazında haftada 3": "Όλο τον χρόνο· 2–3 την εβδομάδα τον χειμώνα, 3 την εβδομάδα το καλοκαίρι του 2027",
+   "Tüm yıl; kışın haftada 1–3, 2027 yazında haftada 3–4": "Όλο τον χρόνο· 1–3 την εβδομάδα τον χειμώνα, 3–4 την εβδομάδα το καλοκαίρι του 2027",
+   "Kışın ve mayısta haftada 5; 2027 yazında (haziran–ağustos) haftada 2, eylülde 3": "5 την εβδομάδα τον χειμώνα και τον Μάιο· 2 την εβδομάδα το καλοκαίρι του 2027 (Ιούνιο–Αύγουστο), 3 τον Σεπτέμβριο",
+   "Mayıs sonuna kadar haftada ~2; yayımlı 2027 tarifesinde haziran–ağustos sefer yok": "Περίπου 2 την εβδομάδα έως τέλη Μαΐου· κανένα δρομολόγιο Ιούνιο–Αύγουστο στο δημοσιευμένο πρόγραμμα του 2027",
+   "Kışın haftada ~3, mayıs–haziran 1–2; yayımlı 2027 tarifesinde temmuz–ağustos sefer yok": "Περίπου 3 την εβδομάδα τον χειμώνα, 1–2 Μάιο–Ιούνιο· κανένα δρομολόγιο Ιούλιο–Αύγουστο στο δημοσιευμένο πρόγραμμα του 2027",
+   "Haftada ~2 (2027 tarifesi ekime kadar yayımlı; mayısta sefer yok)": "Περίπου 2 την εβδομάδα (πρόγραμμα 2027 δημοσιευμένο έως τον Οκτώβριο· καμία σύνδεση τον Μάιο)",
+   "Kışın haftada ~1; 2027 yazında haftada 1'den az (temmuzda ~1), mayısta sefer yok": "Περίπου 1 την εβδομάδα τον χειμώνα· λιγότερο από 1 την εβδομάδα το καλοκαίρι του 2027 (περίπου 1 τον Ιούλιο), καμία σύνδεση τον Μάιο"
   },
   "lang": "el"
  }
