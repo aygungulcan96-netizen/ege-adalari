@@ -39,6 +39,10 @@ def auth():
     if 'user_code' not in d: raise SystemExit('Kod alınamadı: ' + json.dumps(d))
     summary(f"## YouTube izni\nTelefonda **{d['verification_url']}** adresini aç ve şu kodu gir: **{d['user_code']}**\n(Kod {d['expires_in']//60} dakika geçerli.)")
     sys.stdout.flush()
+    # çalışma sürerken günlük okunamadığı için kodu kısa süreliğine depoya yaz (yalnızca kullanıcı kodu; gizli değil, 30 dk'da geçersiz)
+    os.makedirs('youtube', exist_ok=True)
+    open('youtube/kod.txt','w').write(f"{d['verification_url']} {d['user_code']}\n")
+    subprocess.run("git add youtube/kod.txt && git -c user.name=ege-youtube -c user.email=actions@users.noreply.github.com commit -qm 'YouTube: geçici izin kodu' && git push -q", shell=True)
     iv = d.get('interval',5); end = time.time() + min(d['expires_in'], 1500)
     while time.time() < end:
         time.sleep(iv)
@@ -47,6 +51,7 @@ def auth():
         if 'refresh_token' in r:
             os.makedirs('youtube', exist_ok=True)
             open(TOKEN_FILE,'wb').write(openssl([], r['refresh_token'].encode()))
+            if os.path.exists('youtube/kod.txt'): os.remove('youtube/kod.txt')
             summary('İzin alındı, anahtar kaydedildi.'); return
         e = r.get('error')
         if e == 'slow_down': iv += 5
