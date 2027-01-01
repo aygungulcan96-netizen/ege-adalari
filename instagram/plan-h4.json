@@ -224,8 +224,12 @@
     "video_url": "https://egeninadalari.com/ig/h4/bilmece-kokkari.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "18144684034746049",
+   "permalink": "https://www.instagram.com/reel/DhpLz75AZUX/",
+   "kanal": "instagram-api",
+   "hikaye_media_id": "18000019908118627"
   },
   {
    "date": "2027-01-01",
