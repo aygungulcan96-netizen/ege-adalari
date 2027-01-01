@@ -1,0 +1,33 @@
+name: youtube
+# YouTube Shorts: izin (cihaz kodu) ve anahtar denetimi. Yükleme, Google API denetimi onaylanınca eklenecek.
+on:
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: 'auth | check'
+        default: check
+permissions:
+  contents: write
+concurrency:
+  group: youtube
+  cancel-in-progress: false
+jobs:
+  yt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: çalıştır
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          PYTHONUNBUFFERED: '1'
+        run: python3 tools/yt/auth.py ${{ inputs.cmd }}
+      - name: kaydet
+        if: always()
+        run: |
+          git add youtube/ || true
+          if ! git diff --cached --quiet; then
+            git -c user.name='ege-youtube' -c user.email='actions@users.noreply.github.com' commit -qm "YouTube: anahtar"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi
