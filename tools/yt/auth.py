@@ -61,4 +61,5 @@ def auth():
 def check():
     access_token(); summary('YouTube anahtarı çalışıyor.')
 
-{'auth':auth,'check':check}[sys.argv[1] if len(sys.argv)>1 else 'check']()
+if __name__ == '__main__':
+    {'auth':auth,'check':check}[sys.argv[1] if len(sys.argv)>1 else 'check']()
