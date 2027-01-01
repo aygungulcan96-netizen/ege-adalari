@@ -249,9 +249,13 @@
     "image_url": "https://egeninadalari.com/ig/h4/story-kiklad.jpg"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false,
-   "eski_zaman": "2026-12-27 12:30"
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "eski_zaman": "2026-12-27 12:30",
+   "media_id": "18119791121031179",
+   "permalink": "https://www.instagram.com/p/DhpgRqHm85E/",
+   "kanal": "instagram-api",
+   "hikaye_media_id": "18493730554117217"
   },
   {
    "date": "2027-01-01",
