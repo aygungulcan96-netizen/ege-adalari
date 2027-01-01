@@ -9,7 +9,8 @@
    "ferries": "feribot",
    "ideas": "oneriler",
    "guides": "rehber",
-   "press": "is-birligi"
+   "press": "is-birligi",
+   "terms": "kullanim-kosullari"
   },
   "en": {
    "prefix": "/en",
@@ -19,7 +20,8 @@
    "privacy": "privacy",
    "ferries": "ferries",
    "ideas": "ideas",
-   "press": "partners"
+   "press": "partners",
+   "terms": "terms"
   },
   "el": {
    "prefix": "/el",
@@ -29,7 +31,8 @@
    "privacy": "aporrito",
    "ferries": "ploia",
    "ideas": "protaseis",
-   "press": "synergasies"
+   "press": "synergasies",
+   "terms": "oroi-chrisis"
   }
  },
  "en": {

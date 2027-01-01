@@ -376,8 +376,8 @@ ${g.rel.length ? `<section><h2>${esc(T.gRelated)}</h2><div class="tgrid">${g.rel
 
   const text = (h, inner) => `<section class="hero band"><div class="wrap"><h1>${h}</h1></div></section><div class="band"><div class="wrap prose">${inner}</div></div>`;
   const G = LEGAL[L](UPDATED[L], P, LP, { isl: isl.length, routes: ROUTES.length, tr: Object.keys(TP).length });
-  for (const k of ['about', 'contact', 'press', 'privacy']) { write(`${LP[k]}/`, shell(ctx, { title: G[k].title, desc: G[k].desc, key: k, body: text(esc(G[k].title), G[k].html) })); n++; }
-  if (L === 'tr') SITEMAP.push(['islands', '0.9'], ['about', '0.3'], ['contact', '0.3'], ['press', '0.4'], ['privacy', '0.2']);
+  for (const k of ['about', 'contact', 'press', 'privacy', 'terms']) { write(`${LP[k]}/`, shell(ctx, { title: G[k].title, desc: G[k].desc, key: k, body: text(esc(G[k].title), G[k].html) })); n++; }
+  if (L === 'tr') SITEMAP.push(['islands', '0.9'], ['about', '0.3'], ['contact', '0.3'], ['press', '0.4'], ['privacy', '0.2'], ['terms', '0.2']);
 
   if (L === 'tr' && !PHOTOS_LIVE) write('onizleme/fotograflar/', shell(ctx, { title: 'Fotoğraf önizlemesi', desc: '', key: '404', noindex: true, body: `<div class="band"><div class="wrap"><h1>Ada fotoğrafları — önizleme</h1><p>Yayına almadan önce kontrol için. Ada sayfalarında, ada başlığının hemen altında bu şeritler görünecek.</p></div></div>` + Object.keys(ctx.photos || {}).map(id => `<div class="band"><div class="wrap"><h2>${esc(byId[id].ad)}</h2></div></div>` + photoStrip(ctx, id)).join('') }));
   fs.writeFileSync(out + '404.html', shell(ctx, { title: T.nfTitle, desc: '', key: '404', noindex: true, body: text(esc(T.nfTitle), `<p>${esc(T.nfText).replace('{map}', `<a href="${P}/">${esc(T.nfMap)}</a>`).replace('{all}', `<a href="${P}/${LP.islands}/">${esc(T.nfAll)}</a>`)}</p>`) }));
@@ -397,7 +397,7 @@ function fullTitle(title, T) { const f = `${title} | ${T.siteTitle}`; return f.l
 function shell(ctx, { title, desc, key, body, ld, noindex, img }) {
   const { L, T, LP } = ctx, P = LP.prefix;
   const nav = `<header class="nav"><div class="wrap nav-in"><a class="logo" href="${P}/">${esc(T.site)}</a><nav aria-label="${esc(T.mainMenu)}"><a href="${P}/">${esc(T.navMap)}</a><a href="${P}/${LP.islands}/">${esc(T.navIslands)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/${LP.ideas}/">${esc(T.navIdeas)}</a>${T.navGuides ? `<a href="/${LP.guides}/">${esc(T.navGuides)}</a>` : ''}<a href="${P}/#rota">${esc(T.navPlanner)}</a><a href="${P}/${LP.about}/">${esc(T.navAbout)}</a>${key !== '404' ? langSwitch(ctx, key) : ''}</nav></div></header>`;
-  const foot = `<footer class="foot band"><div class="wrap foot-in"><div><b>${esc(T.site)}</b><br>${esc(T.footTag)}.</div><nav aria-label="${esc(T.footMenu)}"><a href="${P}/${LP.islands}/">${esc(T.navAll)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/${LP.ideas}/">${esc(T.navIdeas)}</a>${T.navGuides ? `<a href="/${LP.guides}/">${esc(T.navGuides)}</a>` : ''}<a href="${P}/${LP.about}/">${esc(T.navAbout)}</a><a href="${P}/${LP.contact}/">${esc(T.navContact)}</a><a href="${P}/${LP.press}/">${esc(T.navPress)}</a><a href="${P}/${LP.privacy}/">${esc(T.navPrivacy)}</a></nav><div class="tiny">${esc(T.mapCredit)}</div></div></footer>`;
+  const foot = `<footer class="foot band"><div class="wrap foot-in"><div><b>${esc(T.site)}</b><br>${esc(T.footTag)}.</div><nav aria-label="${esc(T.footMenu)}"><a href="${P}/${LP.islands}/">${esc(T.navAll)}</a><a href="${P}/${LP.ferries}/">${esc(T.navFerries)}</a><a href="${P}/${LP.ideas}/">${esc(T.navIdeas)}</a>${T.navGuides ? `<a href="/${LP.guides}/">${esc(T.navGuides)}</a>` : ''}<a href="${P}/${LP.about}/">${esc(T.navAbout)}</a><a href="${P}/${LP.contact}/">${esc(T.navContact)}</a><a href="${P}/${LP.press}/">${esc(T.navPress)}</a><a href="${P}/${LP.privacy}/">${esc(T.navPrivacy)}</a><a href="${P}/${LP.terms}/">${esc(T.navTerms)}</a></nav><div class="tiny">${esc(T.mapCredit)}</div></div></footer>`;
   return `<!DOCTYPE html>
 <html lang="${T.htmlLang}"><head>
 <meta charset="utf-8"><meta name='impact-site-verification' value='ee6eb570-e056-449d-aa5b-5c2d04509f55'>
@@ -451,6 +451,21 @@ ${contactForm('tr', `${P}/${LP.privacy}/`)}` },
 <p>Ada sayfalarında yer alan öneriler ücretli değildir ve sıralama satılmaz. Adalardaki işletmelerden güncel bilgi ve fotoğraf almaktan memnuniyet duyarız.</p>
 <h2>İletişim</h2>
 <p>E-posta: <a href="mailto:merhaba@egeninadalari.com">merhaba@egeninadalari.com</a><br>Instagram: <a href="https://www.instagram.com/egeninadalari/" rel="noopener">@egeninadalari</a><br>Ya da <a href="${P}/${LP.contact}/">iletişim formu</a>.</p>` },
+    terms: { title: 'Kullanım koşulları', desc: 'Ege\'nin Adaları sitesinin ve sosyal medya hesaplarının kullanım koşulları.', html: `
+<p class="tiny">Yürürlük tarihi: ${u}</p>
+<p>Ege'nin Adaları (egeninadalari.com), Yunan adalarına ulaşım ve gezi bilgisi veren bağımsız, ücretsiz bir rehberdir. Siteyi ve sosyal medya hesaplarımızı (Instagram ve YouTube @egeninadalari) kullanarak aşağıdaki koşulları kabul etmiş olursunuz.</p>
+<h2>Bilgilerin niteliği</h2>
+<p>Feribot saatleri, süreleri, sezonları ve fiyatları firmaların ve resmî kaynakların yayımladığı bilgilere dayanır ve özenle güncellenir; ancak firmalar tarifelerini önceden haber vermeden değiştirebilir. Yolculuk öncesinde bilgileri feribot firmasının kendi sitesinden doğrulayın. Sitedeki bilgiler tavsiye niteliğindedir; bunlara dayanarak verilen kararlardan doğabilecek kayıplardan sorumluluk kabul edilmez.</p>
+<h2>Bilet ve rezervasyon</h2>
+<p>Site bilet satmaz ve rezervasyon almaz. Bilet işlemleri bağlantı verilen firmaların kendi sitelerinde, o firmaların koşullarına göre yapılır.</p>
+<h2>Fotoğraflar ve içerik</h2>
+<p>Sitedeki metinler ve grafikler Ege'nin Adaları'na aittir. Fotoğraflar, her birinde fotoğrafçısı ve lisansı belirtilerek Wikimedia Commons'taki açık lisanslı eserlerden kullanılır ve kendi lisanslarına tabidir. İçeriği kaynak göstererek ve bağlantı vererek alıntılayabilirsiniz.</p>
+<h2>Videolar ve YouTube</h2>
+<p>YouTube kanalımızdaki videoları izlerken <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Hizmet Şartları</a> da geçerlidir. Videolarımızı kendi kanalımıza YouTube API Hizmetleri ile yükleriz; bu konudaki ayrıntılar <a href="${P}/${LP.privacy}/">gizlilik politikamızda</a> yer alır.</p>
+<h2>Dış bağlantılar</h2>
+<p>Bağlantı verilen sitelerin içeriğinden ve koşullarından o siteler sorumludur.</p>
+<h2>Değişiklikler ve iletişim</h2>
+<p>Bu koşullar gerektiğinde güncellenir; güncel hâli her zaman bu sayfadadır. Sorularınız için <a href="${P}/${LP.contact}/">iletişim formunu</a> kullanabilirsiniz.</p>` },
     privacy: { title: 'Gizlilik ve çerez politikası', desc: 'Ege\'nin Adaları hangi verileri işler, hangi çerezleri kullanır ve haklarınız nelerdir.', html: `
 <p class="tiny">Yürürlük tarihi: ${u}</p>
 <p>Bu politika, Ege'nin Adaları sitesini ziyaret ettiğinizde hangi kişisel verilerin işlendiğini ve haklarınızı açıklar. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) esas alınmıştır.</p>
@@ -468,6 +483,9 @@ ${contactForm('tr', `${P}/${LP.privacy}/`)}` },
 </ul>
 <h2>Çerezler</h2>
 <p>Şu anda sitede çerez kullanılmamaktadır. İleride reklam (örneğin Google AdSense) veya ortaklık bağlantıları eklenirse, bu hizmetler çerez kullanabilir. Bu durumda zorunlu olmayan çerezler için önceden onayınız istenecek ve bu politika güncellenecektir.</p>
+<h2>YouTube kanalımız ve YouTube API Hizmetleri</h2>
+<p>Ege'nin Adaları, kendi hazırladığı kısa videoları kendi YouTube kanalına (youtube.com/@egeninadalari) yüklemek için YouTube API Hizmetleri'ni kullanır. Bu araç yalnızca site ekibinin kendi kanalı için çalışır; ziyaretçilerin Google hesabına bağlanmaz, ziyaretçilerden YouTube verisi toplamaz ve hiçbir YouTube verisini üçüncü kişilerle paylaşmaz. Kanalın yükleme izni şifreli olarak saklanır ve yalnızca video yüklemek için kullanılır.</p>
+<p>YouTube API Hizmetleri'ni kullanarak <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Hizmet Şartları</a>'na tabi olursunuz; Google'ın verileri nasıl işlediği <a href="https://policies.google.com/privacy" rel="noopener">Google Gizlilik Politikası</a>'nda açıklanır. Bir Google hesabının bu araca verdiği izin, <a href="https://myaccount.google.com/connections" rel="noopener">Google hesabı güvenlik ayarlarından</a> istenildiği an geri alınabilir.</p>
 <h2>Dış bağlantılar</h2>
 <p>Sitede feribot şirketlerine, bilet sitelerine ve fotoğraf arşivlerine bağlantılar vardır. Bu sitelerin kendi gizlilik politikaları geçerlidir. Ortaklık bağlantılarına (ör. GetYourGuide) tıkladığınızda, yönlendirmenin bizden geldiğini o site kendi çerezleriyle kaydeder; bu çerezler bizim sitemizde değil, o sitede yerleştirilir.</p>
 <h2>Haklarınız</h2>
@@ -503,6 +521,21 @@ ${contactForm('en', `${P}/${LP.privacy}/`)}` },
 <p>Recommendations on island pages are not paid for and rankings are not for sale. We are always glad to receive up-to-date information and photos from businesses on the islands.</p>
 <h2>Contact</h2>
 <p>Email: <a href="mailto:merhaba@egeninadalari.com">merhaba@egeninadalari.com</a><br>Instagram: <a href="https://www.instagram.com/egeninadalari/" rel="noopener">@egeninadalari</a><br>Or use the <a href="${P}/${LP.contact}/">contact form</a>.</p>` },
+    terms: { title: 'Terms of use', desc: 'Terms of use for the Aegean Islands website and its social media accounts.', html: `
+<p class="tiny">Effective date: ${u}</p>
+<p>Aegean Islands (egeninadalari.com) is an independent, free guide to getting to and around the Greek islands. By using the website and our social media accounts (Instagram and YouTube @egeninadalari) you accept the terms below.</p>
+<h2>Nature of the information</h2>
+<p>Ferry times, durations, seasons and fares are based on information published by operators and official sources and are updated carefully, but operators can change their timetables without notice. Please check details on the ferry operator's own website before you travel. The information on the site is for guidance only; no liability is accepted for losses arising from decisions based on it.</p>
+<h2>Tickets and bookings</h2>
+<p>The site does not sell tickets or take bookings. Tickets are bought on the linked operators' own websites, under their terms.</p>
+<h2>Photos and content</h2>
+<p>Texts and graphics on the site belong to Aegean Islands. Photos are openly licensed works from Wikimedia Commons, each credited with its photographer and licence, and remain subject to their own licences. You may quote our content with attribution and a link.</p>
+<h2>Videos and YouTube</h2>
+<p>When you watch videos on our YouTube channel, the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a> also apply. We upload our videos to our own channel using YouTube API Services; details are in our <a href="${P}/${LP.privacy}/">privacy policy</a>.</p>
+<h2>External links</h2>
+<p>Linked websites are responsible for their own content and terms.</p>
+<h2>Changes and contact</h2>
+<p>These terms are updated when needed; the current version is always on this page. For questions, please use the <a href="${P}/${LP.contact}/">contact form</a>.</p>` },
     privacy: { title: 'Privacy and cookie policy', desc: 'What data Aegean Islands processes, which cookies it uses and your rights.', html: `
 <p class="tiny">Effective date: ${u}</p>
 <p>This policy explains what personal data is processed when you visit Aegean Islands, and your rights. It is based on the EU General Data Protection Regulation (GDPR) and Turkey's Personal Data Protection Law No. 6698 (KVKK).</p>
@@ -520,6 +553,9 @@ ${contactForm('en', `${P}/${LP.privacy}/`)}` },
 </ul>
 <h2>Cookies</h2>
 <p>The site currently uses no cookies. If advertising (for example Google AdSense) or affiliate links are added in future, those services may use cookies. In that case we will ask for your consent to non-essential cookies first and update this policy.</p>
+<h2>Our YouTube channel and YouTube API Services</h2>
+<p>Aegean Islands uses YouTube API Services to upload its own short videos to its own YouTube channel (youtube.com/@egeninadalari). The tool works only for the site team's own channel: it does not connect to visitors' Google accounts, does not collect any YouTube data from visitors and does not share any YouTube data with third parties. The channel's upload authorisation is stored encrypted and is used only to upload videos.</p>
+<p>By using YouTube API Services you are bound by the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a>; how Google handles data is described in the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>. Access granted by a Google account to this tool can be revoked at any time from the <a href="https://myaccount.google.com/connections" rel="noopener">Google account security settings</a>.</p>
 <h2>External links</h2>
 <p>The site links to ferry operators, ticketing sites and photo archives. Their own privacy policies apply. When you click an affiliate link (for example GetYourGuide), that site records with its own cookies that you came from us; those cookies are set on that site, not on ours.</p>
 <h2>Your rights</h2>
@@ -555,6 +591,21 @@ ${contactForm('el', `${P}/${LP.privacy}/`)}` },
 <p>Οι προτάσεις στις σελίδες των νησιών δεν είναι πληρωμένες και η σειρά κατάταξης δεν πωλείται. Θα χαρούμε να λάβουμε επίκαιρες πληροφορίες και φωτογραφίες από επιχειρήσεις στα νησιά.</p>
 <h2>Επικοινωνία</h2>
 <p>Email: <a href="mailto:merhaba@egeninadalari.com">merhaba@egeninadalari.com</a><br>Instagram: <a href="https://www.instagram.com/egeninadalari/" rel="noopener">@egeninadalari</a><br>Ή χρησιμοποιήστε τη <a href="${P}/${LP.contact}/">φόρμα επικοινωνίας</a>.</p>` },
+    terms: { title: 'Όροι χρήσης', desc: 'Όροι χρήσης του ιστότοπου Νησιά του Αιγαίου και των λογαριασμών του στα μέσα κοινωνικής δικτύωσης.', html: `
+<p class="tiny">Ημερομηνία ισχύος: ${u}</p>
+<p>Τα Νησιά του Αιγαίου (egeninadalari.com) είναι ένας ανεξάρτητος, δωρεάν οδηγός για τη μετάβαση και τις μετακινήσεις στα ελληνικά νησιά. Χρησιμοποιώντας τον ιστότοπο και τους λογαριασμούς μας στα μέσα κοινωνικής δικτύωσης (Instagram και YouTube @egeninadalari) αποδέχεστε τους παρακάτω όρους.</p>
+<h2>Φύση των πληροφοριών</h2>
+<p>Τα δρομολόγια, οι διάρκειες, οι περίοδοι λειτουργίας και οι τιμές των πλοίων βασίζονται σε πληροφορίες που δημοσιεύουν οι εταιρείες και επίσημες πηγές και ενημερώνονται με προσοχή, όμως οι εταιρείες μπορούν να αλλάξουν τα δρομολόγιά τους χωρίς προειδοποίηση. Επιβεβαιώστε τις πληροφορίες στον ιστότοπο της ναυτιλιακής εταιρείας πριν ταξιδέψετε. Οι πληροφορίες έχουν ενδεικτικό χαρακτήρα· δεν αναλαμβάνεται ευθύνη για απώλειες από αποφάσεις που βασίζονται σε αυτές.</p>
+<h2>Εισιτήρια και κρατήσεις</h2>
+<p>Ο ιστότοπος δεν πουλά εισιτήρια ούτε δέχεται κρατήσεις. Τα εισιτήρια αγοράζονται στους ιστότοπους των εταιρειών στις οποίες παραπέμπουμε, σύμφωνα με τους δικούς τους όρους.</p>
+<h2>Φωτογραφίες και περιεχόμενο</h2>
+<p>Τα κείμενα και τα γραφικά του ιστότοπου ανήκουν στα Νησιά του Αιγαίου. Οι φωτογραφίες είναι έργα με ανοιχτή άδεια από το Wikimedia Commons, με αναφορά φωτογράφου και άδειας σε καθεμία, και υπόκεινται στις δικές τους άδειες. Μπορείτε να παραθέτετε το περιεχόμενό μας με αναφορά της πηγής και σύνδεσμο.</p>
+<h2>Βίντεο και YouTube</h2>
+<p>Όταν παρακολουθείτε βίντεο στο κανάλι μας στο YouTube ισχύουν και οι <a href="https://www.youtube.com/t/terms" rel="noopener">Όροι Παροχής Υπηρεσιών του YouTube</a>. Ανεβάζουμε τα βίντεό μας στο δικό μας κανάλι μέσω των υπηρεσιών YouTube API· λεπτομέρειες στην <a href="${P}/${LP.privacy}/">πολιτική απορρήτου</a>.</p>
+<h2>Εξωτερικοί σύνδεσμοι</h2>
+<p>Οι ιστότοποι στους οποίους παραπέμπουμε ευθύνονται για το δικό τους περιεχόμενο και τους όρους τους.</p>
+<h2>Αλλαγές και επικοινωνία</h2>
+<p>Οι όροι ενημερώνονται όταν χρειάζεται· η τρέχουσα μορφή βρίσκεται πάντα σε αυτή τη σελίδα. Για ερωτήσεις χρησιμοποιήστε τη <a href="${P}/${LP.contact}/">φόρμα επικοινωνίας</a>.</p>` },
     privacy: { title: 'Πολιτική απορρήτου και cookies', desc: 'Ποια δεδομένα επεξεργάζονται τα Νησιά του Αιγαίου, ποια cookies χρησιμοποιούνται και ποια είναι τα δικαιώματά σας.', html: `
 <p class="tiny">Ημερομηνία ισχύος: ${u}</p>
 <p>Η πολιτική αυτή εξηγεί ποια προσωπικά δεδομένα υποβάλλονται σε επεξεργασία όταν επισκέπτεστε τα Νησιά του Αιγαίου και ποια είναι τα δικαιώματά σας. Βασίζεται στον Γενικό Κανονισμό Προστασίας Δεδομένων της ΕΕ (ΓΚΠΔ/GDPR) και στον τουρκικό νόμο 6698 για την προστασία προσωπικών δεδομένων (KVKK).</p>
@@ -572,6 +623,9 @@ ${contactForm('el', `${P}/${LP.privacy}/`)}` },
 </ul>
 <h2>Cookies</h2>
 <p>Προς το παρόν ο ιστότοπος δεν χρησιμοποιεί cookies. Αν στο μέλλον προστεθούν διαφημίσεις (π.χ. Google AdSense) ή συνεργατικοί σύνδεσμοι, οι υπηρεσίες αυτές ενδέχεται να χρησιμοποιούν cookies. Τότε θα ζητήσουμε πρώτα τη συγκατάθεσή σας για τα μη απαραίτητα cookies και θα ενημερώσουμε αυτή την πολιτική.</p>
+<h2>Το κανάλι μας στο YouTube και οι υπηρεσίες YouTube API</h2>
+<p>Τα Νησιά του Αιγαίου χρησιμοποιούν τις υπηρεσίες YouTube API για να ανεβάζουν τα δικά τους σύντομα βίντεο στο δικό τους κανάλι YouTube (youtube.com/@egeninadalari). Το εργαλείο λειτουργεί μόνο για το κανάλι της ομάδας του ιστότοπου: δεν συνδέεται με λογαριασμούς Google των επισκεπτών, δεν συλλέγει δεδομένα YouTube από επισκέπτες και δεν μοιράζεται δεδομένα YouTube με τρίτους. Η άδεια μεταφόρτωσης του καναλιού αποθηκεύεται κρυπτογραφημένη και χρησιμοποιείται μόνο για τη μεταφόρτωση βίντεο.</p>
+<p>Χρησιμοποιώντας τις υπηρεσίες YouTube API δεσμεύεστε από τους <a href="https://www.youtube.com/t/terms" rel="noopener">Όρους Παροχής Υπηρεσιών του YouTube</a>· ο τρόπος με τον οποίο η Google επεξεργάζεται δεδομένα περιγράφεται στην <a href="https://policies.google.com/privacy" rel="noopener">Πολιτική Απορρήτου της Google</a>. Η άδεια που έχει δώσει ένας λογαριασμός Google σε αυτό το εργαλείο μπορεί να ανακληθεί οποιαδήποτε στιγμή από τις <a href="https://myaccount.google.com/connections" rel="noopener">ρυθμίσεις ασφαλείας του λογαριασμού Google</a>.</p>
 <h2>Εξωτερικοί σύνδεσμοι</h2>
 <p>Ο ιστότοπος παραπέμπει σε ακτοπλοϊκές εταιρείες, ιστότοπους εισιτηρίων και αρχεία φωτογραφιών. Ισχύουν οι δικές τους πολιτικές απορρήτου. Όταν πατάτε έναν σύνδεσμο συνεργάτη (π.χ. GetYourGuide), ο ιστότοπος αυτός καταγράφει με δικά του cookies ότι ήρθατε από εμάς· τα cookies αυτά τοποθετούνται σε εκείνον τον ιστότοπο, όχι στον δικό μας.</p>
 <h2>Τα δικαιώματά σας</h2>
