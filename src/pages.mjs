@@ -42,7 +42,7 @@ export function contactForm(L, privacyHref) {
 }
 export const LANGS = ['tr', 'en', 'el'];
 const LABEL = { tr: 'TR', en: 'EN', el: 'ΕΛ' };
-const UPDATED = { tr: '5 Aralık 2026', en: '5 December 2026', el: '5 Δεκεμβρίου 2026' };
+const UPDATED = { tr: '1 Ocak 2027', en: '1 January 2027', el: '1 Ιανουαρίου 2027' };
 const READING = JSON.parse(fs.readFileSync(new URL('./i18n/reading.json', import.meta.url), 'utf8'));
 const PATHS = JSON.parse(fs.readFileSync(new URL('./i18n/names.json', import.meta.url), 'utf8')).paths;
 const SITEMAP = [];
