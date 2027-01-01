@@ -268,8 +268,12 @@
     "video_url": "https://egeninadalari.com/ig/h4/fiyat-cesme-sakiz.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "18127379398947599",
+   "permalink": "https://www.instagram.com/reel/DhqQWV6MmLr/",
+   "kanal": "instagram-api",
+   "hikaye_media_id": "17976177039198597"
   },
   {
    "date": "2027-01-02",
