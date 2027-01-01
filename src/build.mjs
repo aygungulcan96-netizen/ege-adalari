@@ -64,7 +64,7 @@ for (const L of LANGS) {
     .replace('__LANGSW__', () => langSwitch(ctx, 'home'))
     .replace('__ALLISL__', () => Object.entries(GRF).map(([g, n]) => `<b>${esc(n)}:</b> ` + S.D.filter(a => a[3] === g).map(a => `<a href="${LP.prefix}/${a[0]}/">${esc(a[1])}</a>`).join(' ')).join('<br>'))
     .replaceAll('__SITE__', SITE);
-  const vars = { ...T, P: LP.prefix, pFerries: LP.ferries, pIdeas: LP.ideas, pIslands: LP.islands, pAbout: LP.about, pContact: LP.contact, pPrivacy: LP.privacy };
+  const vars = { ...T, P: LP.prefix, pFerries: LP.ferries, pIdeas: LP.ideas, pIslands: LP.islands, pAbout: LP.about, pContact: LP.contact, pPrivacy: LP.privacy, pTerms: LP.terms };
   html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => {
     if (!(k in vars)) throw new Error('Eksik anahtar: ' + k);
     return k === 'dataNote' ? esc(vars[k]).replace('\n', '<br>').replace('{link}', '<a href="https://www.greekferries.gr/" target="_blank" rel="noopener">greekferries.gr</a>') : esc(vars[k]);
