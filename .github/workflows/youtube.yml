@@ -4,8 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: 'auth | check'
+        description: 'auth | check | plan'
         default: check
+      plan:
+        description: 'plan: Instagram plan dosyası (ör. instagram/plan-h4.json)'
+        default: ''
+      date:
+        description: 'plan: tarih YYYY-AA-GG'
+        default: ''
+      time:
+        description: 'plan: saat SS:DD (İstanbul)'
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -14,7 +23,7 @@ concurrency:
 jobs:
   yt:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - name: çalıştır
@@ -22,7 +31,9 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           PYTHONUNBUFFERED: '1'
-        run: python3 tools/yt/auth.py ${{ inputs.cmd }}
+        run: |
+          if [ "${{ inputs.cmd }}" = plan ]; then python3 tools/yt/plan.py "${{ inputs.plan }}" "${{ inputs.date }}" "${{ inputs.time }}"
+          else python3 tools/yt/auth.py ${{ inputs.cmd }}; fi
       - name: kaydet
         if: always()
         run: |
