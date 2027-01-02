@@ -286,8 +286,12 @@
     "video_url": "https://egeninadalari.com/ig/h4/mevsim-kikladlar.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "media_id": "18106745162541638",
+   "permalink": "https://www.instagram.com/reel/DhrwcdoPO_S/",
+   "kanal": "instagram-api",
+   "hikaye_media_id": "18028724960951787"
   },
   {
    "date": "2027-01-02",
