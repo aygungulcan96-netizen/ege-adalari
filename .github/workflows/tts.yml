@@ -1,0 +1,26 @@
+name: tts
+# Video anlatım sesi (Google Cloud Text-to-Speech). Elle çalıştırılır.
+on:
+  workflow_dispatch:
+    inputs:
+      script: {description: 'script.json yolu', default: 'video/pilot1/script.json'}
+      out: {description: 'çıkış klasörü', default: 'video/pilot1/audio'}
+      voices: {description: 'ses adları, virgüllü', default: 'tr-TR-Chirp3-HD-Charon'}
+      scenes: {description: 'yalnızca bu sahneler (boş = hepsi)', default: ''}
+permissions:
+  contents: write
+concurrency: {group: tts, cancel-in-progress: false}
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: ses üret
+        env: {GCP_TTS_KEY: '${{ secrets.GCP_TTS_KEY }}'}
+        run: python3 tools/tts/tts.py "${{ inputs.script }}" "${{ inputs.out }}" "${{ inputs.voices }}" "${{ inputs.scenes }}"
+      - name: kaydet
+        run: |
+          git add "${{ inputs.out }}"
+          git -c user.name='ege-tts' -c user.email='actions@users.noreply.github.com' commit -qm "Anlatım sesi" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

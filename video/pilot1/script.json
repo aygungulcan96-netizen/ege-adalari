@@ -1,0 +1,155 @@
+{
+ "title": "Kuşadası'ndan Mikonos'a feribotla nasıl gidilir?",
+ "scenes": [
+  {
+   "id": "s1",
+   "type": "photo",
+   "img": "img/mykonos-lv.jpg",
+   "credit": "Foto: Johnny Africa · Unsplash",
+   "kicker": "AKTARMALI ROTA",
+   "h1": "Kuşadası'ndan Mikonos'a feribotla",
+   "h2": "Adım adım, haritada",
+   "say": "Kuşadası'ndan Mikonos'a feribotla gidebilir misiniz? Evet, gidebilirsiniz. Ama arada doğrudan bir hat yok. Bu videoda en kısa rotayı, her ayağın ne kadar sürdüğünü, hangi mevsimde çalıştığını ve hangi limana yanaştığını haritada adım adım gösteriyoruz."
+  },
+  {
+   "id": "s2",
+   "type": "map",
+   "cam": "wide",
+   "show": [
+    "kusadasi",
+    "mikonos"
+   ],
+   "direct": true,
+   "say": "Önce haritaya bakalım. Kuşadası burada, Türkiye kıyısında. Mikonos ise batıda, Kiklad adalarının ortasında. İkisi arasında doğrudan feribot seferi yok. Bu yüzden yolculuk bir aktarmayla yapılıyor. Aktarma adası da Kuşadası'nın tam karşısındaki Sisam."
+  },
+  {
+   "id": "s3",
+   "type": "map",
+   "cam": "leg1",
+   "show": [
+    "kusadasi",
+    "sisam"
+   ],
+   "legs": [
+    1
+   ],
+   "card": {
+    "n": "1. AYAK",
+    "r": "Kuşadası → Sisam",
+    "rows": [
+     [
+      "Süre",
+      "35 dk – 1 sa 30 dk"
+     ],
+     [
+      "Sezon",
+      "Mart–Kasım · kışın haftada 1"
+     ],
+     [
+      "Limanlar",
+      "Vathi ve Pisagorio"
+     ],
+     [
+      "Firmalar",
+      "İDO, Meander Travel, Tilos Travel, Makri Travel"
+     ]
+    ]
+   },
+   "say": "İlk ayak, Kuşadası'ndan Sisam'a. Tekneye göre otuz beş dakika ile bir buçuk saat arasında sürüyor. Seferler mart ile kasım arasında düzenli. Kışın ise yalnızca Vathi limanına, haftada bir sefer var. Bu hatta İDO, Meander Travel, Tilos Travel ve Makri Travel çalışıyor."
+  },
+  {
+   "id": "s4",
+   "type": "map",
+   "cam": "samos",
+   "show": [
+    "kusadasi",
+    "sisam"
+   ],
+   "ports": true,
+   "say": "Sisam'da dikkat etmeniz gereken bir nokta var: adanın birden fazla limanı var. Kuşadası teknelerinin bir kısmı kuzeydeki Vathi'ye, bir kısmı güneydeki Pisagorio'ya yanaşıyor. Mikonos feribotu ise Vathi ya da Karlovasi'den kalkıyor. Bu yüzden biletinizi alırken hangi limana ineceğinize bakın."
+  },
+  {
+   "id": "s5",
+   "type": "photo",
+   "img": "img/samos-kokkari.jpg",
+   "credit": "Foto: Dimitris Kiriakakis · Unsplash",
+   "pos": "30% 50%",
+   "h1": "Sisam'da bir mola",
+   "h2": "Kokkari köyü",
+   "say": "Feribot saatleri her zaman aynı güne denk gelmeyebilir. Sisam'da bir gece kalmak hem yolculuğu rahatlatır hem de adayı görmenizi sağlar. Kokkari gibi kıyı köyleri bunun için güzel bir durak."
+  },
+  {
+   "id": "s6",
+   "type": "map",
+   "cam": "leg2",
+   "show": [
+    "kusadasi",
+    "sisam",
+    "mikonos"
+   ],
+   "legs": [
+    1,
+    2
+   ],
+   "card": {
+    "n": "2. AYAK",
+    "r": "Sisam → Mikonos",
+    "rows": [
+     [
+      "Süre",
+      "4 sa 55 dk – 5 sa 40 dk"
+     ],
+     [
+      "Firma",
+      "Blue Star"
+     ],
+     [
+      "Limanlar",
+      "Vathi ya da Karlovasi → Mikonos"
+     ],
+     [
+      "Sezon",
+      "Kış: haftada 2–3 · yaz tarifesi henüz açıklanmadı"
+     ]
+    ]
+   },
+   "say": "İkinci ayak, Sisam'dan Mikonos'a. Bu hatta Blue Star çalışıyor ve yolculuk yaklaşık beş ile beş buçuk saat sürüyor. Kış tarifesinde haftada iki üç sefer var. Yaz tarifesi henüz açıklanmadı; açıklandığında sitede güncelliyoruz."
+  },
+  {
+   "id": "s7",
+   "type": "map",
+   "cam": "wide",
+   "show": [
+    "kusadasi",
+    "sisam",
+    "mikonos"
+   ],
+   "legs": [
+    1,
+    2
+   ],
+   "total": "Toplam deniz yolu: yaklaşık 5,5 – 7 saat",
+   "say": "Toplamda, beklemeler hariç, yaklaşık beş buçuk ile yedi saat deniz yolculuğu. İki ayak, tek aktarma."
+  },
+  {
+   "id": "s9",
+   "type": "note",
+   "img": "img/samos-harbour.jpg",
+   "credit": "Foto: Anthony Picotte · Unsplash",
+   "h1": "Vize notu",
+   "lines": [
+    "Kapıda vize, yalnızca girdiğiniz adada geçerli.",
+    "Sisam'dan Mikonos'a geçmek için Schengen vizesi gerekir."
+   ],
+   "say": "Önemli bir not: Sisam'da kapıda vize uygulaması var, ama bu vize yalnızca o adada geçerli. Aktarma yapıp Mikonos'a geçecekseniz Schengen vizesi gerekiyor."
+  },
+  {
+   "id": "s10",
+   "type": "planner",
+   "img": "img/planner.png",
+   "h1": "Kendi rotanı kur",
+   "url": "egeninadalari.com",
+   "say": "Tarifeler mevsime göre değişiyor; yola çıkmadan saatleri firmaların kendi sitelerinden kontrol edin. Kendi rotanızı kurmak için egeninadalari.com'a girin. Kalkış limanını ve gideceğiniz adayı seçin; bütün aktarmalı rotalar, her ayağın süresi, sezonu ve limanıyla tek ekranda çıkar. İyi yolculuklar!"
+  }
+ ]
+}
