@@ -304,9 +304,13 @@
     "video_url": "https://egeninadalari.com/ig/h4/rota-bodrum-simi.mp4"
    },
    "onay": true,
-   "paylasildi": false,
-   "hikaye_paylasildi": false,
-   "eski_zaman": "2026-12-27 19:30"
+   "paylasildi": true,
+   "hikaye_paylasildi": true,
+   "eski_zaman": "2026-12-27 19:30",
+   "media_id": "18124700513094163",
+   "permalink": "https://www.instagram.com/reel/DhsFB_2A9eD/",
+   "kanal": "instagram-api",
+   "hikaye_media_id": "18097808165216221"
   },
   {
    "date": "2027-01-02",
